@@ -1053,6 +1053,15 @@
                             </label>
                             <input type="text" id="input-custom-song-title" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950" placeholder="Contoh: Lagu Spesial Untukmu">
                         </div>
+
+                        <!-- Panduan Agar Lagu Muncul di Device Lain (GitHub Pages) -->
+                        <div class="p-3 rounded-xl bg-pink-50 border border-pink-200 text-[11px] text-rose-900 leading-relaxed space-y-1">
+                            <p class="font-bold text-pink-800">💡 Agar lagu muncul saat dibuka di HP / device lain:</p>
+                            <ul class="list-disc pl-4 space-y-0.5 text-rose-800/90">
+                                <li>Upload file <strong>.mp3</strong> ke repository GitHub yang sama dengan <code>index.html</code>, lalu ketik nama filenya (misal: <code>lagu.mp3</code>) di kolom URL di atas.</li>
+                                <li>Setelah itu, klik <strong>Unduh index.html</strong> di bawah dan timpa file <code>index.html</code> di GitHub-mu.</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
 
@@ -1552,6 +1561,11 @@
             if (isEnvelopeOpening) return;
             isEnvelopeOpening = true;
 
+            // Picu audio secara sinkron tepat saat user mengetuk segel amplop
+            // agar tidak diblokir kebijakan autoplay di Safari iOS / Android / WhatsApp browser
+            getAudioContext();
+            startMusic(true);
+
             const envelopeBox = document.getElementById('envelope-box');
             const introScreen = document.getElementById('intro-screen');
             const mainContent = document.getElementById('main-content');
@@ -1573,7 +1587,6 @@
                         audioWrapper.classList.remove('hidden');
                         requestAnimationFrame(() => audioWrapper.classList.remove('opacity-0'));
                     }
-                    startMusic(true);
                     fireConfettiBurst();
                 });
             }, 420);
@@ -1827,16 +1840,29 @@
 
             const customAudioEl = document.getElementById('custom-audio-player');
             if (currentConfig.songSource === 'custom' && currentConfig.customAudioUrl && customAudioEl) {
-                if (customAudioEl.src !== currentConfig.customAudioUrl) {
+                const resolvedTarget = new URL(currentConfig.customAudioUrl, window.location.href).href;
+                if (customAudioEl.src !== resolvedTarget) {
                     customAudioEl.src = currentConfig.customAudioUrl;
                 }
                 if (resetPosition) customAudioEl.currentTime = 0;
-                customAudioEl.play().catch(() => {
+
+                customAudioEl.onerror = () => {
+                    const subEl = document.getElementById('audio-status-sub');
+                    if (subEl) subEl.textContent = 'File lagu tidak ditemukan • Melodi bawaan';
                     getAudioContext();
                     synthNoteIndex = 0;
                     scheduleNextSynthNote();
-                    updateMusicPlayerUI();
-                });
+                };
+
+                const playPromise = customAudioEl.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {
+                        getAudioContext();
+                        synthNoteIndex = 0;
+                        scheduleNextSynthNote();
+                        updateMusicPlayerUI();
+                    });
+                }
             } else {
                 getAudioContext();
                 if (resetPosition) synthNoteIndex = 0;
