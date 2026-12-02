@@ -1059,7 +1059,7 @@
                                 <span id="uploaded-file-name" class="text-xs font-semibold text-rose-900 text-center">
                                     Pilih file audio (.mp3, .wav, .ogg, .m4a)
                                 </span>
-                                <span class="text-[10px] text-rose-700/75 mt-0.5">Diputar langsung dari browser</span>
+                                <span class="text-[10px] text-rose-700/75 mt-0.5">File &lt; 3 MB tersimpan otomatis di browser ini</span>
                                 <input type="file" id="input-audio-file" accept="audio/*" onchange="handleAudioFileUpload(event)" class="hidden">
                             </label>
                         </div>
@@ -1234,72 +1234,103 @@
         };
 
         /**
-         * ENCODING & DECODING PARAMETER URL RINGKAS (UTF-8 SAFE)
+         * PENYIMPANAN LOKAL & ENCODING PARAMETER URL RINGKAS (UTF-8 SAFE)
          */
-        function encodeBase64Utf8(str) {
+        const STORAGE_KEY = 'birthday_card_pink_config_v1';
+
+        function saveConfigToLocalStorage() {
             try {
-                const bytes = new TextEncoder().encode(str);
-                let binary = '';
-                for (let i = 0; i < bytes.length; i++) {
-                    binary += String.fromCharCode(bytes[i]);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(currentConfig));
+            } catch (err) {
+                try {
+                    const fallbackCopy = JSON.parse(JSON.stringify(currentConfig));
+                    if (fallbackCopy.customAudioUrl && fallbackCopy.customAudioUrl.startsWith('data:')) {
+                        fallbackCopy.customAudioUrl = '';
+                    }
+                    if (fallbackCopy.photoUrl && fallbackCopy.photoUrl.startsWith('data:')) {
+                        fallbackCopy.photoUrl = DEFAULT_CONFIG.photoUrl;
+                    }
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(fallbackCopy));
+                } catch (e) {
+                    console.warn("Penyimpanan lokal tidak tersedia:", e);
                 }
-                return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-            } catch (e) {
-                return btoa(unescape(encodeURIComponent(str)));
             }
+        }
+
+        function loadConfigFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (saved && typeof saved === 'object') {
+                    Object.assign(currentConfig, saved);
+                    if (Array.isArray(saved.wishes) && saved.wishes.length === 4) {
+                        currentConfig.wishes = [...saved.wishes];
+                    }
+                }
+            } catch (err) {
+                console.warn("Gagal memuat penyimpanan lokal:", err);
+            }
+        }
+
+        function encodeBase64Utf8(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         }
 
         function decodeBase64Utf8(base64Url) {
-            try {
-                let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-                while (base64.length % 4) base64 += '=';
-                const binary = atob(base64);
-                const bytes = new Uint8Array(binary.length);
-                for (let i = 0; i < binary.length; i++) {
-                    bytes[i] = binary.charCodeAt(i);
-                }
-                return new TextDecoder().decode(bytes);
-            } catch (e) {
-                return decodeURIComponent(escape(atob(base64Url)));
+            let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            while (base64.length % 4 !== 0) base64 += '=';
+            const binary = atob(base64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
             }
+            return new TextDecoder().decode(bytes);
         }
 
         /**
-         * MEMUAT KONFIGURASI DARI PARAMETER URL SAAT HALAMAN DIBUKA
+         * MEMUAT KONFIGURASI DARI PARAMETER URL ATAU LOCALSTORAGE SAAT HALAMAN DIBUKA
          */
         function loadConfigFromURL() {
             const params = new URLSearchParams(window.location.search);
+            const hasUrlParams = params.has('u') || params.has('to') || params.has('melody') || params.has('songSource');
+
+            if (!hasUrlParams) {
+                loadConfigFromLocalStorage();
+            }
 
             // 1. Parameter terkompresi (?u=...)
             if (params.has('u')) {
                 try {
-                    const decoded = decodeBase64Utf8(params.get('u'));
-                    const data = JSON.parse(decoded);
-                    if (data.t) currentConfig.recipient = data.t;
-                    if (data.b) currentConfig.badge = data.b;
-                    if (data.m) currentConfig.message = data.m;
-                    if (data.g) currentConfig.closing = data.g;
-                    if (data.f) currentConfig.sender = data.f;
-                    if (Array.isArray(data.w)) {
-                        for (let i = 0; i < 4; i++) {
-                            if (data.w[i]) currentConfig.wishes[i] = data.w[i];
-                        }
+                    const parsed = JSON.parse(decodeBase64Utf8(params.get('u')));
+                    if (parsed.t) currentConfig.recipient = parsed.t;
+                    if (parsed.b) currentConfig.badge = parsed.b;
+                    if (parsed.m) currentConfig.message = parsed.m;
+                    if (parsed.g) currentConfig.closing = parsed.g;
+                    if (parsed.f) currentConfig.sender = parsed.f;
+                    if (Array.isArray(parsed.w) && parsed.w.length === 4) {
+                        currentConfig.wishes = parsed.w;
                     }
-                    if (data.p) currentConfig.photoUrl = data.p;
-                    if (data.c) currentConfig.photoCaption = data.c;
-                    if (data.fr) currentConfig.frameStyle = data.fr;
-                    if (data.ss) currentConfig.songSource = data.ss;
-                    if (data.ml) currentConfig.melody = data.ml;
-                    if (data.in) currentConfig.instrument = data.in;
-                    if (data.tp) currentConfig.tempo = parseFloat(data.tp) || 1.0;
-                    if (data.au) currentConfig.customAudioUrl = data.au;
-                    if (data.st) currentConfig.customSongTitle = data.st;
-                } catch (err) {
-                    console.warn("Gagal membaca parameter tautan ringkas:", err);
+                    if (parsed.p) currentConfig.photoUrl = parsed.p;
+                    if (parsed.c) currentConfig.photoCaption = parsed.c;
+                    if (parsed.fr) currentConfig.frameStyle = parsed.fr;
+                    if (parsed.ss) currentConfig.songSource = parsed.ss;
+                    if (parsed.ml && MELODY_LIBRARY[parsed.ml]) currentConfig.melody = parsed.ml;
+                    if (parsed.in) currentConfig.instrument = parsed.in;
+                    if (parsed.tp) currentConfig.tempo = parseFloat(parsed.tp) || 1.0;
+                    if (parsed.au) currentConfig.customAudioUrl = parsed.au;
+                    if (parsed.st) currentConfig.customSongTitle = parsed.st;
+                } catch (e) {
+                    console.warn("Parameter URL terkompresi tidak valid:", e);
                 }
             }
 
-            // 2. Dukungan kompatibilitas parameter penuh (?to=...&msg=...)
+            // 2. Dukungan parameter query individual
             if (params.has('to')) currentConfig.recipient = params.get('to');
             if (params.has('badge')) currentConfig.badge = params.get('badge');
             if (params.has('msg')) currentConfig.message = params.get('msg');
@@ -1308,14 +1339,11 @@
             if (params.has('photo')) currentConfig.photoUrl = params.get('photo');
             if (params.has('caption')) currentConfig.photoCaption = params.get('caption');
             if (params.has('frame')) currentConfig.frameStyle = params.get('frame');
-            for (let i = 0; i < 4; i++) {
-                if (params.has(`w${i + 1}`)) currentConfig.wishes[i] = params.get(`w${i + 1}`);
-            }
             if (params.has('songSource')) currentConfig.songSource = params.get('songSource');
-            if (params.has('melody')) currentConfig.melody = params.get('melody');
-            if (params.has('inst')) currentConfig.instrument = params.get('inst');
+            if (params.has('melody') && MELODY_LIBRARY[params.get('melody')]) currentConfig.melody = params.get('melody');
+            if (params.has('instrument')) currentConfig.instrument = params.get('instrument');
             if (params.has('tempo')) currentConfig.tempo = parseFloat(params.get('tempo')) || 1.0;
-            if (params.has('songUrl')) currentConfig.customAudioUrl = params.get('songUrl');
+            if (params.has('audioUrl')) currentConfig.customAudioUrl = params.get('audioUrl');
             if (params.has('songTitle')) currentConfig.customSongTitle = params.get('songTitle');
 
             draftFrameStyle = currentConfig.frameStyle;
@@ -1330,40 +1358,9 @@
         }
 
         /**
-         * MEMPERBARUI SELURUH TEKS & FRAME PADA DOM
+         * MEMPERBARUI SELURUH TEKS, FOTO & GAYA BINGKAI PADA TAMPILAN DOM
          */
-        function updateDOMTexts() {
-            const envRecipient = document.getElementById('preview-recipient-envelope');
-            const dispBadge = document.getElementById('display-badge');
-            const dispRecipient = document.getElementById('display-recipient');
-            const dispMessage = document.getElementById('display-message');
-            const dispClosing = document.getElementById('display-closing');
-            const dispSender = document.getElementById('display-sender');
-            const dispPhoto = document.getElementById('display-photo');
-            const dispCaption = document.getElementById('display-photo-caption');
-
-            if (envRecipient) envRecipient.textContent = currentConfig.recipient;
-            if (dispBadge) dispBadge.textContent = currentConfig.badge;
-            if (dispRecipient) dispRecipient.textContent = currentConfig.recipient;
-            if (dispMessage) dispMessage.textContent = currentConfig.message;
-            if (dispClosing) dispClosing.textContent = currentConfig.closing;
-            if (dispSender) dispSender.textContent = currentConfig.sender;
-            if (dispPhoto && currentConfig.photoUrl) dispPhoto.src = currentConfig.photoUrl;
-            if (dispCaption) dispCaption.textContent = currentConfig.photoCaption;
-
-            for (let i = 0; i < 4; i++) {
-                const wishEl = document.getElementById(`display-wish-${i + 1}`);
-                if (wishEl) wishEl.textContent = currentConfig.wishes[i];
-            }
-
-            applyFrameStyleToDOM(currentConfig.frameStyle);
-            updateMusicPlayerUI();
-        }
-
-        /**
-         * MENERAPKAN GAYA BINGKAI FOTO ('polaroid' | 'circle' | 'rosegold')
-         */
-        function applyFrameStyleToDOM(style) {
+        function applyFrameStyleClass(styleName) {
             const container = document.getElementById('photo-frame-container');
             const aspectWrapper = document.getElementById('photo-aspect-wrapper');
             if (!container || !aspectWrapper) return;
@@ -1371,10 +1368,10 @@
             container.classList.remove('photo-frame-polaroid', 'photo-frame-circle', 'photo-frame-rosegold');
             aspectWrapper.classList.remove('rounded-2xl', 'rounded-full');
 
-            if (style === 'circle') {
+            if (styleName === 'circle') {
                 container.classList.add('photo-frame-circle');
                 aspectWrapper.classList.add('rounded-full');
-            } else if (style === 'rosegold') {
+            } else if (styleName === 'rosegold') {
                 container.classList.add('photo-frame-rosegold');
                 aspectWrapper.classList.add('rounded-2xl');
             } else {
@@ -1383,14 +1380,332 @@
             }
         }
 
+        function updateDOMTexts() {
+            const envRecipient = document.getElementById('preview-recipient-envelope');
+            const dispRecipient = document.getElementById('display-recipient');
+            const dispBadge = document.getElementById('display-badge');
+            const dispMsg = document.getElementById('display-message');
+            const dispClosing = document.getElementById('display-closing');
+            const dispSender = document.getElementById('display-sender');
+
+            if (envRecipient) envRecipient.textContent = currentConfig.recipient;
+            if (dispRecipient) dispRecipient.textContent = currentConfig.recipient;
+            if (dispBadge) dispBadge.textContent = currentConfig.badge;
+            if (dispMsg) dispMsg.textContent = currentConfig.message;
+            if (dispClosing) dispClosing.textContent = currentConfig.closing;
+            if (dispSender) dispSender.textContent = currentConfig.sender;
+
+            for (let i = 0; i < 4; i++) {
+                const wishEl = document.getElementById(`display-wish-${i + 1}`);
+                if (wishEl) wishEl.textContent = currentConfig.wishes[i];
+            }
+
+            const photoEl = document.getElementById('display-photo');
+            const captionEl = document.getElementById('display-photo-caption');
+            if (photoEl && currentConfig.photoUrl) photoEl.src = currentConfig.photoUrl;
+            if (captionEl) captionEl.textContent = currentConfig.photoCaption;
+            applyFrameStyleClass(currentConfig.frameStyle);
+
+            updateMusicPlayerUI();
+        }
+
         /**
-         * =================================================================
-         * ENGINE AUDIO: WEB AUDIO API SYNTHESIZER & PEMUTAR MP3 KUSTOM
-         * =================================================================
+         * ANIMASI BUNGA MEKAR MEMENUHI LAYAR SAAT AMPLOP DIBUKA
+         */
+        let isEnvelopeOpening = false;
+
+        function triggerFlowerBloomTransition(onCoveredCallback) {
+            const canvas = document.getElementById('flower-bloom-canvas');
+            if (!canvas) {
+                if (onCoveredCallback) onCoveredCallback();
+                return;
+            }
+
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            canvas.classList.remove('hidden');
+
+            const w = canvas.width;
+            const h = canvas.height;
+            const centerX = w / 2;
+            const centerY = h / 2;
+            const maxDist = Math.hypot(centerX, centerY);
+
+            const palettes = [
+                { outer: '#ff85a1', inner: '#ffc2d1', center: '#fde047' },
+                { outer: '#f472b6', inner: '#fbcfe8', center: '#fef08a' },
+                { outer: '#fb7185', inner: '#ffe4e6', center: '#facc15' },
+                { outer: '#ec4899', inner: '#f9a8d4', center: '#fef9c3' },
+                { outer: '#f9a8d4', inner: '#fff1f2', center: '#fde047' }
+            ];
+
+            // Buat grid padat + bunga acak menyebar dari tengah ke seluruh layar
+            const flowers = [];
+            const step = Math.max(58, Math.min(w, h) / 9);
+            for (let gx = -step * 0.5; gx <= w + step * 0.5; gx += step) {
+                for (let gy = -step * 0.5; gy <= h + step * 0.5; gy += step) {
+                    const x = gx + (Math.random() - 0.5) * step * 0.65;
+                    const y = gy + (Math.random() - 0.5) * step * 0.65;
+                    const dist = Math.hypot(x - centerX, y - centerY);
+                    flowers.push({
+                        x,
+                        y,
+                        targetRadius: step * (0.85 + Math.random() * 0.45),
+                        petals: Math.random() > 0.4 ? 6 : 8,
+                        rotation: Math.random() * Math.PI * 2,
+                        rotSpeed: (Math.random() - 0.5) * 0.015,
+                        delay: (dist / maxDist) * 650 + Math.random() * 120,
+                        palette: palettes[Math.floor(Math.random() * palettes.length)]
+                    });
+                }
+            }
+
+            // Urutkan agar bunga di tengah mekar lebih dulu
+            flowers.sort((a, b) => a.delay - b.delay);
+
+            const startTime = performance.now();
+            const bloomDuration = 750;
+            const holdTime = 1400;
+            const fadeDuration = 950;
+            let revealed = false;
+
+            function drawFlower(f, scale, alpha) {
+                if (scale <= 0.01 || alpha <= 0.01) return;
+                const r = f.targetRadius * scale;
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.translate(f.x, f.y);
+                ctx.rotate(f.rotation);
+
+                // Kelopak lapisan luar
+                ctx.fillStyle = f.palette.outer;
+                for (let i = 0; i < f.petals; i++) {
+                    ctx.save();
+                    ctx.rotate((i * Math.PI * 2) / f.petals);
+                    ctx.beginPath();
+                    ctx.ellipse(0, -r * 0.52, r * 0.36, r * 0.54, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Kelopak lapisan dalam
+                ctx.fillStyle = f.palette.inner;
+                for (let i = 0; i < f.petals; i++) {
+                    ctx.save();
+                    ctx.rotate(((i + 0.5) * Math.PI * 2) / f.petals);
+                    ctx.beginPath();
+                    ctx.ellipse(0, -r * 0.34, r * 0.24, r * 0.36, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Putik tengah bunga
+                ctx.beginPath();
+                ctx.arc(0, 0, r * 0.2, 0, Math.PI * 2);
+                ctx.fillStyle = f.palette.center;
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function renderBloom(now) {
+                const elapsed = now - startTime;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Tirai pastel pink lembut di balik bunga saat layar penuh
+                let curtainAlpha = 0;
+                if (elapsed > 450 && elapsed < holdTime + fadeDuration) {
+                    if (elapsed < 1050) {
+                        curtainAlpha = Math.min(0.92, ((elapsed - 450) / 600) * 0.92);
+                    } else if (elapsed < holdTime) {
+                        curtainAlpha = 0.92;
+                    } else {
+                        curtainAlpha = Math.max(0, 0.92 * (1 - (elapsed - holdTime) / fadeDuration));
+                    }
+                }
+
+                if (curtainAlpha > 0) {
+                    ctx.fillStyle = `rgba(255, 228, 238, ${curtainAlpha})`;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                }
+
+                // Saat layar sudah penuh tertutup bunga, tampilkan konten utama di belakangnya
+                if (!revealed && elapsed >= 1200) {
+                    revealed = true;
+                    if (onCoveredCallback) onCoveredCallback();
+                }
+
+                let globalFade = 1;
+                if (elapsed > holdTime) {
+                    globalFade = Math.max(0, 1 - (elapsed - holdTime) / fadeDuration);
+                }
+
+                for (let i = 0; i < flowers.length; i++) {
+                    const f = flowers[i];
+                    const localTime = elapsed - f.delay;
+                    if (localTime <= 0) continue;
+
+                    const t = Math.min(1, localTime / bloomDuration);
+                    // Ease-out back agar kelopak bunga terlihat memekarkan diri dengan lembut
+                    const c1 = 1.35;
+                    const c3 = c1 + 1;
+                    const scale = t >= 1 ? 1 : 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+
+                    f.rotation += f.rotSpeed;
+                    if (elapsed > holdTime) {
+                        f.y -= 0.7;
+                    }
+                    drawFlower(f, Math.max(0, scale), globalFade);
+                }
+
+                if (elapsed < holdTime + fadeDuration) {
+                    requestAnimationFrame(renderBloom);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    canvas.classList.add('hidden');
+                }
+            }
+
+            requestAnimationFrame(renderBloom);
+        }
+
+        function openSurprise() {
+            if (isEnvelopeOpening) return;
+            isEnvelopeOpening = true;
+
+            const envelopeBox = document.getElementById('envelope-box');
+            const introScreen = document.getElementById('intro-screen');
+            const mainContent = document.getElementById('main-content');
+            const audioWrapper = document.getElementById('audio-control-wrapper');
+
+            if (envelopeBox) envelopeBox.classList.add('envelope-open');
+
+            setTimeout(() => {
+                triggerFlowerBloomTransition(() => {
+                    if (introScreen) {
+                        introScreen.classList.add('opacity-0', 'pointer-events-none');
+                        setTimeout(() => introScreen.classList.add('hidden'), 400);
+                    }
+                    if (mainContent) {
+                        mainContent.classList.remove('hidden');
+                        requestAnimationFrame(() => mainContent.classList.remove('opacity-0'));
+                    }
+                    if (audioWrapper) {
+                        audioWrapper.classList.remove('hidden');
+                        requestAnimationFrame(() => audioWrapper.classList.remove('opacity-0'));
+                    }
+                    startMusic(true);
+                    fireConfettiBurst();
+                });
+            }, 420);
+        }
+
+        /**
+         * INTERAKSI 5 LILIN ULANG TAHUN (KLIK SATU PER SATU HINGGA PADAM)
+         */
+        function updateCandleStatusUI() {
+            const litCount = candleStates.filter(Boolean).length;
+            const counterText = document.getElementById('lit-counter-text');
+            const instructionBox = document.getElementById('candle-instruction');
+            const wishMsg = document.getElementById('wish-message');
+            const blowAllBtn = document.getElementById('blow-all-btn');
+            const relightBtn = document.getElementById('relight-all-btn');
+            const ambientGlow = document.getElementById('cake-ambient-glow');
+
+            if (ambientGlow) {
+                const ratio = litCount / candleStates.length;
+                ambientGlow.style.opacity = (0.15 + ratio * 0.85).toFixed(2);
+                ambientGlow.style.transform = `translateX(-50%) scale(${0.75 + ratio * 0.25})`;
+            }
+
+            if (litCount > 0) {
+                if (counterText) {
+                    counterText.textContent = `${litCount} lilin masih menyala — klik setiap lilin untuk meniupnya`;
+                }
+                if (instructionBox) instructionBox.classList.remove('hidden');
+                if (wishMsg) wishMsg.classList.add('hidden');
+                if (blowAllBtn) blowAllBtn.classList.remove('hidden');
+                if (relightBtn) relightBtn.classList.add('hidden');
+            } else {
+                if (instructionBox) instructionBox.classList.add('hidden');
+                if (wishMsg) wishMsg.classList.remove('hidden');
+                if (blowAllBtn) blowAllBtn.classList.add('hidden');
+                if (relightBtn) relightBtn.classList.remove('hidden');
+            }
+        }
+
+        function triggerSmokePuff(index) {
+            const smokeEl = document.getElementById(`smoke-${index}`);
+            if (!smokeEl) return;
+            smokeEl.classList.remove('puffing');
+            void smokeEl.offsetWidth; // paksa reflow untuk mengulang animasi
+            smokeEl.classList.add('puffing');
+        }
+
+        function extinguishCandleAt(index, celebrateIfLast = true) {
+            if (!candleStates[index]) return;
+            candleStates[index] = false;
+
+            const candleEl = document.querySelector(`.candle-unit[data-candle="${index}"]`);
+            if (candleEl) candleEl.classList.add('extinguished');
+
+            playBlowSound();
+            triggerSmokePuff(index);
+            updateCandleStatusUI();
+
+            const remaining = candleStates.filter(Boolean).length;
+            if (remaining === 0 && celebrateIfLast) {
+                setTimeout(() => {
+                    playCelebrationChime();
+                    fireConfettiBurst();
+                }, 250);
+            }
+        }
+
+        function toggleSingleCandle(index, event) {
+            if (event) event.stopPropagation();
+            if (candleStates[index]) {
+                extinguishCandleAt(index, true);
+            } else {
+                // Nyalakan kembali jika user mengklik lilin yang sudah padam
+                candleStates[index] = true;
+                const candleEl = document.querySelector(`.candle-unit[data-candle="${index}"]`);
+                if (candleEl) candleEl.classList.remove('extinguished');
+                updateCandleStatusUI();
+            }
+        }
+
+        function blowAllCandles() {
+            const litIndices = candleStates
+                .map((isLit, idx) => (isLit ? idx : -1))
+                .filter(idx => idx !== -1);
+
+            if (litIndices.length === 0) return;
+
+            litIndices.forEach((candleIdx, step) => {
+                setTimeout(() => {
+                    const isLast = step === litIndices.length - 1;
+                    extinguishCandleAt(candleIdx, isLast);
+                }, step * 130);
+            });
+        }
+
+        function relightAllCandles() {
+            candleStates = [true, true, true, true, true];
+            document.querySelectorAll('.candle-unit').forEach(el => {
+                el.classList.remove('extinguished');
+            });
+            updateCandleStatusUI();
+        }
+
+        /**
+         * MESIN AUDIO WEB AUDIO API & PEMUTAR MUSIK LATAR
          */
         let audioCtx = null;
         let isMusicPlaying = false;
-        let synthTimer = null;
+        let isPreviewPlaying = false;
+        let synthTimerId = null;
         let synthNoteIndex = 0;
 
         function getAudioContext() {
@@ -1401,44 +1716,51 @@
                 }
             }
             if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
+                audioCtx.resume().catch(() => {});
             }
             return audioCtx;
         }
 
-        function getActiveSongTitle() {
-            if (currentConfig.songSource === 'custom' && currentConfig.customAudioUrl) {
-                return currentConfig.customSongTitle || "Lagu Spesial Untukmu";
-            }
-            const preset = MELODY_LIBRARY[currentConfig.melody] || MELODY_LIBRARY.happyBirthday;
-            return preset.title;
-        }
-
-        function updateMusicPlayerUI() {
-            const titleEl = document.getElementById('active-song-title');
-            const subEl = document.getElementById('audio-status-sub');
-            const eqEl = document.getElementById('eq-visualizer');
-            const previewIcon = document.getElementById('preview-btn-icon');
-            const previewText = document.getElementById('preview-btn-text');
-
-            if (titleEl) titleEl.textContent = getActiveSongTitle();
-            if (subEl) {
-                subEl.textContent = isMusicPlaying ? "Sedang diputar • Ketuk jeda" : "Dijeda • Ketuk untuk putar";
-            }
-            if (eqEl) {
-                if (isMusicPlaying) {
-                    eqEl.classList.add('eq-playing');
-                } else {
-                    eqEl.classList.remove('eq-playing');
+        function playBlowSound() {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            try {
+                const bufferSize = Math.floor(ctx.sampleRate * 0.25);
+                const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
                 }
-            }
-            if (previewIcon && previewText) {
-                previewIcon.textContent = isMusicPlaying ? "⏸" : "▶";
-                previewText.textContent = isMusicPlaying ? "Jeda Pratinjau" : "Pratinjau Lagu";
-            }
+                const whiteNoise = ctx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(650, ctx.currentTime);
+
+                const gainNode = ctx.createGain();
+                gainNode.gain.setValueAtTime(0.18, ctx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+
+                whiteNoise.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                whiteNoise.start();
+            } catch (e) {}
         }
 
-        function playSynthNote(freq, durationSec, instrument) {
+        function playCelebrationChime() {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const chord = [523.25, 659.25, 783.99, 1046.50];
+            chord.forEach((freq, idx) => {
+                setTimeout(() => {
+                    playSynthNote(freq, 0.7, 'musicBox', 0.12);
+                }, idx * 90);
+            });
+        }
+
+        function playSynthNote(freq, durationSec, instrumentStyle = 'musicBox', volume = 0.14) {
             if (!freq || freq <= 0) return;
             const ctx = getAudioContext();
             if (!ctx) return;
@@ -1447,22 +1769,22 @@
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
 
-            if (instrument === 'softPiano') {
+            if (instrumentStyle === 'softPiano') {
                 osc.type = 'triangle';
                 gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.16, now + 0.02);
+                gain.gain.linearRampToValueAtTime(volume * 1.15, now + 0.025);
                 gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 1.15);
-            } else if (instrument === 'dreamySynth') {
+            } else if (instrumentStyle === 'dreamySynth') {
                 osc.type = 'sine';
                 gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.14, now + 0.08);
+                gain.gain.linearRampToValueAtTime(volume * 0.95, now + 0.08);
                 gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 1.35);
             } else {
-                // Default: Music Box
+                // musicBox
                 osc.type = 'sine';
                 gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.18, now + 0.012);
-                gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec * 1.1);
+                gain.gain.linearRampToValueAtTime(volume, now + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 1.1);
             }
 
             osc.frequency.setValueAtTime(freq, now);
@@ -1473,22 +1795,52 @@
             osc.stop(now + durationSec * 1.4);
         }
 
-        function scheduleNextSynthNote() {
-            if (!isMusicPlaying || currentConfig.songSource !== 'synth') return;
+        function scheduleNextSynthNote(overrideConfig = null) {
+            if (!isMusicPlaying && !isPreviewPlaying) return;
 
-            const preset = MELODY_LIBRARY[currentConfig.melody] || MELODY_LIBRARY.happyBirthday;
-            const notes = preset.notes;
-            if (!notes || notes.length === 0) return;
+            const cfg = overrideConfig || currentConfig;
+            const melodyObj = MELODY_LIBRARY[cfg.melody] || MELODY_LIBRARY.happyBirthday;
+            const notes = melodyObj.notes;
+            const tempo = cfg.tempo || 1.0;
 
-            const [noteName, baseDuration] = notes[synthNoteIndex % notes.length];
-            const tempo = Math.max(0.5, Math.min(2.0, currentConfig.tempo || 1.0));
+            if (synthNoteIndex >= notes.length) {
+                synthNoteIndex = 0;
+            }
+
+            const [noteName, baseDuration] = notes[synthNoteIndex];
             const durationSec = baseDuration / tempo;
-
             const freq = NOTE_FREQS[noteName] || 0;
-            playSynthNote(freq, durationSec, currentConfig.instrument);
 
-            synthNoteIndex = (synthNoteIndex + 1) % notes.length;
-            synthTimer = setTimeout(scheduleNextSynthNote, durationSec * 1000);
+            if (freq > 0) {
+                playSynthNote(freq, durationSec, cfg.instrument || 'musicBox');
+            }
+
+            synthNoteIndex++;
+            synthTimerId = setTimeout(() => {
+                scheduleNextSynthNote(overrideConfig);
+            }, durationSec * 1000);
+        }
+
+        function stopMusic(updateUI = true) {
+            isMusicPlaying = false;
+            isPreviewPlaying = false;
+
+            if (synthTimerId) {
+                clearTimeout(synthTimerId);
+                synthTimerId = null;
+            }
+
+            const customAudioEl = document.getElementById('custom-audio-player');
+            if (customAudioEl) {
+                customAudioEl.pause();
+            }
+
+            const previewIcon = document.getElementById('preview-btn-icon');
+            const previewText = document.getElementById('preview-btn-text');
+            if (previewIcon) previewIcon.textContent = '▶';
+            if (previewText) previewText.textContent = 'Pratinjau Lagu';
+
+            if (updateUI) updateMusicPlayerUI();
         }
 
         function startMusic(resetPosition = false) {
@@ -1502,8 +1854,7 @@
                 }
                 if (resetPosition) customAudioEl.currentTime = 0;
                 customAudioEl.play().catch(() => {
-                    // Fallback ke melodi bawaan jika URL audio gagal diputar
-                    currentConfig.songSource = 'synth';
+                    getAudioContext();
                     synthNoteIndex = 0;
                     scheduleNextSynthNote();
                     updateMusicPlayerUI();
@@ -1517,19 +1868,6 @@
             updateMusicPlayerUI();
         }
 
-        function stopMusic(updateUI = true) {
-            isMusicPlaying = false;
-            if (synthTimer) {
-                clearTimeout(synthTimer);
-                synthTimer = null;
-            }
-            const customAudioEl = document.getElementById('custom-audio-player');
-            if (customAudioEl && !customAudioEl.paused) {
-                customAudioEl.pause();
-            }
-            if (updateUI) updateMusicPlayerUI();
-        }
-
         function toggleMusic() {
             if (isMusicPlaying) {
                 stopMusic(true);
@@ -1538,485 +1876,46 @@
             }
         }
 
-        /**
-         * EFEK SUARA INTERAKSI LILIN (TIUPAN ANGIN, PERCIKAN & LONCENG SELEBRASI)
-         */
-        function playBlowSound() {
-            const ctx = getAudioContext();
-            if (!ctx) return;
-            const bufferSize = ctx.sampleRate * 0.25;
-            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-            const data = buffer.getChannelData(0);
-            for (let i = 0; i < bufferSize; i++) {
-                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.08));
-            }
-            const noise = ctx.createBufferSource();
-            noise.buffer = buffer;
+        function updateMusicPlayerUI() {
+            const titleEl = document.getElementById('active-song-title');
+            const subEl = document.getElementById('audio-status-sub');
+            const eqEl = document.getElementById('eq-visualizer');
 
-            const filter = ctx.createBiquadFilter();
-            filter.type = 'bandpass';
-            filter.frequency.value = 600;
+            const displayTitle = currentConfig.songSource === 'custom' && currentConfig.customAudioUrl
+                ? (currentConfig.customSongTitle || 'Lagu Spesial Untukmu')
+                : (MELODY_LIBRARY[currentConfig.melody]?.title || 'Happy Birthday (Klasik)');
 
-            const gain = ctx.createGain();
-            gain.gain.setValueAtTime(0.18, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-
-            noise.connect(filter);
-            filter.connect(gain);
-            gain.connect(ctx.destination);
-            noise.start();
-        }
-
-        function playSparkSound() {
-            playSynthNote(NOTE_FREQS.G5, 0.18, 'musicBox');
-        }
-
-        function playCelebrationChime() {
-            const chord = [NOTE_FREQS.C5, NOTE_FREQS.E5, NOTE_FREQS.G5, NOTE_FREQS.C5 * 2];
-            chord.forEach((freq, idx) => {
-                setTimeout(() => playSynthNote(freq, 0.55, 'musicBox'), idx * 90);
-            });
-        }
-
-        /**
-         * =================================================================
-         * INTERAKSI 5 LILIN KUE ULANG TAHUN
-         * =================================================================
-         */
-        function triggerSmokePuff(index) {
-            const smokeEl = document.getElementById(`smoke-${index}`);
-            if (!smokeEl) return;
-            smokeEl.classList.remove('puffing');
-            void smokeEl.offsetWidth; // Force reflow agar animasi dapat diulang
-            smokeEl.classList.add('puffing');
-        }
-
-        function updateCandleStatusUI() {
-            const litCount = candleStates.filter(Boolean).length;
-            const counterEl = document.getElementById('lit-counter-text');
-            const instructionEl = document.getElementById('candle-instruction');
-            const wishMsgEl = document.getElementById('wish-message');
-            const blowAllBtn = document.getElementById('blow-all-btn');
-            const relightAllBtn = document.getElementById('relight-all-btn');
-            const ambientGlow = document.getElementById('cake-ambient-glow');
-
-            if (ambientGlow) {
-                ambientGlow.style.opacity = (litCount / 5).toFixed(2);
-            }
-
-            if (litCount === 0) {
-                if (instructionEl) instructionEl.classList.add('hidden');
-                if (wishMsgEl) wishMsgEl.classList.remove('hidden');
-                if (blowAllBtn) blowAllBtn.classList.add('hidden');
-                if (relightAllBtn) relightAllBtn.classList.remove('hidden');
-            } else {
-                if (instructionEl) instructionEl.classList.remove('hidden');
-                if (wishMsgEl) wishMsgEl.classList.add('hidden');
-                if (blowAllBtn) blowAllBtn.classList.remove('hidden');
-                if (relightAllBtn) relightAllBtn.classList.add('hidden');
-                if (counterEl) {
-                    counterEl.textContent = `${litCount} lilin masih menyala — klik setiap lilin untuk meniupnya`;
-                }
-            }
-        }
-
-        function toggleSingleCandle(index, event) {
-            if (event) event.stopPropagation();
-            const unit = document.querySelector(`.candle-unit[data-candle="${index}"]`);
-            if (!unit) return;
-
-            const wasLit = candleStates[index];
-            candleStates[index] = !wasLit;
-
-            if (wasLit) {
-                unit.classList.add('extinguished');
-                triggerSmokePuff(index);
-                playBlowSound();
-            } else {
-                unit.classList.remove('extinguished');
-                playSparkSound();
-            }
-
-            updateCandleStatusUI();
-
-            // Jika seluruh lilin baru saja padam, jalankan selebrasi!
-            if (wasLit && candleStates.every(state => !state)) {
-                playCelebrationChime();
-                fireConfettiBurst();
-            }
-        }
-
-        function blowAllCandles() {
-            let anyLit = false;
-            candleStates.forEach((isLit, idx) => {
-                if (isLit) {
-                    anyLit = true;
-                    candleStates[idx] = false;
-                    const unit = document.querySelector(`.candle-unit[data-candle="${idx}"]`);
-                    if (unit) unit.classList.add('extinguished');
-                    setTimeout(() => triggerSmokePuff(idx), idx * 70);
-                }
-            });
-
-            if (anyLit) {
-                playBlowSound();
-                setTimeout(() => {
-                    playCelebrationChime();
-                    fireConfettiBurst();
-                }, 260);
-            }
-            updateCandleStatusUI();
-        }
-
-        function relightAllCandles() {
-            candleStates = [true, true, true, true, true];
-            document.querySelectorAll('.candle-unit').forEach(unit => {
-                unit.classList.remove('extinguished');
-            });
-            playSparkSound();
-            updateCandleStatusUI();
-        }
-
-        /**
-         * =================================================================
-         * ANIMASI BUNGA MEKAR MEMENUHI LAYAR SAAT AMPLOP DIBUKA
-         * =================================================================
-         */
-        let hasOpenedEnvelope = false;
-
-        function openSurprise() {
-            if (hasOpenedEnvelope) return;
-            hasOpenedEnvelope = true;
-
-            const envelopeBox = document.getElementById('envelope-box');
-            if (envelopeBox) {
-                envelopeBox.classList.add('envelope-open');
-            }
-
-            // Mulai musik latar pada interaksi pertama
-            startMusic(true);
-
-            // Jalankan animasi bunga mekar setelah flap amplop terbuka sebentar
-            setTimeout(() => {
-                playFlowerBloomAnimation(() => {
-                    const introScreen = document.getElementById('intro-screen');
-                    const mainContent = document.getElementById('main-content');
-                    const audioWrapper = document.getElementById('audio-control-wrapper');
-
-                    if (introScreen) introScreen.classList.add('hidden');
-                    if (mainContent) {
-                        mainContent.classList.remove('hidden');
-                        requestAnimationFrame(() => mainContent.classList.remove('opacity-0'));
-                    }
-                    if (audioWrapper) {
-                        audioWrapper.classList.remove('hidden');
-                        requestAnimationFrame(() => audioWrapper.classList.remove('opacity-0'));
-                    }
-
-                    fireConfettiBurst();
-                });
-            }, 420);
-        }
-
-        function playFlowerBloomAnimation(onFullCoverage) {
-            const canvas = document.getElementById('flower-bloom-canvas');
-            if (!canvas) {
-                if (onFullCoverage) onFullCoverage();
-                return;
-            }
-
-            const ctx = canvas.getContext('2d');
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            const width = window.innerWidth;
-            const height = window.innerHeight;
-            canvas.width = width * dpr;
-            canvas.height = height * dpr;
-            canvas.style.width = `${width}px`;
-            canvas.style.height = `${height}px`;
-            ctx.scale(dpr, dpr);
-            canvas.classList.remove('hidden');
-
-            const centerX = width / 2;
-            const centerY = height / 2;
-            const maxDist = Math.hypot(centerX, centerY);
-
-            const palettes = [
-                { outer: '#f472b6', inner: '#fbcfe8', center: '#fef08a' },
-                { outer: '#fb7185', inner: '#ffe4e6', center: '#fde047' },
-                { outer: '#ec4899', inner: '#f9a8d4', center: '#ffffff' },
-                { outer: '#f9a8d4', inner: '#fff1f2', center: '#facc15' },
-                { outer: '#e879f9', inner: '#fae8ff', center: '#fef08a' }
-            ];
-
-            // Buat 68 bunga berlapis yang menyebar dari tengah hingga menutup layar
-            const flowers = [];
-            const totalFlowers = 68;
-            for (let i = 0; i < totalFlowers; i++) {
-                const ratio = i / totalFlowers;
-                const angle = i * 2.3999632; // Golden angle distribution
-                const dist = Math.sqrt(ratio) * (maxDist * 1.08);
-                const x = centerX + Math.cos(angle) * dist + (Math.random() - 0.5) * 35;
-                const y = centerY + Math.sin(angle) * dist + (Math.random() - 0.5) * 35;
-                const maxRadius = Math.max(width, height) * (0.14 + Math.random() * 0.11);
-
-                flowers.push({
-                    x,
-                    y,
-                    maxRadius,
-                    petals: 5 + (i % 3),
-                    rotation: Math.random() * Math.PI * 2,
-                    rotSpeed: (Math.random() - 0.5) * 0.015,
-                    delay: ratio * 520,
-                    palette: palettes[i % palettes.length],
-                    driftY: -20 - Math.random() * 45
-                });
-            }
-
-            const startTime = performance.now();
-            let triggeredSwitch = false;
-
-            function drawSingleFlower(f, scale, alpha) {
-                if (scale <= 0.01 || alpha <= 0.01) return;
-                ctx.save();
-                ctx.globalAlpha = alpha;
-                ctx.translate(f.x, f.y);
-                ctx.rotate(f.rotation);
-                ctx.scale(scale, scale);
-
-                // Kelopak luar
-                const r = f.maxRadius;
-                for (let p = 0; p < f.petals; p++) {
-                    ctx.save();
-                    ctx.rotate((p * Math.PI * 2) / f.petals);
-                    ctx.beginPath();
-                    ctx.moveTo(0, 0);
-                    ctx.bezierCurveTo(-r * 0.48, -r * 0.45, -r * 0.35, -r, 0, -r);
-                    ctx.bezierCurveTo(r * 0.35, -r, r * 0.48, -r * 0.45, 0, 0);
-                    ctx.fillStyle = f.palette.outer;
-                    ctx.fill();
-                    ctx.restore();
-                }
-
-                // Kelopak dalam
-                const innerR = r * 0.62;
-                for (let p = 0; p < f.petals; p++) {
-                    ctx.save();
-                    ctx.rotate(((p + 0.5) * Math.PI * 2) / f.petals);
-                    ctx.beginPath();
-                    ctx.moveTo(0, 0);
-                    ctx.bezierCurveTo(-innerR * 0.45, -innerR * 0.45, -innerR * 0.3, -innerR, 0, -innerR);
-                    ctx.bezierCurveTo(innerR * 0.3, -innerR, innerR * 0.45, -innerR * 0.45, 0, 0);
-                    ctx.fillStyle = f.palette.inner;
-                    ctx.fill();
-                    ctx.restore();
-                }
-
-                // Putik bunga di tengah
-                ctx.beginPath();
-                ctx.arc(0, 0, r * 0.16, 0, Math.PI * 2);
-                ctx.fillStyle = f.palette.center;
-                ctx.fill();
-
-                ctx.restore();
-            }
-
-            function renderBloomFrame(now) {
-                const elapsed = now - startTime;
-                ctx.clearRect(0, 0, width, height);
-
-                // Latar lembut saat puncak mekarnya bunga
-                if (elapsed > 450 && elapsed < 1550) {
-                    const veilAlpha = elapsed < 950
-                        ? ((elapsed - 450) / 500) * 0.65
-                        : (1 - (elapsed - 950) / 600) * 0.65;
-                    ctx.fillStyle = `rgba(255, 228, 236, ${Math.max(0, veilAlpha)})`;
-                    ctx.fillRect(0, 0, width, height);
-                }
-
-                flowers.forEach(f => {
-                    const localT = elapsed - f.delay;
-                    if (localT <= 0) return;
-
-                    let scale = 1;
-                    let alpha = 1;
-                    let offsetY = 0;
-
-                    if (localT < 500) {
-                        // Fase mekar dengan efek spring
-                        const t = localT / 500;
-                        scale = 1 - Math.pow(1 - t, 3);
-                        alpha = Math.min(1, t * 1.8);
-                    } else if (elapsed > 1150) {
-                        // Fase melayang lembut & memudar menyingkap ucapan
-                        const fadeT = Math.min(1, (elapsed - 1150) / 850);
-                        scale = 1 + fadeT * 0.12;
-                        alpha = 1 - fadeT;
-                        offsetY = f.driftY * fadeT;
-                    }
-
-                    f.rotation += f.rotSpeed;
-                    drawSingleFlower({ ...f, y: f.y + offsetY }, scale, Math.max(0, alpha));
-                });
-
-                // Pindahkan tampilan dari amplop ke halaman ucapan saat bunga menutup layar
-                if (elapsed >= 1050 && !triggeredSwitch) {
-                    triggeredSwitch = true;
-                    if (onFullCoverage) onFullCoverage();
-                }
-
-                if (elapsed < 2050) {
-                    requestAnimationFrame(renderBloomFrame);
+            if (titleEl) titleEl.textContent = displayTitle;
+            if (subEl) subEl.textContent = isMusicPlaying ? 'Sedang diputar • Jeda' : 'Dijeda • Ketuk putar';
+            if (eqEl) {
+                if (isMusicPlaying) {
+                    eqEl.classList.add('eq-playing');
                 } else {
-                    canvas.classList.add('hidden');
-                    ctx.clearRect(0, 0, width, height);
+                    eqEl.classList.remove('eq-playing');
                 }
-            }
-
-            requestAnimationFrame(renderBloomFrame);
-        }
-
-        /**
-         * =================================================================
-         * PARTIKEL KILAU LATAR, BALON MELAYANG & KONFETI CANVAS
-         * =================================================================
-         */
-        function initSparkles() {
-            const container = document.getElementById('stars-container');
-            if (!container) return;
-            container.innerHTML = '';
-
-            for (let i = 0; i < 36; i++) {
-                const dot = document.createElement('div');
-                dot.className = 'star-particle';
-                const size = 3 + Math.random() * 6;
-                dot.style.width = `${size}px`;
-                dot.style.height = `${size}px`;
-                dot.style.left = `${Math.random() * 100}vw`;
-                dot.style.top = `${Math.random() * 100}vh`;
-                dot.style.background = i % 2 === 0 ? '#ffffff' : '#f472b6';
-                dot.style.animationDuration = `${2.5 + Math.random() * 3}s`;
-                dot.style.animationDelay = `${Math.random() * 3}s`;
-                container.appendChild(dot);
-            }
-        }
-
-        function spawnBalloon() {
-            const container = document.getElementById('balloons-container');
-            if (!container) return;
-
-            const colors = [
-                'radial-gradient(circle at 30% 30%, #ffffff, #f9a8d4)',
-                'radial-gradient(circle at 30% 30%, #ffe4e6, #fb7185)',
-                'radial-gradient(circle at 30% 30%, #fae8ff, #e879f9)',
-                'radial-gradient(circle at 30% 30%, #fff1f2, #f472b6)'
-            ];
-
-            const balloon = document.createElement('div');
-            balloon.className = 'balloon';
-            const size = 36 + Math.random() * 26;
-            balloon.style.width = `${size}px`;
-            balloon.style.height = `${size * 1.2}px`;
-            balloon.style.left = `${5 + Math.random() * 90}vw`;
-            balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
-            balloon.style.boxShadow = '0 8px 20px rgba(236, 72, 153, 0.2)';
-
-            const duration = 11 + Math.random() * 7;
-            balloon.style.animationDuration = `${duration}s`;
-            container.appendChild(balloon);
-
-            setTimeout(() => {
-                if (balloon.parentNode) balloon.parentNode.removeChild(balloon);
-            }, duration * 1000);
-        }
-
-        // Konfeti HTML5 Canvas
-        let confettiParticles = [];
-        let confettiAnimId = null;
-
-        function fireConfettiBurst() {
-            const canvas = document.getElementById('confetti-canvas');
-            if (!canvas) return;
-
-            const colors = ['#ec4899', '#f472b6', '#fb7185', '#facc15', '#ffffff', '#e879f9'];
-            const count = 95;
-
-            for (let i = 0; i < count; i++) {
-                const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
-                const speed = 7 + Math.random() * 11;
-                confettiParticles.push({
-                    x: window.innerWidth * (0.25 + Math.random() * 0.5),
-                    y: window.innerHeight * 0.45,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed - 2,
-                    size: 6 + Math.random() * 6,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    rotation: Math.random() * 360,
-                    rotSpeed: (Math.random() - 0.5) * 12,
-                    alpha: 1
-                });
-            }
-
-            if (!confettiAnimId) {
-                animateConfetti();
-            }
-        }
-
-        function animateConfetti() {
-            const canvas = document.getElementById('confetti-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            confettiParticles.forEach(p => {
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += 0.28; // Gravitasi
-                p.vx *= 0.99;
-                p.rotation += p.rotSpeed;
-                if (p.y > canvas.height * 0.8) {
-                    p.alpha -= 0.025;
-                }
-
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, p.alpha);
-                ctx.translate(p.x, p.y);
-                ctx.rotate((p.rotation * Math.PI) / 180);
-                ctx.fillStyle = p.color;
-                ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-                ctx.restore();
-            });
-
-            confettiParticles = confettiParticles.filter(p => p.alpha > 0 && p.y < canvas.height + 30);
-
-            if (confettiParticles.length > 0) {
-                confettiAnimId = requestAnimationFrame(animateConfetti);
-            } else {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                confettiAnimId = null;
             }
         }
 
         /**
-         * =================================================================
-         * MODAL KUSTOMISASI: UCAPAN, FRAME FOTO, LAGU & PEMENDEK LINK
-         * =================================================================
+         * MODAL KUSTOMISASI: TAB UCAPAN, FRAME FOTO & LAGU
          */
-        function syncModalInputsFromConfig() {
-            // Tab 1: Ucapan
+        function openCustomizeModal(defaultTab = 'greeting') {
+            const modal = document.getElementById('customize-modal');
+            if (!modal) return;
+
+            // Isi form ucapan dari currentConfig
             document.getElementById('input-recipient').value = currentConfig.recipient;
             document.getElementById('input-badge').value = currentConfig.badge;
             document.getElementById('input-message').value = currentConfig.message;
             document.getElementById('input-closing').value = currentConfig.closing;
             document.getElementById('input-sender').value = currentConfig.sender;
+
             for (let i = 0; i < 4; i++) {
                 const wishInput = document.getElementById(`input-wish-${i + 1}`);
                 if (wishInput) wishInput.value = currentConfig.wishes[i] || '';
             }
 
-            // Tab 2: Frame Foto
+            // Isi form frame foto
             draftFrameStyle = currentConfig.frameStyle || 'polaroid';
             selectFrameStyle(draftFrameStyle);
             const photoUrlInput = document.getElementById('input-photo-url');
@@ -2024,11 +1923,9 @@
                 photoUrlInput.value = currentConfig.photoUrl.startsWith('data:') ? '' : currentConfig.photoUrl;
             }
             const photoCaptionInput = document.getElementById('input-photo-caption');
-            if (photoCaptionInput) {
-                photoCaptionInput.value = currentConfig.photoCaption;
-            }
+            if (photoCaptionInput) photoCaptionInput.value = currentConfig.photoCaption || '';
 
-            // Tab 3: Lagu
+            // Isi form lagu
             draftSongConfig = {
                 songSource: currentConfig.songSource,
                 melody: currentConfig.melody,
@@ -2037,40 +1934,25 @@
                 customAudioUrl: currentConfig.customAudioUrl,
                 customSongTitle: currentConfig.customSongTitle
             };
-            selectSongSource(draftSongConfig.songSource);
-            selectMelodyPreset(draftSongConfig.melody);
-            selectInstrumentStyle(draftSongConfig.instrument);
-            const tempoSlider = document.getElementById('input-tempo');
-            if (tempoSlider) {
-                tempoSlider.value = draftSongConfig.tempo;
-                updateTempoDisplay(draftSongConfig.tempo);
-            }
-            const audioUrlInput = document.getElementById('input-audio-url');
-            if (audioUrlInput) {
-                audioUrlInput.value = draftSongConfig.customAudioUrl.startsWith('blob:') ? '' : draftSongConfig.customAudioUrl;
-            }
-            const customSongTitleInput = document.getElementById('input-custom-song-title');
-            if (customSongTitleInput) {
-                customSongTitleInput.value = draftSongConfig.customSongTitle;
-            }
-        }
+            syncSongModalUI();
 
-        function openCustomizeModal(defaultTab = 'greeting') {
-            syncModalInputsFromConfig();
+            // Sembunyikan hasil link lama
+            const shortBox = document.getElementById('short-link-result-box');
+            if (shortBox) shortBox.classList.add('hidden');
+
             switchCustomizeTab(defaultTab);
-            const modal = document.getElementById('customize-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         function closeCustomizeModal() {
-            const modal = document.getElementById('customize-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
+            if (isPreviewPlaying) {
+                stopMusic(true);
             }
+            const modal = document.getElementById('customize-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         function switchCustomizeTab(tabName) {
@@ -2081,26 +1963,24 @@
                 if (!btn || !panel) return;
 
                 if (t === tabName) {
-                    btn.className = "py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-sm";
+                    btn.className = 'py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-sm';
                     panel.classList.remove('hidden');
                 } else {
-                    btn.className = "py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-rose-800 hover:bg-white/60";
+                    btn.className = 'py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-rose-800 hover:bg-white/60';
                     panel.classList.add('hidden');
                 }
             });
         }
 
-        // Kontrol Frame Foto
-        function selectFrameStyle(style) {
-            draftFrameStyle = style;
+        function selectFrameStyle(styleName) {
+            draftFrameStyle = styleName;
             document.querySelectorAll('.frame-style-card').forEach(btn => {
-                if (btn.dataset.frame === style) {
-                    btn.className = "frame-style-card py-2.5 px-2 rounded-xl border border-pink-500 bg-pink-100 text-center text-xs font-bold text-rose-950 transition-all";
+                if (btn.dataset.frame === styleName) {
+                    btn.className = 'frame-style-card py-2.5 px-2 rounded-xl border border-pink-500 bg-pink-100 text-center text-xs font-bold text-rose-950 transition-all';
                 } else {
-                    btn.className = "frame-style-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/90 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all";
+                    btn.className = 'frame-style-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/90 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all';
                 }
             });
-            applyFrameStyleToDOM(style);
         }
 
         function handlePhotoFileUpload(event, applyImmediately = false) {
@@ -2113,17 +1993,49 @@
             const reader = new FileReader();
             reader.onload = function(e) {
                 const dataUrl = e.target.result;
-                const dispPhoto = document.getElementById('display-photo');
-                if (dispPhoto) dispPhoto.src = dataUrl;
-                currentConfig.photoUrl = dataUrl;
                 if (applyImmediately) {
+                    currentConfig.photoUrl = dataUrl;
+                    saveConfigToLocalStorage();
+                    updateDOMTexts();
                     fireConfettiBurst();
+                } else {
+                    currentConfig.photoUrl = dataUrl;
+                    const urlInput = document.getElementById('input-photo-url');
+                    if (urlInput) urlInput.value = '';
                 }
             };
             reader.readAsDataURL(file);
         }
 
-        // Kontrol Lagu
+        function syncSongModalUI() {
+            selectSongSource(draftSongConfig.songSource);
+            selectMelodyPreset(draftSongConfig.melody);
+            selectInstrumentStyle(draftSongConfig.instrument);
+
+            const tempoInput = document.getElementById('input-tempo');
+            if (tempoInput) tempoInput.value = draftSongConfig.tempo;
+            updateTempoDisplay(draftSongConfig.tempo);
+
+            const audioUrlInput = document.getElementById('input-audio-url');
+            if (audioUrlInput) {
+                audioUrlInput.value = (draftSongConfig.customAudioUrl.startsWith('blob:') || draftSongConfig.customAudioUrl.startsWith('data:'))
+                    ? ''
+                    : draftSongConfig.customAudioUrl;
+            }
+            const uploadedFileLabel = document.getElementById('uploaded-file-name');
+            if (uploadedFileLabel) {
+                if (draftSongConfig.customAudioUrl && (draftSongConfig.customAudioUrl.startsWith('data:') || draftSongConfig.customAudioUrl.startsWith('blob:'))) {
+                    uploadedFileLabel.textContent = `File tersimpan: ${draftSongConfig.customSongTitle}`;
+                } else {
+                    uploadedFileLabel.textContent = 'Pilih file audio (.mp3, .wav, .ogg, .m4a)';
+                }
+            }
+            const customSongTitleInput = document.getElementById('input-custom-song-title');
+            if (customSongTitleInput) {
+                customSongTitleInput.value = draftSongConfig.customSongTitle || '';
+            }
+        }
+
         function selectSongSource(source) {
             draftSongConfig.songSource = source;
             const synthBtn = document.getElementById('source-synth-btn');
@@ -2132,13 +2044,13 @@
             const customPanel = document.getElementById('custom-audio-panel');
 
             if (source === 'custom') {
-                if (customBtn) customBtn.className = "p-3 rounded-2xl border text-left transition-all bg-pink-100 border-pink-500 text-rose-950";
-                if (synthBtn) synthBtn.className = "p-3 rounded-2xl border text-left transition-all bg-white/90 border-pink-200 text-rose-800 hover:border-pink-400";
+                if (customBtn) customBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-pink-100 border-pink-500 text-rose-950';
+                if (synthBtn) synthBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-white/90 border-pink-200 text-rose-800 hover:border-pink-400';
                 if (synthPanel) synthPanel.classList.add('hidden');
                 if (customPanel) customPanel.classList.remove('hidden');
             } else {
-                if (synthBtn) synthBtn.className = "p-3 rounded-2xl border text-left transition-all bg-pink-100 border-pink-500 text-rose-950";
-                if (customBtn) customBtn.className = "p-3 rounded-2xl border text-left transition-all bg-white/90 border-pink-200 text-rose-800 hover:border-pink-400";
+                if (synthBtn) synthBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-pink-100 border-pink-500 text-rose-950';
+                if (customBtn) customBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-white/90 border-pink-200 text-rose-800 hover:border-pink-400';
                 if (synthPanel) synthPanel.classList.remove('hidden');
                 if (customPanel) customPanel.classList.add('hidden');
             }
@@ -2148,9 +2060,9 @@
             draftSongConfig.melody = melodyKey;
             document.querySelectorAll('.melody-card').forEach(btn => {
                 if (btn.dataset.melody === melodyKey) {
-                    btn.className = "melody-card p-3 rounded-xl border border-pink-500 bg-pink-100 text-left transition-all";
+                    btn.className = 'melody-card p-3 rounded-xl border border-pink-500 bg-pink-100 text-left transition-all';
                 } else {
-                    btn.className = "melody-card p-3 rounded-xl border border-pink-200 bg-white/90 text-left transition-all hover:border-pink-400";
+                    btn.className = 'melody-card p-3 rounded-xl border border-pink-200 bg-white/90 text-left transition-all hover:border-pink-400';
                 }
             });
         }
@@ -2159,23 +2071,22 @@
             draftSongConfig.instrument = instKey;
             document.querySelectorAll('.inst-card').forEach(btn => {
                 if (btn.dataset.inst === instKey) {
-                    btn.className = "inst-card py-2.5 px-2 rounded-xl border border-pink-500 bg-pink-100 text-center text-xs font-bold text-rose-950 transition-all";
+                    btn.className = 'inst-card py-2.5 px-2 rounded-xl border border-pink-500 bg-pink-100 text-center text-xs font-bold text-rose-950 transition-all';
                 } else {
-                    btn.className = "inst-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/90 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all";
+                    btn.className = 'inst-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/90 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all';
                 }
             });
         }
 
         function updateTempoDisplay(val) {
-            const numericVal = parseFloat(val) || 1.0;
-            draftSongConfig.tempo = numericVal;
+            const num = parseFloat(val) || 1.0;
+            draftSongConfig.tempo = num;
             const label = document.getElementById('tempo-value-label');
-            if (label) {
-                let desc = "Normal";
-                if (numericVal < 0.95) desc = "Lambat";
-                else if (numericVal > 1.05) desc = "Cepat";
-                label.textContent = `${numericVal.toFixed(2)}x (${desc})`;
-            }
+            if (!label) return;
+            let desc = 'Normal';
+            if (num < 0.9) desc = 'Lambat';
+            else if (num > 1.1) desc = 'Cepat';
+            label.textContent = `${num.toFixed(2)}x (${desc})`;
         }
 
         function handleAudioFileUpload(event) {
@@ -2185,14 +2096,22 @@
             const nameLabel = document.getElementById('uploaded-file-name');
             if (nameLabel) nameLabel.textContent = `Terpilih: ${file.name}`;
 
-            const objectUrl = URL.createObjectURL(file);
-            draftSongConfig.customAudioUrl = objectUrl;
-
             const titleInput = document.getElementById('input-custom-song-title');
             if (titleInput && !titleInput.value.trim()) {
                 const cleanName = file.name.replace(/\.[^/.]+$/, "");
                 titleInput.value = cleanName;
                 draftSongConfig.customSongTitle = cleanName;
+            }
+
+            if (file.size <= 3.5 * 1024 * 1024) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    draftSongConfig.customAudioUrl = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                draftSongConfig.customAudioUrl = URL.createObjectURL(file);
+                showModalToast("File > 3.5 MB hanya aktif selama halaman belum ditutup.");
             }
         }
 
@@ -2201,24 +2120,39 @@
         }
 
         function previewCustomizedSong() {
-            const customTitleInput = document.getElementById('input-custom-song-title');
-            if (customTitleInput && customTitleInput.value.trim()) {
-                draftSongConfig.customSongTitle = customTitleInput.value.trim();
+            const previewIcon = document.getElementById('preview-btn-icon');
+            const previewText = document.getElementById('preview-btn-text');
+
+            if (isPreviewPlaying) {
+                stopMusic(true);
+                return;
             }
 
-            currentConfig.songSource = draftSongConfig.songSource;
-            currentConfig.melody = draftSongConfig.melody;
-            currentConfig.instrument = draftSongConfig.instrument;
-            currentConfig.tempo = draftSongConfig.tempo;
-            currentConfig.customAudioUrl = draftSongConfig.customAudioUrl;
-            currentConfig.customSongTitle = draftSongConfig.customSongTitle;
+            stopMusic(false);
+            isPreviewPlaying = true;
+            if (previewIcon) previewIcon.textContent = '⏹';
+            if (previewText) previewText.textContent = 'Hentikan';
 
-            toggleMusic();
+            const audioUrlInput = document.getElementById('input-audio-url');
+            if (audioUrlInput && audioUrlInput.value.trim()) {
+                draftSongConfig.customAudioUrl = audioUrlInput.value.trim();
+            }
+
+            const customAudioEl = document.getElementById('custom-audio-player');
+            if (draftSongConfig.songSource === 'custom' && draftSongConfig.customAudioUrl && customAudioEl) {
+                customAudioEl.src = draftSongConfig.customAudioUrl;
+                customAudioEl.currentTime = 0;
+                customAudioEl.play().catch(() => {
+                    showModalToast("Gagal memutar audio kustom, periksa file atau URL.");
+                    stopMusic(true);
+                });
+            } else {
+                getAudioContext();
+                synthNoteIndex = 0;
+                scheduleNextSynthNote(draftSongConfig);
+            }
         }
 
-        /**
-         * MENERAPKAN SELURUH PERUBAHAN DARI MODAL KE HALAMAN
-         */
         function applyCustomization() {
             currentConfig.recipient = document.getElementById('input-recipient').value.trim() || DEFAULT_CONFIG.recipient;
             currentConfig.badge = document.getElementById('input-badge').value.trim() || DEFAULT_CONFIG.badge;
@@ -2231,7 +2165,6 @@
                 currentConfig.wishes[i] = wishVal || DEFAULT_CONFIG.wishes[i];
             }
 
-            // Simpan foto & bingkai
             const photoUrlVal = document.getElementById('input-photo-url').value.trim();
             if (photoUrlVal) {
                 currentConfig.photoUrl = photoUrlVal;
@@ -2239,17 +2172,27 @@
             currentConfig.photoCaption = document.getElementById('input-photo-caption').value.trim() || DEFAULT_CONFIG.photoCaption;
             currentConfig.frameStyle = draftFrameStyle;
 
-            // Simpan konfigurasi lagu
-            const customTitleInput = document.getElementById('input-custom-song-title');
-            if (customTitleInput && customTitleInput.value.trim()) {
-                draftSongConfig.customSongTitle = customTitleInput.value.trim();
+            const audioUrlInput = document.getElementById('input-audio-url');
+            if (audioUrlInput && audioUrlInput.value.trim()) {
+                draftSongConfig.customAudioUrl = audioUrlInput.value.trim();
             }
+            const customTitleInput = document.getElementById('input-custom-song-title');
+            if (customTitleInput) {
+                draftSongConfig.customSongTitle = customTitleInput.value.trim() || DEFAULT_CONFIG.customSongTitle;
+            }
+
             currentConfig.songSource = draftSongConfig.songSource;
             currentConfig.melody = draftSongConfig.melody;
             currentConfig.instrument = draftSongConfig.instrument;
             currentConfig.tempo = draftSongConfig.tempo;
             currentConfig.customAudioUrl = draftSongConfig.customAudioUrl;
             currentConfig.customSongTitle = draftSongConfig.customSongTitle;
+
+            saveConfigToLocalStorage();
+            try {
+                const updatedUrl = buildCompactShareUrl();
+                window.history.replaceState(null, '', updatedUrl);
+            } catch (e) {}
 
             updateDOMTexts();
             if (isMusicPlaying) {
@@ -2316,7 +2259,6 @@
         }
 
         async function shortenUrlIfOnline(longUrl) {
-            // Hanya mempersingkat lewat layanan eksternal jika URL dapat diakses publik (http/https)
             if (!/^https?:\/\//i.test(longUrl) || /localhost|127\.0\.0\.1/i.test(longUrl)) {
                 return longUrl;
             }
@@ -2330,9 +2272,7 @@
                     const data = await res.json();
                     if (data && data.shorturl) return data.shorturl;
                 }
-            } catch (e) {
-                // Jika offline / dibatasi CORS, kembalikan URL terkompresi (?u=...)
-            }
+            } catch (e) {}
             return longUrl;
         }
 
@@ -2388,6 +2328,118 @@
             copyTextFallback(outputInput.value);
             showModalToast("✨ Tautan singkat berhasil disalin ulang!");
         }
+
+        /**
+         * EFEK VISUAL: KILAU CAHAYA LATAR, BALON PASTEL & KONFETI CANVAS
+         */
+        function initSparkles() {
+            const container = document.getElementById('stars-container');
+            if (!container) return;
+            container.innerHTML = '';
+            const count = 36;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star-particle';
+                const size = 3 + Math.random() * 5;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.backgroundColor = Math.random() > 0.4 ? '#ffffff' : '#f472b6';
+                star.style.animationDuration = `${2.5 + Math.random() * 3}s`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                container.appendChild(star);
+            }
+        }
+
+        function spawnBalloon() {
+            const container = document.getElementById('balloons-container');
+            if (!container) return;
+            const colors = [
+                'radial-gradient(circle at 30% 30%, #ffffff, #f9a8d4)',
+                'radial-gradient(circle at 30% 30%, #ffe4e6, #fb7185)',
+                'radial-gradient(circle at 30% 30%, #fce7f3, #ec4899)',
+                'radial-gradient(circle at 30% 30%, #fdf2f8, #f472b6)'
+            ];
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            const size = 34 + Math.random() * 22;
+            balloon.style.width = `${size}px`;
+            balloon.style.height = `${size * 1.2}px`;
+            balloon.style.left = `${5 + Math.random() * 90}%`;
+            balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+            const duration = 9 + Math.random() * 6;
+            balloon.style.animationDuration = `${duration}s`;
+            container.appendChild(balloon);
+            setTimeout(() => balloon.remove(), duration * 1000);
+        }
+
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function fireConfettiBurst() {
+            const canvas = document.getElementById('confetti-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#ec4899', '#f472b6', '#fb7185', '#f43f5e', '#facc15', '#ffffff', '#e879f9'];
+            for (let i = 0; i < 110; i++) {
+                confettiParticles.push({
+                    x: canvas.width * (0.2 + Math.random() * 0.6),
+                    y: canvas.height * 0.45,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: -6 - Math.random() * 10,
+                    size: 5 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10,
+                    gravity: 0.24 + Math.random() * 0.08
+                });
+            }
+
+            if (!confettiAnimId) {
+                function animateConfetti() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                        const p = confettiParticles[i];
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += p.gravity;
+                        p.vx *= 0.99;
+                        p.rotation += p.rotSpeed;
+
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rotation * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                        ctx.restore();
+
+                        if (p.y > canvas.height + 30) {
+                            confettiParticles.splice(i, 1);
+                        }
+                    }
+
+                    if (confettiParticles.length > 0) {
+                        confettiAnimId = requestAnimationFrame(animateConfetti);
+                    } else {
+                        confettiAnimId = null;
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    }
+                }
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            const confettiCanvas = document.getElementById('confetti-canvas');
+            if (confettiCanvas) {
+                confettiCanvas.width = window.innerWidth;
+                confettiCanvas.height = window.innerHeight;
+            }
+        });
 
         /**
          * INISIALISASI HALAMAN SAAT DOM SELESAI DIMUAT
