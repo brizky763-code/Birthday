@@ -849,23 +849,24 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
-                            Nama Penerima
+                            Nama Penerima Ulang Tahun
                         </label>
-                        <input type="text" id="input-recipient" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Contoh: Nadia Putri">
+                        <input type="text" id="input-recipient" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Contoh: Aisyah / Sahabat Spesial">
                     </div>
+
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
-                            Label / Usia Spesial
+                            Label Badge Atas
                         </label>
-                        <input type="text" id="input-badge" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Contoh: Happy 21st Birthday!">
+                        <input type="text" id="input-badge" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Contoh: Hari Spesialmu Telah Tiba">
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
-                        Pesan & Doa Ulang Tahun Utama
+                        Pesan & Doa Utama
                     </label>
-                    <textarea id="input-message" rows="4" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Tulis ucapan hangatmu di sini..."></textarea>
+                    <textarea id="input-message" rows="4" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950 leading-relaxed" placeholder="Tulis ucapan dan doa terbaikmu di sini..."></textarea>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -873,52 +874,40 @@
                         <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
                             Kalimat Penutup Ucapan
                         </label>
-                        <input type="text" id="input-closing" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Contoh: Salam hangat & doa terbaik,">
+                        <input type="text" id="input-closing" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Contoh: Salam hangat & doa terbaik untukmu,">
                     </div>
+
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
-                            Nama Pengirim / Tanda Tangan
+                            Nama Pengirim
                         </label>
-                        <input type="text" id="input-sender" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Contoh: Sahabatmu, Raka">
+                        <input type="text" id="input-sender" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Contoh: Sahabatmu">
                     </div>
                 </div>
 
-                <!-- Kustomisasi 4 Kartu Harapan -->
-                <div class="pt-2 border-t border-pink-200">
-                    <p class="text-xs font-bold uppercase tracking-wider text-rose-900 mb-2.5">
-                        Isi 4 Kotak Harapan
-                    </p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-[11px] font-semibold text-rose-800 mb-1">🌸 Kartu 1 (Kesehatan)</label>
-                            <input type="text" id="input-wish-1" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-rose-800 mb-1">✨ Kartu 2 (Kebahagiaan)</label>
-                            <input type="text" id="input-wish-2" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-rose-800 mb-1">🦋 Kartu 3 (Kesuksesan)</label>
-                            <input type="text" id="input-wish-3" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-rose-800 mb-1">💖 Kartu 4 (Cinta & Tawa)</label>
-                            <input type="text" id="input-wish-4" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950">
-                        </div>
+                <!-- 4 Kotak Harapan -->
+                <div class="pt-2 border-t border-pink-200/80 space-y-2.5">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-rose-900">
+                        Isi 4 Kartu Harapan Spesial
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input type="text" id="input-wish-1" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950" placeholder="Harapan 1 (Kesehatan)">
+                        <input type="text" id="input-wish-2" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950" placeholder="Harapan 2 (Kebahagiaan)">
+                        <input type="text" id="input-wish-3" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950" placeholder="Harapan 3 (Kesuksesan)">
+                        <input type="text" id="input-wish-4" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950" placeholder="Harapan 4 (Cinta & Tawa)">
                     </div>
                 </div>
             </div>
 
-            <!-- TAB 2: KUSTOMISASI FRAME FOTO -->
+            <!-- TAB 2: PENGATURAN FRAME FOTO -->
             <div id="tab-panel-photo" class="hidden space-y-4 mt-5">
-                <!-- Pilihan Gaya Bingkai -->
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-2">
                         1. Pilih Gaya Bingkai Foto
                     </label>
                     <div class="grid grid-cols-3 gap-2">
                         <button type="button" data-frame="polaroid" onclick="selectFrameStyle('polaroid')" class="frame-style-card py-2.5 px-2 rounded-xl border border-pink-500 bg-pink-100 text-center text-xs font-bold text-rose-950 transition-all">
-                            📸 Polaroid Pink
+                            🌸 Polaroid Pink
                         </button>
                         <button type="button" data-frame="circle" onclick="selectFrameStyle('circle')" class="frame-style-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/90 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all">
                             ⭕ Lingkaran Manis
@@ -929,33 +918,23 @@
                     </div>
                 </div>
 
-                <!-- Unggah Foto dari Galeri -->
                 <div class="p-4 rounded-2xl bg-white/85 border border-pink-200 space-y-3">
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
                             2. Unggah Foto dari Perangkat
                         </label>
-                        <label class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-pink-300 hover:border-pink-500 rounded-xl cursor-pointer bg-pink-50/70 transition-colors">
-                            <span class="text-2xl mb-1">🖼️</span>
-                            <span id="uploaded-photo-name" class="text-xs font-semibold text-rose-900 text-center">
-                                Pilih gambar dari galeri (.jpg, .png, .webp)
-                            </span>
-                            <span class="text-[10px] text-rose-700/75 mt-0.5">Langsung tampil di bingkai foto</span>
-                            <input type="file" id="modal-photo-upload" accept="image/*" onchange="handlePhotoFileUpload(event, false)" class="hidden">
+                        <label class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl border border-dashed border-pink-400 bg-pink-50/70 hover:bg-pink-100/80 text-pink-800 text-xs font-semibold cursor-pointer transition-colors">
+                            <span>📁</span>
+                            <span id="uploaded-photo-name" class="truncate">Pilih gambar (.jpg, .png, .webp)</span>
+                            <input type="file" accept="image/*" onchange="handlePhotoFileUpload(event, false)" class="hidden">
                         </label>
-                    </div>
-
-                    <div class="relative flex py-1 items-center">
-                        <div class="flex-grow border-t border-pink-200"></div>
-                        <span class="flex-shrink mx-3 text-[10px] font-semibold uppercase tracking-widest text-rose-600/70">Atau Gunakan URL Gambar</span>
-                        <div class="flex-grow border-t border-pink-200"></div>
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
-                            URL Gambar Foto
+                            Atau Masukkan URL / Nama File di GitHub
                         </label>
-                        <input type="url" id="input-photo-url" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950" placeholder="https://contoh.com/foto-ulang-tahun.jpg">
+                        <input type="text" id="input-photo-url" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950" placeholder="https://... atau nama file di repo (misal: foto.jpg)">
                     </div>
 
                     <div>
@@ -1052,36 +1031,27 @@
                     <div class="p-4 rounded-2xl bg-white/85 border border-pink-200 space-y-3">
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
-                                Unggah File Lagu dari Perangkat
+                                Unggah File Lagu dari Perangkat (Maks. 3.5 MB)
                             </label>
-                            <label class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-pink-300 hover:border-pink-500 rounded-xl cursor-pointer bg-pink-50/70 transition-colors">
-                                <span class="text-xl mb-1">📂</span>
-                                <span id="uploaded-file-name" class="text-xs font-semibold text-rose-900 text-center">
-                                    Pilih file audio (.mp3, .wav, .ogg, .m4a)
-                                </span>
-                                <span class="text-[10px] text-rose-700/75 mt-0.5">File &lt; 3 MB tersimpan otomatis di browser ini</span>
-                                <input type="file" id="input-audio-file" accept="audio/*" onchange="handleAudioFileUpload(event)" class="hidden">
+                            <label class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl border border-dashed border-pink-400 bg-pink-50/70 hover:bg-pink-100/80 text-pink-800 text-xs font-semibold cursor-pointer transition-colors">
+                                <span>🎶</span>
+                                <span id="uploaded-file-name" class="truncate">Pilih file audio (.mp3, .wav, .ogg, .m4a)</span>
+                                <input type="file" accept="audio/*" onchange="handleAudioFileUpload(event)" class="hidden">
                             </label>
-                        </div>
-
-                        <div class="relative flex py-1 items-center">
-                            <div class="flex-grow border-t border-pink-200"></div>
-                            <span class="flex-shrink mx-3 text-[10px] font-semibold uppercase tracking-widest text-rose-600/70">Atau Gunakan Link URL</span>
-                            <div class="flex-grow border-t border-pink-200"></div>
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
-                                URL Langsung File Audio (.mp3 / .ogg)
+                                Atau URL Audio / Nama File di GitHub (.mp3)
                             </label>
-                            <input type="url" id="input-audio-url" oninput="handleAudioUrlInput(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950" placeholder="https://contoh.com/lagu-ulang-tahun.mp3">
+                            <input type="text" id="input-audio-url" oninput="handleAudioUrlInput(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950" placeholder="https://... atau nama file di repo (misal: lagu.mp3)">
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
                                 Judul Lagu Tampilan
                             </label>
-                            <input type="text" id="input-custom-song-title" class="w-full px-3.5 py-2 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950" placeholder="Contoh: Lagu Spesial Untukmu">
+                            <input type="text" id="input-custom-song-title" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950" placeholder="Contoh: Lagu Spesial Untukmu">
                         </div>
                     </div>
                 </div>
@@ -1099,7 +1069,7 @@
                 </div>
             </div>
 
-            <!-- Footer Modal: Tombol Terapkan & Salin Link -->
+            <!-- Footer Modal: Tombol Terapkan, Salin Link & Unduh untuk GitHub -->
             <div class="mt-6 pt-4 border-t border-pink-200 space-y-2.5">
                 <div class="flex flex-col sm:flex-row gap-2.5">
                     <button onclick="applyCustomization()" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white font-bold text-sm shadow-md transition-all">
@@ -1110,6 +1080,12 @@
                         <span id="copy-short-link-label">Salin Tautan Singkat</span>
                     </button>
                 </div>
+
+                <!-- Tombol Unduh index.html Siap Upload ke GitHub Pages -->
+                <button type="button" onclick="downloadConfiguredHTML()" class="w-full py-2.5 px-4 rounded-xl bg-rose-950 hover:bg-rose-900 text-white font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-sm">
+                    <span>📥</span>
+                    <span>Unduh index.html (Permanen untuk GitHub Pages)</span>
+                </button>
 
                 <!-- Kotak Hasil Link yang Sudah Dipersingkat -->
                 <div id="short-link-result-box" class="hidden p-2.5 rounded-xl bg-white/95 border border-pink-300 flex items-center gap-2 shadow-sm">
@@ -1138,6 +1114,7 @@
         /**
          * KONFIGURASI DEFAULT UCAPAN, FRAME FOTO & LAGU (LIGHT PINK GRADIENT THEME)
          */
+        /* DEFAULT_CONFIG_START */
         const DEFAULT_CONFIG = {
             recipient: "Sahabat Spesial",
             badge: "Hari Spesialmu Telah Tiba",
@@ -1160,6 +1137,7 @@
             customAudioUrl: "",
             customSongTitle: "Lagu Spesial Untukmu"
         };
+        /* DEFAULT_CONFIG_END */
 
         // State aktif halaman
         let currentConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
@@ -2094,57 +2072,65 @@
             if (!file) return;
 
             const nameLabel = document.getElementById('uploaded-file-name');
-            if (nameLabel) nameLabel.textContent = `Terpilih: ${file.name}`;
+            const cleanTitle = file.name.replace(/\.[^/.]+$/, '');
+            draftSongConfig.customSongTitle = cleanTitle;
 
             const titleInput = document.getElementById('input-custom-song-title');
-            if (titleInput && !titleInput.value.trim()) {
-                const cleanName = file.name.replace(/\.[^/.]+$/, "");
-                titleInput.value = cleanName;
-                draftSongConfig.customSongTitle = cleanName;
+            if (titleInput && (!titleInput.value.trim() || titleInput.value.trim() === DEFAULT_CONFIG.customSongTitle)) {
+                titleInput.value = cleanTitle;
             }
+
+            const urlInput = document.getElementById('input-audio-url');
+            if (urlInput) urlInput.value = '';
 
             if (file.size <= 3.5 * 1024 * 1024) {
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     draftSongConfig.customAudioUrl = e.target.result;
+                    if (nameLabel) nameLabel.textContent = `Tersimpan: ${file.name}`;
                 };
                 reader.readAsDataURL(file);
             } else {
                 draftSongConfig.customAudioUrl = URL.createObjectURL(file);
-                showModalToast("File > 3.5 MB hanya aktif selama halaman belum ditutup.");
+                if (nameLabel) nameLabel.textContent = `Terpilih (>3.5MB): ${file.name}`;
             }
         }
 
         function handleAudioUrlInput(val) {
-            draftSongConfig.customAudioUrl = val.trim();
+            draftSongConfig.customAudioUrl = (val || '').trim();
         }
 
         function previewCustomizedSong() {
-            const previewIcon = document.getElementById('preview-btn-icon');
-            const previewText = document.getElementById('preview-btn-text');
-
             if (isPreviewPlaying) {
                 stopMusic(true);
                 return;
             }
 
             stopMusic(false);
-            isPreviewPlaying = true;
-            if (previewIcon) previewIcon.textContent = '⏹';
-            if (previewText) previewText.textContent = 'Hentikan';
 
             const audioUrlInput = document.getElementById('input-audio-url');
             if (audioUrlInput && audioUrlInput.value.trim()) {
                 draftSongConfig.customAudioUrl = audioUrlInput.value.trim();
             }
+            const customTitleInput = document.getElementById('input-custom-song-title');
+            if (customTitleInput && customTitleInput.value.trim()) {
+                draftSongConfig.customSongTitle = customTitleInput.value.trim();
+            }
+
+            isPreviewPlaying = true;
+            const previewIcon = document.getElementById('preview-btn-icon');
+            const previewText = document.getElementById('preview-btn-text');
+            if (previewIcon) previewIcon.textContent = '⏹';
+            if (previewText) previewText.textContent = 'Hentikan Pratinjau';
 
             const customAudioEl = document.getElementById('custom-audio-player');
             if (draftSongConfig.songSource === 'custom' && draftSongConfig.customAudioUrl && customAudioEl) {
                 customAudioEl.src = draftSongConfig.customAudioUrl;
                 customAudioEl.currentTime = 0;
                 customAudioEl.play().catch(() => {
-                    showModalToast("Gagal memutar audio kustom, periksa file atau URL.");
-                    stopMusic(true);
+                    getAudioContext();
+                    synthNoteIndex = 0;
+                    scheduleNextSynthNote(draftSongConfig);
                 });
             } else {
                 getAudioContext();
@@ -2153,7 +2139,7 @@
             }
         }
 
-        function applyCustomization() {
+        function syncFormInputsToCurrentConfig() {
             currentConfig.recipient = document.getElementById('input-recipient').value.trim() || DEFAULT_CONFIG.recipient;
             currentConfig.badge = document.getElementById('input-badge').value.trim() || DEFAULT_CONFIG.badge;
             currentConfig.message = document.getElementById('input-message').value.trim() || DEFAULT_CONFIG.message;
@@ -2187,6 +2173,10 @@
             currentConfig.tempo = draftSongConfig.tempo;
             currentConfig.customAudioUrl = draftSongConfig.customAudioUrl;
             currentConfig.customSongTitle = draftSongConfig.customSongTitle;
+        }
+
+        function applyCustomization() {
+            syncFormInputsToCurrentConfig();
 
             saveConfigToLocalStorage();
             try {
@@ -2200,6 +2190,60 @@
             }
             closeCustomizeModal();
             fireConfettiBurst();
+        }
+
+        async function downloadConfiguredHTML() {
+            syncFormInputsToCurrentConfig();
+            saveConfigToLocalStorage();
+            updateDOMTexts();
+
+            const configReplacement = `/* DEFAULT_CONFIG_START */\n        const DEFAULT_CONFIG = ${JSON.stringify(currentConfig, null, 12)};\n        /* DEFAULT_CONFIG_END */`;
+            const configRegex = /\/\* DEFAULT_CONFIG_START \*\/[\s\S]*?\/\* DEFAULT_CONFIG_END \*\//;
+
+            let rawHtml = '';
+            try {
+                const baseUrl = window.location.href.split('?')[0].split('#')[0];
+                const res = await fetch(baseUrl, { cache: 'no-store' });
+                if (res.ok) {
+                    rawHtml = await res.text();
+                }
+            } catch (e) {}
+
+            if (!rawHtml || !configRegex.test(rawHtml)) {
+                const clonedDoc = document.documentElement.cloneNode(true);
+                const intro = clonedDoc.querySelector('#intro-screen');
+                if (intro) intro.classList.remove('opacity-0', 'pointer-events-none', 'hidden');
+                const envelope = clonedDoc.querySelector('#envelope-box');
+                if (envelope) envelope.classList.remove('envelope-open');
+                const main = clonedDoc.querySelector('#main-content');
+                if (main) main.classList.add('hidden', 'opacity-0');
+                const audioCtrl = clonedDoc.querySelector('#audio-control-wrapper');
+                if (audioCtrl) audioCtrl.classList.add('hidden', 'opacity-0');
+                const modal = clonedDoc.querySelector('#customize-modal');
+                if (modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+                const stars = clonedDoc.querySelector('#stars-container');
+                if (stars) stars.innerHTML = '';
+                const balloons = clonedDoc.querySelector('#balloons-container');
+                if (balloons) balloons.innerHTML = '';
+                rawHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+            }
+
+            const finalHtml = rawHtml.replace(configRegex, () => configReplacement);
+            const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+            const downloadUrl = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = downloadUrl;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(downloadUrl), 2000);
+
+            showModalToast("📥 File index.html siap! Upload & timpa file ini di repository GitHub-mu.");
         }
 
         /**
@@ -2230,9 +2274,9 @@
             }
 
             const photoUrlVal = document.getElementById('input-photo-url').value.trim();
-            if (photoUrlVal && !photoUrlVal.startsWith('data:') && photoUrlVal !== DEFAULT_CONFIG.photoUrl) {
+            if (photoUrlVal && !photoUrlVal.startsWith('data:') && !photoUrlVal.startsWith('blob:') && photoUrlVal !== DEFAULT_CONFIG.photoUrl) {
                 diff.p = photoUrlVal;
-            } else if (!currentConfig.photoUrl.startsWith('data:') && currentConfig.photoUrl !== DEFAULT_CONFIG.photoUrl) {
+            } else if (!currentConfig.photoUrl.startsWith('data:') && !currentConfig.photoUrl.startsWith('blob:') && currentConfig.photoUrl !== DEFAULT_CONFIG.photoUrl) {
                 diff.p = currentConfig.photoUrl;
             }
 
@@ -2244,7 +2288,7 @@
             if (draftSongConfig.melody !== DEFAULT_CONFIG.melody) diff.ml = draftSongConfig.melody;
             if (draftSongConfig.instrument !== DEFAULT_CONFIG.instrument) diff.in = draftSongConfig.instrument;
             if (draftSongConfig.tempo !== DEFAULT_CONFIG.tempo) diff.tp = draftSongConfig.tempo;
-            if (draftSongConfig.customAudioUrl && draftSongConfig.customAudioUrl.startsWith('http')) {
+            if (draftSongConfig.customAudioUrl && !draftSongConfig.customAudioUrl.startsWith('data:') && !draftSongConfig.customAudioUrl.startsWith('blob:')) {
                 diff.au = draftSongConfig.customAudioUrl;
             }
             if (draftSongConfig.customSongTitle !== DEFAULT_CONFIG.customSongTitle) {
