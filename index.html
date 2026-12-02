@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selamat Ulang Tahun! 🎂🌸</title>
+    <title>Selamat Ulang Tahun! 🎂💖</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
@@ -20,26 +20,14 @@
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
-                        plum: {
-                            950: '#4c0519',
-                            900: '#831843',
-                            800: '#9d174d',
-                            700: '#be185d',
-                        },
-                        rosepink: {
-                            100: '#ffe4ef',
-                            200: '#fbcfe8',
-                            300: '#f9a8d4',
-                            400: '#f472b6',
-                            500: '#ec4899',
-                            600: '#db2777',
-                            soft: '#ff85b3',
-                        },
-                        ivory: {
-                            50: '#4c0519',
-                            100: '#831843',
-                            200: '#9d174d',
-                            300: '#be185d',
+                        rosepetal: {
+                            50: '#fff0f6',
+                            100: '#ffe3ec',
+                            200: '#ffccd5',
+                            300: '#ff8fa3',
+                            400: '#ff4d6d',
+                            500: '#c9184a',
+                            600: '#800f2f',
                         }
                     },
                     animation: {
@@ -53,7 +41,7 @@
                         },
                         twinkle: {
                             '0%, 100%': { opacity: '0.25', transform: 'scale(0.85)' },
-                            '50%': { opacity: '0.95', transform: 'scale(1.25)' },
+                            '50%': { opacity: '0.9', transform: 'scale(1.2)' },
                         }
                     }
                 }
@@ -63,59 +51,58 @@
 
     <style>
         /* =================================================================
-           TEMA TERANG GRADASI PINK (PASTEL BLUSH & ROSE GRADIENT)
+           TEMA TERANG GRADASI PINK (PASTEL BLUSH & ROSE QUARTZ)
         ================================================================== */
         body {
-            background-color: #fff1f5;
+            background-color: #fff0f6;
             color: #4c0519;
             overflow-x: hidden;
         }
 
-        /* Latar Belakang Gradasi Pink Terang yang Lembut & Bercahaya */
-        .bg-light-pink-gradient {
-            background: linear-gradient(135deg, #fff5f8 0%, #ffe4ef 35%, #fbcfe8 72%, #f9a8d4 100%);
+        .bg-pink-gradient {
+            background: linear-gradient(135deg, #fff5f8 0%, #ffe0ec 35%, #ffc2d9 70%, #ffb3d1 100%);
             background-attachment: fixed;
         }
 
-        /* Panel Glassmorphism Putih-Pink Terang */
-        .glass-light-pink {
-            background: rgba(255, 255, 255, 0.74);
+        /* Light Glassmorphism dengan Nuansa Putih & Pink Lembut */
+        .glass-light-card {
+            background: rgba(255, 255, 255, 0.78);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(244, 114, 182, 0.35);
-            box-shadow: 0 18px 42px rgba(219, 39, 119, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 143, 179, 0.45);
+            box-shadow: 0 18px 40px rgba(219, 39, 119, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
 
-        .glass-light-pink-elevated {
-            background: rgba(255, 248, 251, 0.94);
+        .glass-light-elevated {
+            background: rgba(255, 248, 251, 0.95);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
-            border: 1px solid rgba(236, 72, 153, 0.35);
-            box-shadow: 0 25px 60px rgba(157, 23, 77, 0.18), 0 0 30px rgba(244, 114, 182, 0.15);
+            border: 1px solid rgba(244, 114, 182, 0.5);
+            box-shadow: 0 25px 60px rgba(157, 23, 77, 0.22), 0 0 30px rgba(244, 114, 182, 0.2);
         }
 
         /* =================================================================
-           GAYA FRAME FOTO ESTETIK (POLAROID, BULAT & ROSE-GOLD)
+           GAYA FRAME FOTO (POLAROID PINK, LINGKARAN & ROSE-GOLD)
         ================================================================== */
         .photo-frame-polaroid {
             background: linear-gradient(180deg, #ffffff 0%, #fff5f8 100%);
             padding: 14px 14px 22px 14px;
-            border-radius: 22px;
-            border: 1.5px solid rgba(244, 114, 182, 0.4);
-            box-shadow: 0 20px 45px rgba(190, 24, 93, 0.14), 0 4px 12px rgba(244, 114, 182, 0.12);
+            border-radius: 24px;
+            border: 1.5px solid #fbcfe8;
+            box-shadow: 0 20px 45px rgba(219, 39, 119, 0.16), inset 0 0 0 4px rgba(255, 255, 255, 0.8);
             transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
         }
         .photo-frame-polaroid:hover {
             transform: translateY(-4px) rotate(-1deg);
-            box-shadow: 0 26px 55px rgba(190, 24, 93, 0.2);
+            box-shadow: 0 26px 52px rgba(219, 39, 119, 0.22);
         }
 
         .photo-frame-circle {
-            background: linear-gradient(135deg, #ffffff 0%, #ffe4ef 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #ffe4e6 100%);
             padding: 14px;
             border-radius: 9999px;
-            border: 3px solid #f472b6;
-            box-shadow: 0 20px 45px rgba(190, 24, 93, 0.16), inset 0 0 0 4px rgba(255, 255, 255, 0.9);
+            border: 4px solid #f472b6;
+            box-shadow: 0 20px 45px rgba(236, 72, 153, 0.2), inset 0 0 0 4px rgba(255, 255, 255, 0.9);
             transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .photo-frame-circle:hover {
@@ -123,11 +110,11 @@
         }
 
         .photo-frame-rosegold {
-            background: linear-gradient(135deg, #fbcfe8 0%, #ffffff 50%, #f9a8d4 100%);
+            background: linear-gradient(135deg, #f9a8d4 0%, #fde68a 50%, #f472b6 100%);
             padding: 14px;
             border-radius: 28px;
-            border: 2px solid #ec4899;
-            box-shadow: 0 20px 48px rgba(219, 39, 119, 0.18), inset 0 0 0 5px #fff5f8;
+            border: 3px solid #ec4899;
+            box-shadow: 0 22px 48px rgba(236, 72, 153, 0.25), inset 0 0 0 4px #fff1f2;
             transition: transform 0.4s ease;
         }
         .photo-frame-rosegold:hover {
@@ -140,7 +127,7 @@
         }
         .transform-style-3d {
             transform-style: preserve-3d;
-            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .backface-hidden {
             backface-visibility: hidden;
@@ -150,39 +137,21 @@
             transform: rotateY(180deg);
         }
 
-        /* Animasi Amplop Pembuka Pastel Rose Silk */
-        .envelope-wrapper {
-            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .envelope-flap {
-            transform-origin: top;
-            transition: transform 0.6s ease-in-out, z-index 0.2s;
-        }
-        .envelope-open .envelope-flap {
-            transform: rotateX(180deg);
-            z-index: 0;
-        }
-        .envelope-open .envelope-letter {
-            transform: translateY(-78px);
-        }
-        .envelope-letter {
-            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s;
-        }
-
-        /* Partikel Kilau Pink & Putih di Latar Belakang */
+        /* Partikel Kilau Cahaya Pink & Putih di Latar Belakang */
         .star-particle {
             position: fixed;
             border-radius: 50%;
             pointer-events: none;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
             animation: twinkle infinite ease-in-out;
         }
 
-        /* Animasi Balon Pink & Pastel Melayang */
+        /* Animasi Balon Pastel Pink Melayang */
         .balloon {
             position: fixed;
             bottom: -150px;
             border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-            opacity: 0.75;
+            opacity: 0.82;
             pointer-events: none;
             z-index: 5;
             animation: riseUp linear forwards;
@@ -194,13 +163,13 @@
             left: 50%;
             width: 1px;
             height: 35px;
-            background: rgba(190, 24, 93, 0.35);
+            background: rgba(219, 39, 119, 0.35);
             transform: translateX(-50%);
         }
         @keyframes riseUp {
             0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.78; }
-            90% { opacity: 0.68; }
+            10% { opacity: 0.85; }
+            90% { opacity: 0.75; }
             100% { transform: translateY(-125vh) rotate(12deg); opacity: 0; }
         }
 
@@ -238,9 +207,9 @@
             animation: emberFade 1.5s ease-out forwards;
         }
         @keyframes emberFade {
-            0% { opacity: 1; fill: #ec4899; }
+            0% { opacity: 1; fill: #fb923c; }
             40% { opacity: 0.9; fill: #f43f5e; }
-            100% { opacity: 0; fill: #9d174d; }
+            100% { opacity: 0; fill: #9ca3af; }
         }
 
         /* Kepulan Asap Realistis Saat Lilin Diklik/Padam */
@@ -275,19 +244,37 @@
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
 
+        /* Animasi Lipatan & Surat Saat Amplop Dibuka */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .envelope-letter {
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+        .envelope-open .envelope-letter {
+            transform: translateY(-34px) scale(1.03);
+        }
+
         /* Equalizer Visual Animasi untuk Pemutar Musik */
         .eq-bar {
             width: 3px;
             border-radius: 9999px;
-            background: linear-gradient(to top, #db2777, #f472b6);
+            background: linear-gradient(to top, #ec4899, #f472b6);
             height: 4px;
             transition: height 0.2s ease;
         }
         .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.75s ease-in-out infinite; }
         .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.55s ease-in-out infinite 0.15s; }
         .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.85s ease-in-out infinite 0.3s; }
-        .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.65s ease-in-out infinite 0.1s; }
-
+        .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.65s ease-in-out infinite 0.2s; }
         @keyframes eqBounce {
             0%, 100% { height: 4px; }
             50% { height: 15px; }
@@ -297,7 +284,7 @@
         input[type="range"].pink-slider {
             -webkit-appearance: none;
             appearance: none;
-            background: rgba(236, 72, 153, 0.22);
+            background: rgba(236, 72, 153, 0.2);
             height: 6px;
             border-radius: 9999px;
         }
@@ -327,7 +314,7 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #ffe4ef;
+            background: #ffe4e6;
         }
         ::-webkit-scrollbar-thumb {
             background: #f472b6;
@@ -338,58 +325,59 @@
         }
     </style>
 </head>
-<body class="bg-light-pink-gradient min-h-screen font-sans antialiased text-rose-950 selection:bg-pink-500 selection:text-white">
+<body class="bg-pink-gradient min-h-screen font-sans antialiased text-rose-950 selection:bg-pink-500 selection:text-white">
 
-    <!-- Lapisan Partikel Berkilau, Balon & Konfeti -->
+    <!-- Lapisan Kilau Cahaya, Balon & Konfeti -->
     <div id="stars-container" class="fixed inset-0 pointer-events-none z-0"></div>
     <div id="balloons-container" class="fixed inset-0 pointer-events-none z-10 overflow-hidden"></div>
     <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+    <canvas id="flower-bloom-canvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
 
     <!-- =====================================================================
-         1. LAYAR PEMBUKA: AMPLOP KEJUTAN PASTEL PINK SILK
+         1. LAYAR PEMBUKA: AMPLOP PASTEL PINK & SEGEL HATI
     ====================================================================== -->
-    <div id="intro-screen" class="fixed inset-0 z-30 flex flex-col items-center justify-center p-4 bg-light-pink-gradient transition-opacity duration-700">
+    <div id="intro-screen" class="fixed inset-0 z-30 flex flex-col items-center justify-center p-4 bg-pink-gradient transition-opacity duration-700">
         <div class="text-center mb-8 max-w-md">
             <span class="inline-block px-3.5 py-1 rounded-full bg-white/80 border border-pink-300 text-pink-700 text-xs font-semibold tracking-wider uppercase mb-3 shadow-sm">
                 ✨ Kejutan Spesial Untukmu ✨
             </span>
             <h2 class="font-serif text-2xl sm:text-3xl font-bold text-rose-950">
-                Ada Pesan Hangat Menantimu
+                Ada Pesan Manis Untukmu
             </h2>
             <p class="text-xs sm:text-sm text-rose-800/80 mt-1.5">
-                Ketuk segel hati di bawah untuk membuka kartu ucapan
+                Ketuk segel hati di bawah untuk membuka amplop
             </p>
         </div>
 
-        <!-- Amplop Interaktif Pastel Pink -->
+        <!-- Amplop Interaktif Pastel Rose Silk -->
         <div id="envelope-box" onclick="openSurprise()" class="envelope-wrapper relative w-72 sm:w-80 h-48 sm:h-52 cursor-pointer group select-none">
             <!-- Badan Belakang Amplop -->
-            <div class="absolute inset-0 rounded-2xl bg-pink-200 border border-pink-300 shadow-xl"></div>
+            <div class="absolute inset-0 rounded-2xl bg-pink-200/90 border border-pink-300 shadow-xl"></div>
 
             <!-- Kartu Surat di Dalam Amplop -->
-            <div class="envelope-letter absolute inset-x-4 top-3 bottom-3 rounded-xl bg-gradient-to-b from-white to-rose-50 p-4 flex flex-col items-center justify-center text-center shadow-md border border-pink-100 z-10">
+            <div class="envelope-letter absolute inset-x-4 top-3 bottom-3 rounded-xl bg-gradient-to-b from-white to-pink-50 p-4 flex flex-col items-center justify-center text-center shadow-md border border-pink-200 z-10">
                 <span class="text-xs font-semibold uppercase tracking-widest text-pink-600">Untuk</span>
                 <p id="preview-recipient-envelope" class="font-serif italic text-lg sm:text-xl font-bold text-rose-950 mt-0.5 truncate max-w-full">
                     Sahabat Spesial
                 </p>
-                <span class="text-[11px] text-pink-600/85 mt-1">Selamat Ulang Tahun! 🎂</span>
+                <span class="text-xs text-pink-500 mt-1">Selamat Ulang Tahun! 🎂</span>
             </div>
 
-            <!-- Lipatan Depan Amplop -->
+            <!-- Lipatan Depan Amplop Pink Lembut -->
             <div class="absolute inset-0 rounded-2xl overflow-hidden z-20 pointer-events-none">
-                <div class="absolute inset-0 bg-gradient-to-tr from-pink-300 via-rose-200 to-pink-200 opacity-95" style="clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);"></div>
+                <div class="absolute inset-0 bg-gradient-to-tr from-rose-200 via-pink-100 to-white opacity-95" style="clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);"></div>
                 <div class="absolute inset-0 border border-pink-300/80 rounded-2xl"></div>
             </div>
 
             <!-- Flap Penutup Atas Amplop -->
             <div class="envelope-flap absolute inset-x-0 top-0 h-28 sm:h-32 z-30 pointer-events-none">
-                <div class="w-full h-full bg-gradient-to-b from-rose-300 to-pink-200 rounded-t-2xl border-t border-white/80 shadow-md" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+                <div class="w-full h-full bg-gradient-to-b from-pink-300 to-rose-200 rounded-t-2xl border-t border-white/80 shadow-md" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
             </div>
 
             <!-- Segel Lilin Pink Berbentuk Hati (Presisi di Tengah Amplop) -->
             <div class="absolute inset-0 z-40 flex items-center justify-center pointer-events-none">
-                <div id="wax-seal" class="pointer-events-auto w-14 h-14 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 border-2 border-white shadow-lg shadow-pink-500/35 flex items-center justify-center text-white group-hover:scale-110 transition-all duration-300 animate-pulse-soft">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 translate-y-[0.5px]" aria-hidden="true">
+                <div id="wax-seal" class="pointer-events-auto w-14 h-14 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 border-2 border-white shadow-lg shadow-pink-500/40 flex items-center justify-center text-white group-hover:scale-110 transition-all duration-300 animate-pulse-soft">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6" aria-hidden="true">
                         <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
                     </svg>
                 </div>
@@ -401,9 +389,9 @@
          PEMUTAR MUSIK MELAYANG & EQUALIZER (POJOK KANAN ATAS)
     ====================================================================== -->
     <div id="audio-control-wrapper" class="fixed top-4 right-4 z-30 hidden opacity-0 transition-opacity duration-500 max-w-[calc(100vw-2rem)]">
-        <div class="flex items-center gap-1.5 sm:gap-2 px-3 py-2 rounded-full glass-light-pink shadow-lg">
+        <div class="flex items-center gap-1.5 sm:gap-2 px-3 py-2 rounded-full glass-light-card shadow-lg">
             <!-- Tombol Play / Pause -->
-            <button id="audio-toggle-btn" onclick="toggleMusic()" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-full hover:bg-pink-500/10 text-rose-900 transition-all text-left" title="Putar / Jeda Lagu">
+            <button id="audio-toggle-btn" onclick="toggleMusic()" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-full hover:bg-pink-500/10 text-rose-950 transition-all text-left" title="Putar / Jeda Lagu">
                 <div id="eq-visualizer" class="flex items-end gap-0.5 h-4 w-4 justify-center shrink-0">
                     <span class="eq-bar"></span>
                     <span class="eq-bar"></span>
@@ -417,7 +405,7 @@
             </button>
 
             <!-- Pembatas Vertikal -->
-            <div class="w-px h-5 bg-pink-300"></div>
+            <div class="w-px h-5 bg-pink-200"></div>
 
             <!-- Tombol Pintas Kustomisasi Lagu -->
             <button onclick="openCustomizeModal('song')" class="p-2 rounded-full hover:bg-pink-500/15 text-pink-600 hover:text-rose-900 transition-colors" title="Ganti & Kustomisasi Lagu">
@@ -449,63 +437,51 @@
                 <p id="display-recipient" class="font-serif italic text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-rose-500 to-fuchsia-600 px-2 py-1">
                     Sahabat Spesial
                 </p>
-                <div class="h-1 w-3/4 mx-auto bg-gradient-to-r from-transparent via-pink-400 to-transparent rounded-full mt-1"></div>
+                <div class="h-1 w-2/3 mx-auto mt-2 rounded-full bg-gradient-to-r from-transparent via-pink-500 to-transparent"></div>
             </div>
         </header>
 
         <!-- SECTION FRAME FOTO KENANGAN SPESIAL -->
         <section id="photo-frame-section" class="my-6 sm:my-8 flex flex-col items-center justify-center">
             <div class="relative max-w-sm w-full mx-auto">
-                <!-- Ornamen Bunga & Kilau Dekoratif di Sudut Bingkai -->
+                <!-- Ornamen Bunga & Kilau di Sudut Frame -->
                 <span class="absolute -top-3 -left-2 z-20 text-2xl sm:text-3xl select-none drop-shadow-sm">🌸</span>
                 <span class="absolute -top-3 -right-2 z-20 text-xl sm:text-2xl select-none drop-shadow-sm">✨</span>
                 <span class="absolute -bottom-3 -right-2 z-20 text-2xl sm:text-3xl select-none drop-shadow-sm">💖</span>
 
-                <!-- Container Bingkai Foto (Dapat Berganti Gaya: Polaroid / Bulat / Rose-Gold) -->
+                <!-- Container Bingkai Foto (Dapat Berganti Gaya: Polaroid / Lingkaran / Rose-Gold) -->
                 <div id="photo-frame-container" class="photo-frame-polaroid relative overflow-hidden">
                     <!-- Area Gambar -->
                     <div id="photo-aspect-wrapper" class="relative w-full aspect-square overflow-hidden rounded-2xl bg-pink-100 group">
                         <img id="display-photo"
-                             src="https://placehold.co/600x600/fbcfe8/9d174d?text=Kenangan+Manis+%F0%9F%8C%B8"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x600/fce7f3/be185d?text=Foto+Spesial+%F0%9F%92%96';"
+                             src="https://placehold.co/600x600/ffe4e6/be185d?text=Foto+Kenangan+%F0%9F%92%96"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x600/fce7f3/db2777?text=Momen+Spesial+%F0%9F%8C%B8';"
                              alt="Foto Kenangan Ulang Tahun"
                              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
 
                         <!-- Overlay Tombol Cepat Ganti Foto saat Hover/Tap -->
-                        <label for="quick-photo-upload" class="absolute inset-0 bg-rose-950/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center cursor-pointer text-white p-4 text-center">
+                        <label for="quick-photo-upload" class="absolute inset-0 bg-rose-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center cursor-pointer text-white p-4 text-center">
                             <span class="px-4 py-2 rounded-full bg-white/95 text-rose-900 text-xs font-bold shadow-md flex items-center gap-1.5">
-                                📷 Ganti Foto di Bingkai
+                                📸 Ganti Foto di Frame
                             </span>
-                            <span class="text-[11px] text-white/95 mt-1.5 drop-shadow">Klik untuk memilih foto dari galeri</span>
+                            <span class="text-[11px] text-white/95 mt-1.5 drop-shadow">Klik untuk memilih gambar dari galeri</span>
                         </label>
                         <input type="file" id="quick-photo-upload" accept="image/*" onchange="handlePhotoFileUpload(event, true)" class="hidden">
                     </div>
 
-                    <!-- Caption / Keterangan di Bawah Foto -->
+                    <!-- Caption / Keterangan Manis di Bawah Foto -->
                     <div id="photo-caption-area" class="pt-3.5 px-2 text-center">
-                        <p id="display-photo-caption" class="font-serif italic text-base sm:text-lg font-semibold text-rose-900">
+                        <p id="display-photo-caption" class="font-serif italic text-lg sm:text-xl font-semibold text-rose-900">
                             Momen Spesial yang Tak Terlupakan ✨
                         </p>
                     </div>
-                </div>
-
-                <!-- Bar Kontrol Mini di Bawah Bingkai Foto -->
-                <div class="mt-3.5 flex items-center justify-center gap-2">
-                    <label for="quick-photo-upload" class="cursor-pointer px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-white border border-pink-300 text-pink-700 text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5">
-                        <span>🖼️</span>
-                        <span>Unggah Foto</span>
-                    </label>
-                    <button type="button" onclick="openCustomizeModal('photo')" class="px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-white border border-pink-300 text-rose-800 text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5">
-                        <span>🎀</span>
-                        <span>Atur Bingkai</span>
-                    </button>
                 </div>
             </div>
         </section>
 
         <!-- SECTION KUE ULANG TAHUN & 5 LILIN INTERAKTIF (API STATIS) -->
         <section class="my-8 sm:my-10 flex flex-col items-center justify-center">
-            <div class="relative glass-light-pink rounded-3xl p-6 sm:p-10 max-w-lg w-full text-center overflow-hidden">
+            <div class="relative glass-light-card rounded-3xl p-6 sm:p-10 max-w-lg w-full text-center overflow-hidden">
                 
                 <!-- Cahaya Ambient Hangat dari Lilin -->
                 <div id="cake-ambient-glow" class="absolute top-12 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-pink-300/45 blur-3xl pointer-events-none"></div>
@@ -513,128 +489,129 @@
                 <!-- Petunjuk Interaksi & Penghitung Lilin Menyala -->
                 <div id="candle-instruction" class="relative z-10 mb-3 space-y-2">
                     <span class="inline-block px-4 py-1.5 rounded-full bg-pink-100/90 border border-pink-300 text-pink-800 text-xs sm:text-sm font-semibold">
-                        ✨ Buat permohonan dan tiup lilinmu ✨
+                        ✨ Buat permohonan dan tiup lilinnya ✨
                     </span>
-                    <div class="flex items-center justify-center gap-2 text-xs text-rose-900/85">
+                    <div class="flex items-center justify-center gap-2 text-xs text-rose-900">
                         <span class="inline-block w-2 h-2 rounded-full bg-pink-500"></span>
-                        <span id="lit-counter-text" class="font-semibold text-rose-900">5 lilin masih menyala — klik setiap lilin untuk meniupnya</span>
+                        <span id="lit-counter-text" class="font-semibold text-rose-950">5 lilin masih menyala — klik setiap lilin untuk meniupnya</span>
                     </div>
                 </div>
 
                 <!-- Pesan Selebrasi Saat Semua Lilin Padam -->
                 <div id="wish-message" class="hidden relative z-10 mb-4">
-                    <div class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-pink-100 via-rose-100 to-pink-100 border border-pink-400 text-rose-900 text-sm sm:text-base font-bold shadow-sm">
-                        Selamat Ulang Tahun! Semoga semua harapanmu terkabul 🎉🌸
+                    <div class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-pink-100 via-rose-100 to-pink-100 border border-pink-400 text-rose-950 text-sm sm:text-base font-bold shadow-sm">
+                        Selamat Ulang Tahun! Semoga semua impianmu terkabul 🎉💖
                     </div>
                 </div>
 
-                <!-- SVG Kue Ulang Tahun Pastel Pink & Berry dengan 5 Lilin Berapi Statis -->
+                <!-- SVG Kue Ulang Tahun Pastel Pink & Putih dengan 5 Lilin Berapi Statis -->
                 <div class="relative z-10 w-64 h-64 sm:w-72 sm:h-72 mx-auto select-none">
                     <svg viewBox="0 0 280 260" class="w-full h-full overflow-visible drop-shadow-xl">
                         <defs>
                             <!-- Gradien Halo Cahaya Lilin -->
                             <radialGradient id="candleHaloGrad" cx="50%" cy="50%" r="50%">
                                 <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9" />
-                                <stop offset="45%" stop-color="#f472b6" stop-opacity="0.38" />
+                                <stop offset="45%" stop-color="#f472b6" stop-opacity="0.35" />
                                 <stop offset="100%" stop-color="#f472b6" stop-opacity="0" />
                             </radialGradient>
                             <!-- Gradien Api Lilin -->
                             <linearGradient id="flameOuterGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-                                <stop offset="0%" stop-color="#ec4899" />
-                                <stop offset="48%" stop-color="#fb923c" />
+                                <stop offset="0%" stop-color="#f43f5e" />
+                                <stop offset="45%" stop-color="#f59e0b" />
                                 <stop offset="100%" stop-color="#fef08a" />
                             </linearGradient>
-                            <!-- Gradien Kue Strawberry Rose Velvet -->
-                            <linearGradient id="chocoBottomGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#f472b6" />
-                                <stop offset="50%" stop-color="#f9a8d4" />
-                                <stop offset="100%" stop-color="#ec4899" />
-                            </linearGradient>
-                            <linearGradient id="chocoTopGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <!-- Gradien Kue Pastel Pink -->
+                            <linearGradient id="pinkCakeBottom" x1="0%" y1="0%" x2="100%" y2="0%">
                                 <stop offset="0%" stop-color="#f9a8d4" />
                                 <stop offset="50%" stop-color="#fbcfe8" />
                                 <stop offset="100%" stop-color="#f472b6" />
                             </linearGradient>
-                            <!-- Gradien Glossy Berry Drip -->
-                            <linearGradient id="pinkDripGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#be185d" />
+                            <linearGradient id="pinkCakeTop" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#fbcfe8" />
+                                <stop offset="50%" stop-color="#fce7f3" />
+                                <stop offset="100%" stop-color="#f9a8d4" />
+                            </linearGradient>
+                            <!-- Gradien Krim Leleh Strawberry Rose -->
+                            <linearGradient id="strawberryDripGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#fb7185" />
                                 <stop offset="50%" stop-color="#ec4899" />
                                 <stop offset="100%" stop-color="#db2777" />
                             </linearGradient>
                         </defs>
 
-                        <!-- Piring Kue Porselen Putih & List Rose-Gold -->
-                        <ellipse cx="140" cy="232" rx="116" ry="18" fill="#f472b6" opacity="0.25" />
-                        <ellipse cx="140" cy="226" rx="112" ry="16" fill="#ffffff" stroke="url(#pinkDripGrad)" stroke-width="2" />
-                        <ellipse cx="140" cy="224" rx="96" ry="12" fill="#fff1f5" />
+                        <!-- Piring Porselen Putih & Emas -->
+                        <ellipse cx="140" cy="233" rx="116" ry="18" fill="#f472b6" opacity="0.22" />
+                        <ellipse cx="140" cy="227" rx="112" ry="16" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.5" />
+                        <ellipse cx="140" cy="225" rx="96" ry="12" fill="#fff1f2" />
 
-                        <!-- Layer Bawah Kue -->
-                        <path d="M52 164 L52 212 C52 224, 228 224, 228 212 L228 164 Z" fill="url(#chocoBottomGrad)" stroke="#db2777" stroke-width="1.2" />
-                        <ellipse cx="140" cy="164" rx="88" ry="15" fill="#fbcfe8" />
+                        <!-- Layer Bawah Kue Pastel Pink -->
+                        <path d="M52 164 L52 212 C52 224, 228 224, 228 212 L228 164 Z" fill="url(#pinkCakeBottom)" />
+                        <ellipse cx="140" cy="164" rx="88" ry="15" fill="#fce7f3" />
 
-                        <!-- Pita Magenta & Mutiara Putih di Layer Bawah -->
-                        <path d="M52 204 C52 215, 228 215, 228 204" fill="none" stroke="url(#pinkDripGrad)" stroke-width="3.5" />
-                        <circle cx="72" cy="211" r="3" fill="#ffffff" />
-                        <circle cx="95" cy="214" r="3" fill="#ffffff" />
-                        <circle cx="118" cy="215.5" r="3" fill="#ffffff" />
-                        <circle cx="140" cy="216" r="3.8" fill="#ffe4ef" stroke="#be185d" stroke-width="1" />
-                        <circle cx="162" cy="215.5" r="3" fill="#ffffff" />
-                        <circle cx="185" cy="214" r="3" fill="#ffffff" />
-                        <circle cx="208" cy="211" r="3" fill="#ffffff" />
+                        <!-- Pita Krim Putih di Tengah Layer Bawah -->
+                        <path d="M52 188 Q 140 202 228 188" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.85" />
+
+                        <!-- Mutiara Gula Putih & Rose di Bawah Kue -->
+                        <circle cx="72" cy="211" r="3.4" fill="#ffffff" />
+                        <circle cx="95" cy="214" r="3.4" fill="#fb7185" />
+                        <circle cx="118" cy="215.5" r="3.4" fill="#ffffff" />
+                        <circle cx="140" cy="216" r="4" fill="#ec4899" stroke="#ffffff" stroke-width="1" />
+                        <circle cx="162" cy="215.5" r="3.4" fill="#ffffff" />
+                        <circle cx="185" cy="214" r="3.4" fill="#fb7185" />
+                        <circle cx="208" cy="211" r="3.4" fill="#ffffff" />
 
                         <!-- Layer Atas Kue -->
-                        <path d="M74 114 L74 160 C74 170, 206 170, 206 160 L206 114 Z" fill="url(#chocoTopGrad)" stroke="#ec4899" stroke-width="1.2" />
-                        <ellipse cx="140" cy="114" rx="66" ry="13" fill="#ffe4ef" />
+                        <path d="M74 114 L74 160 C74 170, 206 170, 206 160 L206 114 Z" fill="url(#pinkCakeTop)" />
+                        <ellipse cx="140" cy="114" rx="66" ry="13" fill="#fff5f7" />
 
-                        <!-- Lelehan Ganache Krim Berry Glossy (Drip Icing) -->
-                        <path d="M74 114 C74 126, 84 140, 90 140 C96 140, 99 124, 106 124 C113 124, 115 146, 123 146 C131 146, 133 126, 140 126 C147 126, 149 144, 157 144 C165 144, 167 124, 174 124 C181 124, 184 138, 190 138 C196 138, 206 125, 206 114 C206 122, 74 122, 74 114 Z" fill="url(#pinkDripGrad)" opacity="0.95" />
+                        <!-- Lelehan Krim Strawberry Pink (Drip Icing) -->
+                        <path d="M74 114 C74 126, 84 140, 90 140 C96 140, 99 124, 106 124 C113 124, 115 146, 123 146 C131 146, 133 126, 140 126 C147 126, 149 144, 157 144 C165 144, 167 124, 174 124 C181 124, 184 138, 190 138 C196 138, 206 125, 206 114 C206 122, 74 122, 74 114 Z" fill="url(#strawberryDripGrad)" />
 
-                        <!-- Krim Swirl Putih-Pink & Ceri di Atas Kue -->
-                        <circle cx="84" cy="114" r="5" fill="#ffffff" stroke="#f472b6" stroke-width="1" />
-                        <circle cx="196" cy="114" r="5" fill="#ffffff" stroke="#f472b6" stroke-width="1" />
-                        <circle cx="106" cy="119" r="4" fill="#ffe4ef" />
-                        <circle cx="174" cy="119" r="4" fill="#ffe4ef" />
-                        <circle cx="140" cy="121" r="4.5" fill="#be185d" />
+                        <!-- Taburan Sprinkles & Hati Mini -->
+                        <circle cx="102" cy="113" r="2.2" fill="#ffffff" />
+                        <circle cx="122" cy="118" r="2.2" fill="#fbbf24" />
+                        <circle cx="158" cy="117" r="2.2" fill="#ffffff" />
+                        <circle cx="178" cy="112" r="2.2" fill="#fbbf24" />
 
                         <!-- ===============================================================
                              5 LILIN ULANG TAHUN INDIVIDUAL (API STATIS MENYATU DENGAN SUMBU)
                         ================================================================ -->
                         
-                        <!-- LILIN 1 -->
+                        <!-- LILIN 1 (Kiri Luar) -->
                         <g class="candle-unit" data-candle="0" onclick="toggleSingleCandle(0, event)">
                             <rect x="83" y="34" width="22" height="78" fill="transparent" />
                             <circle class="candle-halo" cx="94" cy="56" r="24" fill="url(#candleHaloGrad)" />
-                            <rect x="90" y="72" width="8" height="38" rx="3" fill="#ffffff" stroke="#ec4899" stroke-width="1.2" />
+                            <rect x="90" y="72" width="8" height="38" rx="3" fill="#ffffff" stroke="#f472b6" stroke-width="1.2" />
                             <path d="M90 80 L98 85 M90 90 L98 95 M90 100 L98 105" stroke="#ec4899" stroke-width="1.8" />
-                            <line x1="94" y1="72" x2="94" y2="66" stroke="#4c0519" stroke-width="1.8" stroke-linecap="round" />
+                            <line x1="94" y1="72" x2="94" y2="66" stroke="#831843" stroke-width="1.8" stroke-linecap="round" />
                             <circle class="wick-ember" cx="94" cy="66" r="2" />
                             <g class="candle-flame-group">
                                 <path d="M94 44 C100 53, 100.5 62, 94 67 C87.5 62, 88 53, 94 44 Z" fill="url(#flameOuterGrad)" />
                                 <path d="M94 51 C97 57, 97.5 62, 94 65.5 C90.5 62, 91 57, 94 51 Z" fill="#ffffff" />
                             </g>
                             <g class="smoke-trail" id="smoke-0">
-                                <circle cx="94" cy="62" r="3" fill="#9d174d" opacity="0.5" />
-                                <circle cx="97" cy="54" r="4" fill="#be185d" opacity="0.4" />
-                                <circle cx="91" cy="46" r="4.5" fill="#db2777" opacity="0.3" />
+                                <circle cx="94" cy="62" r="3" fill="#9ca3af" opacity="0.65" />
+                                <circle cx="97" cy="54" r="4" fill="#d1d5db" opacity="0.5" />
+                                <circle cx="91" cy="46" r="4.5" fill="#e5e7eb" opacity="0.4" />
                             </g>
                         </g>
 
-                        <!-- LILIN 2 -->
+                        <!-- LILIN 2 (Kiri Dalam) -->
                         <g class="candle-unit" data-candle="1" onclick="toggleSingleCandle(1, event)">
                             <rect x="106" y="30" width="22" height="80" fill="transparent" />
                             <circle class="candle-halo" cx="117" cy="52" r="24" fill="url(#candleHaloGrad)" />
-                            <rect x="113" y="68" width="8" height="40" rx="3" fill="#ffe4ef" stroke="#db2777" stroke-width="1.2" />
+                            <rect x="113" y="68" width="8" height="40" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="1.2" />
                             <path d="M113 77 L121 82 M113 87 L121 92 M113 97 L121 102" stroke="#db2777" stroke-width="1.8" />
-                            <line x1="117" y1="68" x2="117" y2="62" stroke="#4c0519" stroke-width="1.8" stroke-linecap="round" />
+                            <line x1="117" y1="68" x2="117" y2="62" stroke="#831843" stroke-width="1.8" stroke-linecap="round" />
                             <circle class="wick-ember" cx="117" cy="62" r="2" />
                             <g class="candle-flame-group">
                                 <path d="M117 40 C123 49, 123.5 58, 117 63 C110.5 58, 111 49, 117 40 Z" fill="url(#flameOuterGrad)" />
                                 <path d="M117 47 C120 53, 120.5 58, 117 61.5 C113.5 58, 114 53, 117 47 Z" fill="#ffffff" />
                             </g>
                             <g class="smoke-trail" id="smoke-1">
-                                <circle cx="117" cy="58" r="3" fill="#9d174d" opacity="0.5" />
-                                <circle cx="120" cy="50" r="4" fill="#be185d" opacity="0.4" />
-                                <circle cx="114" cy="42" r="4.5" fill="#db2777" opacity="0.3" />
+                                <circle cx="117" cy="58" r="3" fill="#9ca3af" opacity="0.65" />
+                                <circle cx="120" cy="50" r="4" fill="#d1d5db" opacity="0.5" />
+                                <circle cx="114" cy="42" r="4.5" fill="#e5e7eb" opacity="0.4" />
                             </g>
                         </g>
 
@@ -642,56 +619,56 @@
                         <g class="candle-unit" data-candle="2" onclick="toggleSingleCandle(2, event)">
                             <rect x="129" y="25" width="22" height="84" fill="transparent" />
                             <circle class="candle-halo" cx="140" cy="47" r="26" fill="url(#candleHaloGrad)" />
-                            <rect x="136" y="63" width="8" height="44" rx="3" fill="#ffffff" stroke="#be185d" stroke-width="1.3" />
-                            <path d="M136 72 L144 77 M136 82 L144 87 M136 92 L144 97" stroke="#be185d" stroke-width="1.8" />
-                            <line x1="140" y1="63" x2="140" y2="57" stroke="#4c0519" stroke-width="1.8" stroke-linecap="round" />
+                            <rect x="136" y="63" width="8" height="44" rx="3" fill="#ffffff" stroke="#db2777" stroke-width="1.3" />
+                            <path d="M136 72 L144 77 M136 82 L144 87 M136 92 L144 97" stroke="#f59e0b" stroke-width="1.8" />
+                            <line x1="140" y1="63" x2="140" y2="57" stroke="#831843" stroke-width="1.8" stroke-linecap="round" />
                             <circle class="wick-ember" cx="140" cy="57" r="2" />
                             <g class="candle-flame-group">
                                 <path d="M140 34 C146.5 44, 147 53, 140 58 C133 53, 133.5 44, 140 34 Z" fill="url(#flameOuterGrad)" />
                                 <path d="M140 42 C143 48, 143.5 53, 140 56.5 C136.5 53, 137 48, 140 42 Z" fill="#ffffff" />
                             </g>
                             <g class="smoke-trail" id="smoke-2">
-                                <circle cx="140" cy="53" r="3" fill="#9d174d" opacity="0.5" />
-                                <circle cx="143" cy="45" r="4" fill="#be185d" opacity="0.4" />
-                                <circle cx="137" cy="37" r="4.5" fill="#db2777" opacity="0.3" />
+                                <circle cx="140" cy="53" r="3" fill="#9ca3af" opacity="0.65" />
+                                <circle cx="143" cy="45" r="4" fill="#d1d5db" opacity="0.5" />
+                                <circle cx="137" cy="37" r="4.5" fill="#e5e7eb" opacity="0.4" />
                             </g>
                         </g>
 
-                        <!-- LILIN 4 -->
+                        <!-- LILIN 4 (Kanan Dalam) -->
                         <g class="candle-unit" data-candle="3" onclick="toggleSingleCandle(3, event)">
                             <rect x="152" y="30" width="22" height="80" fill="transparent" />
                             <circle class="candle-halo" cx="163" cy="52" r="24" fill="url(#candleHaloGrad)" />
-                            <rect x="159" y="68" width="8" height="40" rx="3" fill="#ffe4ef" stroke="#db2777" stroke-width="1.2" />
+                            <rect x="159" y="68" width="8" height="40" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="1.2" />
                             <path d="M159 77 L167 82 M159 87 L167 92 M159 97 L167 102" stroke="#db2777" stroke-width="1.8" />
-                            <line x1="163" y1="68" x2="163" y2="62" stroke="#4c0519" stroke-width="1.8" stroke-linecap="round" />
+                            <line x1="163" y1="68" x2="163" y2="62" stroke="#831843" stroke-width="1.8" stroke-linecap="round" />
                             <circle class="wick-ember" cx="163" cy="62" r="2" />
                             <g class="candle-flame-group">
                                 <path d="M163 40 C169 49, 169.5 58, 163 63 C156.5 58, 157 49, 163 40 Z" fill="url(#flameOuterGrad)" />
                                 <path d="M163 47 C166 53, 166.5 58, 163 61.5 C159.5 58, 160 53, 163 47 Z" fill="#ffffff" />
                             </g>
                             <g class="smoke-trail" id="smoke-3">
-                                <circle cx="163" cy="58" r="3" fill="#9d174d" opacity="0.5" />
-                                <circle cx="166" cy="50" r="4" fill="#be185d" opacity="0.4" />
-                                <circle cx="160" cy="42" r="4.5" fill="#db2777" opacity="0.3" />
+                                <circle cx="163" cy="58" r="3" fill="#9ca3af" opacity="0.65" />
+                                <circle cx="166" cy="50" r="4" fill="#d1d5db" opacity="0.5" />
+                                <circle cx="160" cy="42" r="4.5" fill="#e5e7eb" opacity="0.4" />
                             </g>
                         </g>
 
-                        <!-- LILIN 5 -->
+                        <!-- LILIN 5 (Kanan Luar) -->
                         <g class="candle-unit" data-candle="4" onclick="toggleSingleCandle(4, event)">
                             <rect x="175" y="34" width="22" height="78" fill="transparent" />
                             <circle class="candle-halo" cx="186" cy="56" r="24" fill="url(#candleHaloGrad)" />
-                            <rect x="182" y="72" width="8" height="38" rx="3" fill="#ffffff" stroke="#ec4899" stroke-width="1.2" />
+                            <rect x="182" y="72" width="8" height="38" rx="3" fill="#ffffff" stroke="#f472b6" stroke-width="1.2" />
                             <path d="M182 80 L190 85 M182 90 L190 95 M182 100 L190 105" stroke="#ec4899" stroke-width="1.8" />
-                            <line x1="186" y1="72" x2="186" y2="66" stroke="#4c0519" stroke-width="1.8" stroke-linecap="round" />
+                            <line x1="186" y1="72" x2="186" y2="66" stroke="#831843" stroke-width="1.8" stroke-linecap="round" />
                             <circle class="wick-ember" cx="186" cy="66" r="2" />
                             <g class="candle-flame-group">
                                 <path d="M186 44 C192 53, 192.5 62, 186 67 C179.5 62, 180 53, 186 44 Z" fill="url(#flameOuterGrad)" />
                                 <path d="M186 51 C189 57, 189.5 62, 186 65.5 C182.5 62, 183 57, 186 51 Z" fill="#ffffff" />
                             </g>
                             <g class="smoke-trail" id="smoke-4">
-                                <circle cx="186" cy="62" r="3" fill="#9d174d" opacity="0.5" />
-                                <circle cx="189" cy="54" r="4" fill="#be185d" opacity="0.4" />
-                                <circle cx="183" cy="46" r="4.5" fill="#db2777" opacity="0.3" />
+                                <circle cx="186" cy="62" r="3" fill="#9ca3af" opacity="0.65" />
+                                <circle cx="189" cy="54" r="4" fill="#d1d5db" opacity="0.5" />
+                                <circle cx="183" cy="46" r="4.5" fill="#e5e7eb" opacity="0.4" />
                             </g>
                         </g>
                     </svg>
@@ -699,37 +676,37 @@
 
                 <!-- Tombol Aksi Cepat Lilin -->
                 <div class="relative z-10 mt-3 flex flex-wrap justify-center gap-3">
-                    <button id="blow-all-btn" onclick="blowAllCandles()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-400 hover:to-rose-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-pink-500/25 transition-all active:scale-95">
+                    <button id="blow-all-btn" onclick="blowAllCandles()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white text-xs sm:text-sm font-bold shadow-md shadow-pink-500/30 transition-all active:scale-95">
                         🌬️ Tiup Semua Lilin
                     </button>
-                    <button id="relight-all-btn" onclick="relightAllCandles()" class="hidden px-5 py-2.5 rounded-full bg-white/85 hover:bg-white border border-pink-300 text-pink-700 text-xs sm:text-sm font-semibold shadow-sm transition-all active:scale-95">
+                    <button id="relight-all-btn" onclick="relightAllCandles()" class="hidden px-5 py-2.5 rounded-full bg-white hover:bg-pink-50 border border-pink-300 text-pink-700 text-xs sm:text-sm font-semibold shadow-sm transition-all active:scale-95">
                         🔥 Nyalakan Lilin Lagi
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION KARTU UCAPAN HANGAT UTAMA (LIGHT PINK GLASSMORPHISM) -->
+        <!-- SECTION KARTU UCAPAN HANGAT UTAMA -->
         <section class="my-10 sm:my-14">
-            <div class="relative glass-light-pink rounded-3xl p-7 sm:p-12 max-w-2xl mx-auto">
-                <!-- Ikon Kutipan Pink -->
+            <div class="relative glass-light-card rounded-3xl p-7 sm:p-12 max-w-2xl mx-auto">
+                <!-- Ikon Kutipan -->
                 <div class="w-12 h-12 rounded-2xl bg-pink-100 border border-pink-300 flex items-center justify-center text-pink-600 font-serif text-3xl font-bold mb-6 mx-auto shadow-sm">
-                    “
+                    ❝
                 </div>
 
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-center text-rose-900 mb-6">
-                    Doa & Ucapan Untukmu
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-center text-rose-950 mb-6">
+                    Doa & Harapan Terbaik Untukmu
                 </h2>
 
-                <div id="display-message" class="text-rose-950/90 text-base sm:text-lg leading-relaxed space-y-4 text-center font-normal whitespace-pre-line">
+                <div id="display-message" class="text-rose-900 text-base sm:text-lg leading-relaxed space-y-4 text-center font-normal whitespace-pre-line">
                     Selamat bertambah usia! Semoga di tahun yang baru ini, setiap langkahmu selalu dipenuhi kebahagiaan, kesehatan yang melimpah, dan keberkahan yang tak terhingga.
 
                     Terima kasih telah menjadi pribadi yang luar biasa dan membawa cahaya hangat bagi orang-orang di sekitarmu. Teruslah bersinar dan wujudkan semua mimpi indahmu!
                 </div>
 
-                <!-- Garis Pemisah & Nama Pengirim -->
+                <!-- Garis Pemisah & Tanda Tangan -->
                 <div class="mt-8 pt-6 border-t border-pink-200 flex flex-col items-center">
-                    <p class="text-xs uppercase tracking-widest text-rose-800/75 mb-1">Dengan penuh kasih & kehangatan,</p>
+                    <p id="display-closing" class="text-xs uppercase tracking-widest text-rose-700/75 mb-1">Salam hangat & doa terbaik untukmu,</p>
                     <p id="display-sender" class="font-serif italic text-xl sm:text-2xl font-bold text-pink-700">
                         Seseorang yang Menyayangimu
                     </p>
@@ -737,14 +714,14 @@
             </div>
         </section>
 
-        <!-- SECTION INTERAKTIF: 4 KARTU HARAPAN 3D (PASTEL PINK FLIP CARDS) -->
+        <!-- SECTION INTERAKTIF: 4 KARTU HARAPAN 3D -->
         <section class="my-12 sm:my-16">
             <div class="text-center mb-8">
                 <h3 class="font-serif text-2xl sm:text-3xl font-bold text-rose-950">
                     4 Kotak Harapan Spesial
                 </h3>
                 <p class="text-rose-800/80 text-sm sm:text-base mt-1">
-                    Ketuk setiap kartu untuk membuka doa manis di dalamnya 🌸
+                    Ketuk setiap kartu untuk membuka doa di baliknya 💌
                 </p>
             </div>
 
@@ -752,12 +729,12 @@
                 <!-- Kartu 1: Kesehatan -->
                 <div class="perspective-1000 h-48 cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
                     <div class="card-inner relative w-full h-full transform-style-3d rounded-2xl">
-                        <div class="backface-hidden absolute inset-0 glass-light-pink rounded-2xl p-5 flex flex-col items-center justify-center text-center hover:border-pink-400 transition-colors">
+                        <div class="backface-hidden absolute inset-0 glass-light-card rounded-2xl p-5 flex flex-col items-center justify-center text-center hover:border-pink-400 transition-colors">
                             <span class="text-3xl mb-2.5">🌸</span>
                             <h4 class="font-serif font-bold text-lg text-pink-700">Kesehatan</h4>
-                            <span class="text-xs text-rose-800/75 mt-2">Ketuk untuk membuka</span>
+                            <span class="text-xs text-rose-700/75 mt-2">Ketuk untuk membuka</span>
                         </div>
-                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-white via-pink-50 to-rose-100 rounded-2xl p-5 flex flex-col items-center justify-center text-center border border-pink-300 shadow-lg">
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-white via-pink-50 to-rose-100 rounded-2xl p-5 flex flex-col items-center justify-center text-center border border-pink-400/70 shadow-lg">
                             <p id="display-wish-1" class="text-sm text-rose-950 font-medium leading-relaxed">
                                 Semoga tubuh dan pikiranmu selalu diberi kesehatan, ketenangan hati, serta energi positif setiap hari.
                             </p>
@@ -768,12 +745,12 @@
                 <!-- Kartu 2: Kebahagiaan -->
                 <div class="perspective-1000 h-48 cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
                     <div class="card-inner relative w-full h-full transform-style-3d rounded-2xl">
-                        <div class="backface-hidden absolute inset-0 glass-light-pink rounded-2xl p-5 flex flex-col items-center justify-center text-center hover:border-pink-400 transition-colors">
+                        <div class="backface-hidden absolute inset-0 glass-light-card rounded-2xl p-5 flex flex-col items-center justify-center text-center hover:border-pink-400 transition-colors">
                             <span class="text-3xl mb-2.5">✨</span>
-                            <h4 class="font-serif font-bold text-lg text-pink-700">Kebahagiaan</h4>
-                            <span class="text-xs text-rose-800/75 mt-2">Ketuk untuk membuka</span>
+                            <h4 class="font-serif font-bold text-lg text-rose-600">Kebahagiaan</h4>
+                            <span class="text-xs text-rose-700/75 mt-2">Ketuk untuk membuka</span>
                         </div>
-                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-white via-pink-50 to-rose-100 rounded-2xl p-5 flex flex-col items-center justify-center text-center border border-pink-300 shadow-lg">
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-white via-rose-50 to-pink-100 rounded-2xl p-5 flex flex-col items-center justify-center text-center border border-rose-400/70 shadow-lg">
                             <p id="display-wish-2" class="text-sm text-rose-950 font-medium leading-relaxed">
                                 Semoga selalu ada alasan untuk tersenyum lebar dan rasa syukur di setiap langkah perjalananmu tahun ini.
                             </p>
@@ -784,12 +761,12 @@
                 <!-- Kartu 3: Kesuksesan -->
                 <div class="perspective-1000 h-48 cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
                     <div class="card-inner relative w-full h-full transform-style-3d rounded-2xl">
-                        <div class="backface-hidden absolute inset-0 glass-light-pink rounded-2xl p-5 flex flex-col items-center justify-center text-center hover:border-pink-400 transition-colors">
-                            <span class="text-3xl mb-2.5">👑</span>
-                            <h4 class="font-serif font-bold text-lg text-pink-700">Kesuksesan</h4>
-                            <span class="text-xs text-rose-800/75 mt-2">Ketuk untuk membuka</span>
+                        <div class="backface-hidden absolute inset-0 glass-light-card rounded-2xl p-5 flex flex-col items-center justify-center text-center hover:border-fuchsia-400 transition-colors">
+                            <span class="text-3xl mb-2.5">🦋</span>
+                            <h4 class="font-serif font-bold text-lg text-fuchsia-700">Kesuksesan</h4>
+                            <span class="text-xs text-rose-700/75 mt-2">Ketuk untuk membuka</span>
                         </div>
-                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-white via-pink-50 to-rose-100 rounded-2xl p-5 flex flex-col items-center justify-center text-center border border-pink-300 shadow-lg">
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-white via-fuchsia-50 to-pink-100 rounded-2xl p-5 flex flex-col items-center justify-center text-center border border-fuchsia-400/70 shadow-lg">
                             <p id="display-wish-3" class="text-sm text-rose-950 font-medium leading-relaxed">
                                 Semoga segala rencana baik dan cita-cita besar yang sedang kamu perjuangkan dimudahkan hingga tercapai.
                             </p>
@@ -800,12 +777,12 @@
                 <!-- Kartu 4: Cinta & Tawa -->
                 <div class="perspective-1000 h-48 cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
                     <div class="card-inner relative w-full h-full transform-style-3d rounded-2xl">
-                        <div class="backface-hidden absolute inset-0 glass-light-pink rounded-2xl p-5 flex flex-col items-center justify-center text-center hover:border-pink-400 transition-colors">
+                        <div class="backface-hidden absolute inset-0 glass-light-card rounded-2xl p-5 flex flex-col items-center justify-center text-center hover:border-pink-400 transition-colors">
                             <span class="text-3xl mb-2.5">💖</span>
                             <h4 class="font-serif font-bold text-lg text-pink-700">Cinta & Tawa</h4>
-                            <span class="text-xs text-rose-800/75 mt-2">Ketuk untuk membuka</span>
+                            <span class="text-xs text-rose-700/75 mt-2">Ketuk untuk membuka</span>
                         </div>
-                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-white via-pink-50 to-rose-100 rounded-2xl p-5 flex flex-col items-center justify-center text-center border border-pink-300 shadow-lg">
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-white via-pink-50 to-purple-100 rounded-2xl p-5 flex flex-col items-center justify-center text-center border border-pink-400/70 shadow-lg">
                             <p id="display-wish-4" class="text-sm text-rose-950 font-medium leading-relaxed">
                                 Semoga kamu selalu dikelilingi oleh orang-orang tulus yang menyayangi dan menghadirkan tawa hangat.
                             </p>
@@ -817,9 +794,9 @@
 
         <!-- Tombol Pemicu Konfeti Ekstra -->
         <div class="text-center mt-8">
-            <button onclick="fireConfettiBurst()" class="px-6 py-3 rounded-full glass-light-pink hover:bg-white text-pink-700 text-sm font-bold transition-all active:scale-95 inline-flex items-center gap-2 shadow-md">
-                <span>🎊</span>
-                <span>Rayakan Lagi!</span>
+            <button onclick="fireConfettiBurst()" class="px-6 py-3 rounded-full glass-light-card hover:bg-white text-pink-700 text-sm font-bold transition-all active:scale-95 inline-flex items-center gap-2 shadow-md">
+                <span>🎉</span>
+                <span>Taburkan Konfeti Lagi!</span>
             </button>
         </div>
 
@@ -828,7 +805,7 @@
     <!-- =====================================================================
          5. TOMBOL KUSTOMISASI UCAPAN, FOTO & LAGU (POJOK KANAN BAWAH)
     ====================================================================== -->
-    <button onclick="openCustomizeModal('greeting')" class="fixed bottom-4 right-4 z-30 flex items-center gap-2 px-4 py-2.5 rounded-full glass-light-pink hover:bg-white text-rose-900 text-xs sm:text-sm font-bold transition-all hover:scale-105 shadow-lg" title="Ubah Ucapan, Foto & Lagu">
+    <button onclick="openCustomizeModal('greeting')" class="fixed bottom-4 right-4 z-30 flex items-center gap-2 px-4 py-2.5 rounded-full glass-light-card hover:bg-white text-rose-950 text-xs sm:text-sm font-bold transition-all hover:scale-105 shadow-lg" title="Ubah Ucapan, Foto & Lagu">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-pink-600" viewBox="0 0 20 20" fill="currentColor">
             <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
         </svg>
@@ -836,27 +813,27 @@
     </button>
 
     <!-- =====================================================================
-         MODAL KUSTOMISASI UCAPAN, FOTO & LAGU (LIGHT PINK GLASSMORPHISM)
+         MODAL KUSTOMISASI UCAPAN, FOTO & LAGU (LIGHT PINK GRADIENT THEME)
     ====================================================================== -->
     <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-rose-950/40 backdrop-blur-md">
-        <div class="glass-light-pink-elevated rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
+        <div class="glass-light-elevated rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
             
             <!-- Header Modal -->
             <div class="flex items-center justify-between pb-4 border-b border-pink-200">
                 <div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-rose-900">
-                        ✨ Kustomisasi Spesial
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-rose-950">
+                        ✨ Kustomisasi Ucapan, Foto & Lagu
                     </h3>
-                    <p class="text-xs text-rose-800/75 mt-0.5">Atur pesan ucapan, frame foto, dan lagu latar</p>
+                    <p class="text-xs text-rose-700/80 mt-0.5">Atur pesan ucapan, bingkai foto, dan lagu latar spesial</p>
                 </div>
                 <button onclick="closeCustomizeModal()" class="w-8 h-8 rounded-full bg-pink-100 hover:bg-pink-200 flex items-center justify-center text-rose-900 font-bold transition-colors">
                     ✕
                 </button>
             </div>
 
-            <!-- Navigasi 3 Tab Modal: Ucapan, Foto & Lagu -->
+            <!-- Navigasi 3 Tab Modal: Ucapan, Frame Foto & Lagu -->
             <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-pink-100/80 border border-pink-200 mt-5">
-                <button id="tab-btn-greeting" onclick="switchCustomizeTab('greeting')" class="py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-sm">
+                <button id="tab-btn-greeting" onclick="switchCustomizeTab('greeting')" class="py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-sm">
                     💌 Ucapan
                 </button>
                 <button id="tab-btn-photo" onclick="switchCustomizeTab('photo')" class="py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-rose-800 hover:bg-white/60">
@@ -880,7 +857,7 @@
                         <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
                             Label / Usia Spesial
                         </label>
-                        <input type="text" id="input-badge" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Contoh: Sweet 21st Birthday!">
+                        <input type="text" id="input-badge" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Contoh: Happy 21st Birthday!">
                     </div>
                 </div>
 
@@ -891,11 +868,19 @@
                     <textarea id="input-message" rows="4" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Tulis ucapan hangatmu di sini..."></textarea>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
-                        Nama Pengirim
-                    </label>
-                    <input type="text" id="input-sender" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Contoh: Sahabatmu, Raka">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
+                            Kalimat Penutup Ucapan
+                        </label>
+                        <input type="text" id="input-closing" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Contoh: Salam hangat & doa terbaik,">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
+                            Nama Pengirim / Tanda Tangan
+                        </label>
+                        <input type="text" id="input-sender" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-sm text-rose-950" placeholder="Contoh: Sahabatmu, Raka">
+                    </div>
                 </div>
 
                 <!-- Kustomisasi 4 Kartu Harapan -->
@@ -913,7 +898,7 @@
                             <input type="text" id="input-wish-2" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-rose-800 mb-1">👑 Kartu 3 (Kesuksesan)</label>
+                            <label class="block text-[11px] font-semibold text-rose-800 mb-1">🦋 Kartu 3 (Kesuksesan)</label>
                             <input type="text" id="input-wish-3" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-pink-300 focus:border-pink-500 focus:outline-none text-xs text-rose-950">
                         </div>
                         <div>
@@ -929,40 +914,40 @@
                 <!-- Pilihan Gaya Bingkai -->
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-2">
-                        1. Pilih Gaya Frame Foto
+                        1. Pilih Gaya Bingkai Foto
                     </label>
                     <div class="grid grid-cols-3 gap-2">
                         <button type="button" data-frame="polaroid" onclick="selectFrameStyle('polaroid')" class="frame-style-card py-2.5 px-2 rounded-xl border border-pink-500 bg-pink-100 text-center text-xs font-bold text-rose-950 transition-all">
                             📸 Polaroid Pink
                         </button>
-                        <button type="button" data-frame="circle" onclick="selectFrameStyle('circle')" class="frame-style-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/80 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all">
+                        <button type="button" data-frame="circle" onclick="selectFrameStyle('circle')" class="frame-style-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/90 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all">
                             ⭕ Lingkaran Manis
                         </button>
-                        <button type="button" data-frame="rosegold" onclick="selectFrameStyle('rosegold')" class="frame-style-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/80 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all">
-                            👑 Rose-Gold
+                        <button type="button" data-frame="rosegold" onclick="selectFrameStyle('rosegold')" class="frame-style-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/90 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all">
+                            ✨ Rose-Gold
                         </button>
                     </div>
                 </div>
 
                 <!-- Unggah Foto dari Galeri -->
-                <div class="p-4 rounded-2xl bg-white/80 border border-pink-200 space-y-3">
+                <div class="p-4 rounded-2xl bg-white/85 border border-pink-200 space-y-3">
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
                             2. Unggah Foto dari Perangkat
                         </label>
                         <label class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-pink-300 hover:border-pink-500 rounded-xl cursor-pointer bg-pink-50/70 transition-colors">
-                            <span class="text-2xl mb-1">📷</span>
+                            <span class="text-2xl mb-1">🖼️</span>
                             <span id="uploaded-photo-name" class="text-xs font-semibold text-rose-900 text-center">
-                                Pilih foto kenangan (.jpg, .png, .webp)
+                                Pilih gambar dari galeri (.jpg, .png, .webp)
                             </span>
-                            <span class="text-[10px] text-rose-700/75 mt-0.5">Langsung tampil di frame foto</span>
+                            <span class="text-[10px] text-rose-700/75 mt-0.5">Langsung tampil di bingkai foto</span>
                             <input type="file" id="modal-photo-upload" accept="image/*" onchange="handlePhotoFileUpload(event, false)" class="hidden">
                         </label>
                     </div>
 
                     <div class="relative flex py-1 items-center">
                         <div class="flex-grow border-t border-pink-200"></div>
-                        <span class="flex-shrink mx-3 text-[10px] font-semibold uppercase tracking-widest text-rose-700/70">Atau Gunakan URL Gambar</span>
+                        <span class="flex-shrink mx-3 text-[10px] font-semibold uppercase tracking-widest text-rose-600/70">Atau Gunakan URL Gambar</span>
                         <div class="flex-grow border-t border-pink-200"></div>
                     </div>
 
@@ -994,9 +979,9 @@
                             <div class="text-sm font-bold flex items-center gap-1.5">🎹 Melodi Bawaan</div>
                             <div class="text-[11px] text-rose-800/80 mt-0.5">4 lagu & 3 instrumen</div>
                         </button>
-                        <button type="button" id="source-custom-btn" onclick="selectSongSource('custom')" class="p-3 rounded-2xl border text-left transition-all bg-white/80 border-pink-200 text-rose-800 hover:border-pink-400">
+                        <button type="button" id="source-custom-btn" onclick="selectSongSource('custom')" class="p-3 rounded-2xl border text-left transition-all bg-white/90 border-pink-200 text-rose-800 hover:border-pink-400">
                             <div class="text-sm font-bold flex items-center gap-1.5">🎧 Audio / MP3 Sendiri</div>
-                            <div class="text-[11px] text-rose-800/80 mt-0.5">Upload file atau URL MP3</div>
+                            <div class="text-[11px] text-rose-700/75 mt-0.5">Upload file atau URL MP3</div>
                         </button>
                     </div>
                 </div>
@@ -1010,19 +995,19 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="melody-options-grid">
                             <button type="button" data-melody="happyBirthday" onclick="selectMelodyPreset('happyBirthday')" class="melody-card p-3 rounded-xl border border-pink-500 bg-pink-100 text-left transition-all">
                                 <div class="text-xs sm:text-sm font-bold text-rose-950">🎂 Happy Birthday (Klasik)</div>
-                                <div class="text-[11px] text-rose-800/75">Hangat & tradisional</div>
+                                <div class="text-[11px] text-rose-800/80">Hangat & tradisional</div>
                             </button>
-                            <button type="button" data-melody="selamatUltah" onclick="selectMelodyPreset('selamatUltah')" class="melody-card p-3 rounded-xl border border-pink-200 bg-white/80 text-left transition-all hover:border-pink-400">
+                            <button type="button" data-melody="selamatUltah" onclick="selectMelodyPreset('selamatUltah')" class="melody-card p-3 rounded-xl border border-pink-200 bg-white/90 text-left transition-all hover:border-pink-400">
                                 <div class="text-xs sm:text-sm font-bold text-rose-950">🎉 Selamat Ulang Tahun</div>
-                                <div class="text-[11px] text-rose-800/75">Ceria & penuh semangat</div>
+                                <div class="text-[11px] text-rose-800/80">Ceria & penuh semangat</div>
                             </button>
-                            <button type="button" data-melody="twinkleStarlight" onclick="selectMelodyPreset('twinkleStarlight')" class="melody-card p-3 rounded-xl border border-pink-200 bg-white/80 text-left transition-all hover:border-pink-400">
+                            <button type="button" data-melody="twinkleStarlight" onclick="selectMelodyPreset('twinkleStarlight')" class="melody-card p-3 rounded-xl border border-pink-200 bg-white/90 text-left transition-all hover:border-pink-400">
                                 <div class="text-xs sm:text-sm font-bold text-rose-950">🌙 Twinkle Starlight</div>
-                                <div class="text-[11px] text-rose-800/75">Romantis & lembut</div>
+                                <div class="text-[11px] text-rose-800/80">Romantis & lembut</div>
                             </button>
-                            <button type="button" data-melody="canonInD" onclick="selectMelodyPreset('canonInD')" class="melody-card p-3 rounded-xl border border-pink-200 bg-white/80 text-left transition-all hover:border-pink-400">
+                            <button type="button" data-melody="canonInD" onclick="selectMelodyPreset('canonInD')" class="melody-card p-3 rounded-xl border border-pink-200 bg-white/90 text-left transition-all hover:border-pink-400">
                                 <div class="text-xs sm:text-sm font-bold text-rose-950">👑 Canon in D</div>
-                                <div class="text-[11px] text-rose-800/75">Elegan & berkelas</div>
+                                <div class="text-[11px] text-rose-800/80">Elegan & berkelas</div>
                             </button>
                         </div>
                     </div>
@@ -1035,16 +1020,16 @@
                             <button type="button" data-inst="musicBox" onclick="selectInstrumentStyle('musicBox')" class="inst-card py-2.5 px-2 rounded-xl border border-pink-500 bg-pink-100 text-center text-xs font-bold text-rose-950 transition-all">
                                 ✨ Music Box
                             </button>
-                            <button type="button" data-inst="softPiano" onclick="selectInstrumentStyle('softPiano')" class="inst-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/80 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all">
+                            <button type="button" data-inst="softPiano" onclick="selectInstrumentStyle('softPiano')" class="inst-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/90 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all">
                                 🎹 Soft Piano
                             </button>
-                            <button type="button" data-inst="dreamySynth" onclick="selectInstrumentStyle('dreamySynth')" class="inst-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/80 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all">
+                            <button type="button" data-inst="dreamySynth" onclick="selectInstrumentStyle('dreamySynth')" class="inst-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/90 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all">
                                 🌌 Dreamy Synth
                             </button>
                         </div>
                     </div>
 
-                    <div class="p-3.5 rounded-2xl bg-white/80 border border-pink-200">
+                    <div class="p-3.5 rounded-2xl bg-white/85 border border-pink-200">
                         <div class="flex items-center justify-between mb-2">
                             <label for="input-tempo" class="text-xs font-bold uppercase tracking-wider text-rose-900">
                                 4. Kecepatan / Tempo Lagu
@@ -1054,7 +1039,7 @@
                             </span>
                         </div>
                         <input type="range" id="input-tempo" min="0.75" max="1.35" step="0.05" value="1.00" oninput="updateTempoDisplay(this.value)" class="pink-slider w-full">
-                        <div class="flex justify-between text-[10px] text-rose-800/70 mt-1">
+                        <div class="flex justify-between text-[10px] text-rose-700/75 mt-1">
                             <span>0.75x (Lambat)</span>
                             <span>1.00x</span>
                             <span>1.35x (Cepat)</span>
@@ -1064,7 +1049,7 @@
 
                 <!-- Panel Opsi Upload File Audio / URL MP3 -->
                 <div id="custom-audio-panel" class="hidden space-y-4">
-                    <div class="p-4 rounded-2xl bg-white/80 border border-pink-200 space-y-3">
+                    <div class="p-4 rounded-2xl bg-white/85 border border-pink-200 space-y-3">
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">
                                 Unggah File Lagu dari Perangkat
@@ -1074,14 +1059,14 @@
                                 <span id="uploaded-file-name" class="text-xs font-semibold text-rose-900 text-center">
                                     Pilih file audio (.mp3, .wav, .ogg, .m4a)
                                 </span>
-                                <span class="text-[10px] text-rose-700/70 mt-0.5">Diputar langsung dari browser</span>
+                                <span class="text-[10px] text-rose-700/75 mt-0.5">Diputar langsung dari browser</span>
                                 <input type="file" id="input-audio-file" accept="audio/*" onchange="handleAudioFileUpload(event)" class="hidden">
                             </label>
                         </div>
 
                         <div class="relative flex py-1 items-center">
                             <div class="flex-grow border-t border-pink-200"></div>
-                            <span class="flex-shrink mx-3 text-[10px] font-semibold uppercase tracking-widest text-rose-700/70">Atau Gunakan Link URL</span>
+                            <span class="flex-shrink mx-3 text-[10px] font-semibold uppercase tracking-widest text-rose-600/70">Atau Gunakan Link URL</span>
                             <div class="flex-grow border-t border-pink-200"></div>
                         </div>
 
@@ -1107,7 +1092,7 @@
                         <p class="font-bold text-rose-950">Uji Coba Lagu Sekarang</p>
                         <p class="text-rose-800/80 text-[11px]">Dengarkan pengaturan lagu sebelum disimpan</p>
                     </div>
-                    <button type="button" id="preview-song-btn" onclick="previewCustomizedSong()" class="px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="preview-song-btn" onclick="previewCustomizedSong()" class="px-4 py-2 rounded-xl bg-pink-500 hover:bg-pink-400 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 shrink-0">
                         <span id="preview-btn-icon">▶</span>
                         <span id="preview-btn-text">Pratinjau Lagu</span>
                     </button>
@@ -1117,12 +1102,21 @@
             <!-- Footer Modal: Tombol Terapkan & Salin Link -->
             <div class="mt-6 pt-4 border-t border-pink-200 space-y-2.5">
                 <div class="flex flex-col sm:flex-row gap-2.5">
-                    <button onclick="applyCustomization()" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-400 hover:to-rose-500 text-white font-bold text-sm shadow-md transition-all">
+                    <button onclick="applyCustomization()" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white font-bold text-sm shadow-md transition-all">
                         Simpan & Terapkan
                     </button>
-                    <button onclick="copyShareableLink()" class="py-3 px-4 rounded-xl bg-white hover:bg-pink-50 border border-pink-300 text-pink-700 font-bold text-sm transition-all flex items-center justify-center gap-1.5">
+                    <button id="copy-short-link-btn" onclick="copyShareableLink()" class="py-3 px-4 rounded-xl bg-white hover:bg-pink-50 border border-pink-300 text-pink-700 font-bold text-sm transition-all flex items-center justify-center gap-1.5">
                         <span>🔗</span>
-                        <span>Salin Tautan Ucapan</span>
+                        <span id="copy-short-link-label">Salin Tautan Singkat</span>
+                    </button>
+                </div>
+
+                <!-- Kotak Hasil Link yang Sudah Dipersingkat -->
+                <div id="short-link-result-box" class="hidden p-2.5 rounded-xl bg-white/95 border border-pink-300 flex items-center gap-2 shadow-sm">
+                    <span class="px-2 py-0.5 rounded-md bg-pink-100 text-pink-700 text-[10px] font-bold uppercase shrink-0">Link Singkat</span>
+                    <input type="text" id="short-link-output" readonly onclick="this.select()" class="w-full bg-transparent text-xs font-mono text-rose-950 focus:outline-none truncate" value="">
+                    <button type="button" onclick="copyShortLinkInput()" class="px-2.5 py-1.5 rounded-lg bg-pink-500 hover:bg-pink-400 text-white text-xs font-bold shrink-0 transition-colors" title="Salin ulang tautan singkat">
+                        Salin
                     </button>
                 </div>
 
@@ -1138,16 +1132,17 @@
     <audio id="custom-audio-player" loop preload="auto"></audio>
 
     <!-- =====================================================================
-         JAVASCRIPT: LOGIKA INTERAKSI LILIN, FRAME FOTO, KONFETI & LAGU
+         JAVASCRIPT: LOGIKA INTERAKSI LILIN, FRAME FOTO, BUNGA MEKAR & LAGU
     ====================================================================== -->
     <script>
         /**
-         * KONFIGURASI DEFAULT UCAPAN, FRAME FOTO & LAGU
+         * KONFIGURASI DEFAULT UCAPAN, FRAME FOTO & LAGU (LIGHT PINK GRADIENT THEME)
          */
         const DEFAULT_CONFIG = {
             recipient: "Sahabat Spesial",
             badge: "Hari Spesialmu Telah Tiba",
             message: "Selamat bertambah usia! Semoga di tahun yang baru ini, setiap langkahmu selalu dipenuhi kebahagiaan, kesehatan yang melimpah, dan keberkahan yang tak terhingga.\n\nTerima kasih telah menjadi pribadi yang luar biasa dan membawa cahaya hangat bagi orang-orang di sekitarmu. Teruslah bersinar dan wujudkan semua mimpi indahmu!",
+            closing: "Salam hangat & doa terbaik untukmu,",
             sender: "Seseorang yang Menyayangimu",
             wishes: [
                 "Semoga tubuh dan pikiranmu selalu diberi kesehatan, ketenangan hati, serta energi positif setiap hari.",
@@ -1155,840 +1150,174 @@
                 "Semoga segala rencana baik dan cita-cita besar yang sedang kamu perjuangkan dimudahkan hingga tercapai.",
                 "Semoga kamu selalu dikelilingi oleh orang-orang tulus yang menyayangi dan menghadirkan tawa hangat."
             ],
-            photoUrl: "https://placehold.co/600x600/fbcfe8/9d174d?text=Kenangan+Manis+%F0%9F%8C%B8",
+            photoUrl: "https://placehold.co/600x600/ffe4e6/be185d?text=Foto+Kenangan+%F0%9F%92%96",
             photoCaption: "Momen Spesial yang Tak Terlupakan ✨",
-            frameStyle: "polaroid",      // 'polaroid' | 'circle' | 'rosegold'
-            songSource: "synth",         // 'synth' | 'custom'
-            melody: "happyBirthday",     // 'happyBirthday' | 'selamatUltah' | 'twinkleStarlight' | 'canonInD'
-            instrument: "musicBox",      // 'musicBox' | 'softPiano' | 'dreamySynth'
-            tempo: 1.0,                  // 0.75 - 1.35
+            frameStyle: "polaroid", // 'polaroid' | 'circle' | 'rosegold'
+            songSource: "synth",    // 'synth' | 'custom'
+            melody: "happyBirthday",
+            instrument: "musicBox",
+            tempo: 1.0,
             customAudioUrl: "",
-            customSongTitle: "Lagu Spesial Ulang Tahun"
+            customSongTitle: "Lagu Spesial Untukmu"
         };
 
-        let currentConfig = {
-            ...DEFAULT_CONFIG,
-            wishes: [...DEFAULT_CONFIG.wishes]
+        // State aktif halaman
+        let currentConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        let draftFrameStyle = DEFAULT_CONFIG.frameStyle;
+        let draftSongConfig = {
+            songSource: DEFAULT_CONFIG.songSource,
+            melody: DEFAULT_CONFIG.melody,
+            instrument: DEFAULT_CONFIG.instrument,
+            tempo: DEFAULT_CONFIG.tempo,
+            customAudioUrl: DEFAULT_CONFIG.customAudioUrl,
+            customSongTitle: DEFAULT_CONFIG.customSongTitle
         };
-        let uploadedObjectUrl = "";
-        let uploadedPhotoObjectUrl = "";
-        let isOpened = false;
 
-        // Status 5 lilin (true = menyala, false = padam)
-        const TOTAL_CANDLES = 5;
+        // State 5 lilin kue ulang tahun (true = menyala, false = padam)
         let candleStates = [true, true, true, true, true];
 
         /**
-         * Inisialisasi saat halaman dimuat & baca URL Query Parameters
+         * TABEL FREKUENSI NADA MUSIK (Hz)
          */
-        window.addEventListener('DOMContentLoaded', () => {
-            const params = new URLSearchParams(window.location.search);
-            if (params.has('to')) currentConfig.recipient = params.get('to');
-            if (params.has('badge')) currentConfig.badge = params.get('badge');
-            if (params.has('msg')) currentConfig.message = params.get('msg');
-            if (params.has('from')) currentConfig.sender = params.get('from');
-            
-            if (params.has('w1')) currentConfig.wishes[0] = params.get('w1');
-            if (params.has('w2')) currentConfig.wishes[1] = params.get('w2');
-            if (params.has('w3')) currentConfig.wishes[2] = params.get('w3');
-            if (params.has('w4')) currentConfig.wishes[3] = params.get('w4');
-
-            // Parameter kustomisasi frame foto
-            if (params.has('photo') && params.get('photo')) currentConfig.photoUrl = params.get('photo');
-            if (params.has('caption')) currentConfig.photoCaption = params.get('caption');
-            if (params.has('frame') && ['polaroid', 'circle', 'rosegold'].includes(params.get('frame'))) {
-                currentConfig.frameStyle = params.get('frame');
-            }
-
-            // Parameter kustomisasi lagu
-            if (params.has('src')) currentConfig.songSource = params.get('src');
-            if (params.has('melody') && MELODY_LIBRARY[params.get('melody')]) {
-                currentConfig.melody = params.get('melody');
-            }
-            if (params.has('inst') && ['musicBox', 'softPiano', 'dreamySynth'].includes(params.get('inst'))) {
-                currentConfig.instrument = params.get('inst');
-            }
-            if (params.has('tempo')) {
-                const parsedTempo = parseFloat(params.get('tempo'));
-                if (!isNaN(parsedTempo) && parsedTempo >= 0.75 && parsedTempo <= 1.35) {
-                    currentConfig.tempo = parsedTempo;
-                }
-            }
-            if (params.has('audioUrl')) {
-                currentConfig.customAudioUrl = params.get('audioUrl');
-                if (currentConfig.customAudioUrl) currentConfig.songSource = 'custom';
-            }
-            if (params.has('songTitle')) {
-                currentConfig.customSongTitle = params.get('songTitle');
-            }
-
-            updateDOMTexts();
-            applyFrameStyleToDOM(currentConfig.frameStyle);
-            syncSongModalUI();
-            updateActiveSongBanner();
-            generateTwinklingStars();
-            resizeConfettiCanvas();
-            updateCandleUIState();
-        });
-
-        /**
-         * Membuat partikel kilau pastel pink, rose-gold & putih untuk latar terang
-         */
-        function generateTwinklingStars() {
-            const container = document.getElementById('stars-container');
-            const starColors = ['#ec4899', '#f43f5e', '#ffffff', '#db2777', '#f59e0b'];
-            const starCount = 55;
-
-            for (let i = 0; i < starCount; i++) {
-                const star = document.createElement('div');
-                star.className = 'star-particle';
-                const size = Math.random() * 3.5 + 1.5;
-                star.style.width = `${size}px`;
-                star.style.height = `${size}px`;
-                star.style.backgroundColor = starColors[Math.floor(Math.random() * starColors.length)];
-                star.style.left = `${Math.random() * 100}vw`;
-                star.style.top = `${Math.random() * 100}vh`;
-                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
-                star.style.animationDelay = `${Math.random() * 3}s`;
-                container.appendChild(star);
-            }
-        }
-
-        /**
-         * Memperbarui seluruh teks ucapan, foto, & kartu harapan di DOM
-         */
-        function updateDOMTexts() {
-            document.getElementById('preview-recipient-envelope').textContent = currentConfig.recipient;
-            document.getElementById('display-recipient').textContent = currentConfig.recipient;
-            document.getElementById('display-badge').textContent = currentConfig.badge;
-            document.getElementById('display-message').textContent = currentConfig.message;
-            document.getElementById('display-sender').textContent = currentConfig.sender;
-
-            document.getElementById('display-wish-1').textContent = currentConfig.wishes[0];
-            document.getElementById('display-wish-2').textContent = currentConfig.wishes[1];
-            document.getElementById('display-wish-3').textContent = currentConfig.wishes[2];
-            document.getElementById('display-wish-4').textContent = currentConfig.wishes[3];
-
-            // Update Frame Foto
-            const activePhotoSrc = uploadedPhotoObjectUrl || currentConfig.photoUrl;
-            document.getElementById('display-photo').src = activePhotoSrc;
-            document.getElementById('display-photo-caption').textContent = currentConfig.photoCaption;
-
-            // Sinkronkan input modal
-            document.getElementById('input-recipient').value = currentConfig.recipient;
-            document.getElementById('input-badge').value = currentConfig.badge;
-            document.getElementById('input-message').value = currentConfig.message;
-            document.getElementById('input-sender').value = currentConfig.sender;
-            document.getElementById('input-wish-1').value = currentConfig.wishes[0];
-            document.getElementById('input-wish-2').value = currentConfig.wishes[1];
-            document.getElementById('input-wish-3').value = currentConfig.wishes[2];
-            document.getElementById('input-wish-4').value = currentConfig.wishes[3];
-            document.getElementById('input-photo-url').value = currentConfig.photoUrl.startsWith('https://placehold.co') ? '' : currentConfig.photoUrl;
-            document.getElementById('input-photo-caption').value = currentConfig.photoCaption;
-        }
-
-        /**
-         * ===================================================================
-         * LOGIKA FRAME FOTO (UNGGAH, URL, CAPTION & GAYA BINGKAI)
-         * ===================================================================
-         */
-        let draftFrameStyle = "polaroid";
-
-        function applyFrameStyleToDOM(styleKey) {
-            const container = document.getElementById('photo-frame-container');
-            const aspectWrapper = document.getElementById('photo-aspect-wrapper');
-            const captionArea = document.getElementById('photo-caption-area');
-
-            container.classList.remove('photo-frame-polaroid', 'photo-frame-circle', 'photo-frame-rosegold');
-            aspectWrapper.classList.remove('rounded-2xl', 'rounded-full');
-
-            if (styleKey === 'circle') {
-                container.classList.add('photo-frame-circle');
-                aspectWrapper.classList.add('rounded-full');
-                captionArea.className = "pt-3 pb-1 px-4 text-center";
-            } else if (styleKey === 'rosegold') {
-                container.classList.add('photo-frame-rosegold');
-                aspectWrapper.classList.add('rounded-2xl');
-                captionArea.className = "pt-3.5 px-2 text-center";
-            } else {
-                container.classList.add('photo-frame-polaroid');
-                aspectWrapper.classList.add('rounded-2xl');
-                captionArea.className = "pt-3.5 px-2 text-center";
-            }
-        }
-
-        function selectFrameStyle(styleKey) {
-            draftFrameStyle = styleKey;
-            syncPhotoModalUI();
-        }
-
-        function syncPhotoModalUI() {
-            const activeStyle = draftFrameStyle || currentConfig.frameStyle;
-            document.querySelectorAll('.frame-style-card').forEach(btn => {
-                if (btn.dataset.frame === activeStyle) {
-                    btn.className = "frame-style-card py-2.5 px-2 rounded-xl border border-pink-500 bg-pink-100 text-center text-xs font-bold text-rose-950 transition-all";
-                } else {
-                    btn.className = "frame-style-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/80 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all";
-                }
-            });
-        }
-
-        function handlePhotoFileUpload(event, applyImmediately = false) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            if (uploadedPhotoObjectUrl) {
-                URL.revokeObjectURL(uploadedPhotoObjectUrl);
-            }
-            uploadedPhotoObjectUrl = URL.createObjectURL(file);
-
-            const labelEl = document.getElementById('uploaded-photo-name');
-            if (labelEl) {
-                labelEl.textContent = `✅ Foto terpilih: ${file.name}`;
-            }
-
-            if (applyImmediately) {
-                document.getElementById('display-photo').src = uploadedPhotoObjectUrl;
-                fireConfettiBurst();
-            }
-        }
-
-        /**
-         * ===================================================================
-         * 1. ANIMASI MEMBUKA AMPLOP KEJUTAN
-         * ===================================================================
-         */
-        function openSurprise() {
-            if (isOpened) return;
-            isOpened = true;
-
-            const envelope = document.getElementById('envelope-box');
-            const waxSeal = document.getElementById('wax-seal');
-            const introScreen = document.getElementById('intro-screen');
-            const mainContent = document.getElementById('main-content');
-            const audioWrapper = document.getElementById('audio-control-wrapper');
-
-            waxSeal.style.opacity = '0';
-            waxSeal.style.transform = 'scale(0.5)';
-            envelope.classList.add('envelope-open');
-
-            startBirthdayMusic();
-            fireConfettiBurst();
-            startBalloonSpawner();
-
-            setTimeout(() => {
-                introScreen.style.opacity = '0';
-                introScreen.style.pointerEvents = 'none';
-                
-                mainContent.classList.remove('hidden');
-                audioWrapper.classList.remove('hidden');
-                
-                requestAnimationFrame(() => {
-                    mainContent.style.opacity = '1';
-                    audioWrapper.style.opacity = '1';
-                });
-
-                setTimeout(() => {
-                    introScreen.classList.add('hidden');
-                }, 700);
-            }, 950);
-        }
-
-        /**
-         * ===================================================================
-         * 2. INTERAKSI LILIN INDIVIDUAL (KLIK UNTUK MEMADAMKAN / MENYALAKAN)
-         * ===================================================================
-         */
-        function toggleSingleCandle(index, event) {
-            if (event) event.stopPropagation();
-
-            const wasLit = candleStates[index];
-            candleStates[index] = !wasLit;
-
-            const candleEl = document.querySelector(`.candle-unit[data-candle="${index}"]`);
-            const smokeEl = document.getElementById(`smoke-${index}`);
-
-            if (wasLit) {
-                candleEl.classList.add('extinguished');
-                smokeEl.classList.remove('puffing');
-                void smokeEl.offsetWidth;
-                smokeEl.classList.add('puffing');
-                playBlowSound();
-            } else {
-                candleEl.classList.remove('extinguished');
-                smokeEl.classList.remove('puffing');
-            }
-
-            updateCandleUIState(wasLit);
-        }
-
-        /**
-         * Memadamkan seluruh lilin sekaligus
-         */
-        function blowAllCandles() {
-            let anyLit = false;
-            candleStates.forEach((isLit, idx) => {
-                if (isLit) {
-                    anyLit = true;
-                    candleStates[idx] = false;
-                    const candleEl = document.querySelector(`.candle-unit[data-candle="${idx}"]`);
-                    const smokeEl = document.getElementById(`smoke-${idx}`);
-                    candleEl.classList.add('extinguished');
-                    smokeEl.classList.remove('puffing');
-                    void smokeEl.offsetWidth;
-                    smokeEl.classList.add('puffing');
-                }
-            });
-
-            if (anyLit) {
-                playBlowSound();
-                updateCandleUIState(true);
-            }
-        }
-
-        /**
-         * Menyalakan kembali seluruh 5 lilin
-         */
-        function relightAllCandles() {
-            candleStates = [true, true, true, true, true];
-            document.querySelectorAll('.candle-unit').forEach((el, idx) => {
-                el.classList.remove('extinguished');
-                const smokeEl = document.getElementById(`smoke-${idx}`);
-                if (smokeEl) smokeEl.classList.remove('puffing');
-            });
-            updateCandleUIState(false);
-        }
-
-        /**
-         * Memperbarui indikator jumlah lilin menyala, glow kue, & selebrasi akhir
-         */
-        function updateCandleUIState(justExtinguished = false) {
-            const litCount = candleStates.filter(Boolean).length;
-            const counterText = document.getElementById('lit-counter-text');
-            const instructionBox = document.getElementById('candle-instruction');
-            const wishMsg = document.getElementById('wish-message');
-            const blowAllBtn = document.getElementById('blow-all-btn');
-            const relightAllBtn = document.getElementById('relight-all-btn');
-            const ambientGlow = document.getElementById('cake-ambient-glow');
-
-            const glowRatio = litCount / TOTAL_CANDLES;
-            ambientGlow.style.opacity = (glowRatio * 0.85).toFixed(2);
-            ambientGlow.style.transform = `translate(-50%, 0) scale(${0.6 + glowRatio * 0.4})`;
-
-            if (litCount > 0) {
-                counterText.textContent = `${litCount} lilin masih menyala — klik setiap lilin untuk meniupnya`;
-                instructionBox.classList.remove('hidden');
-                wishMsg.classList.add('hidden');
-                blowAllBtn.classList.remove('hidden');
-                
-                if (litCount < TOTAL_CANDLES) {
-                    relightAllBtn.classList.remove('hidden');
-                } else {
-                    relightAllBtn.classList.add('hidden');
-                }
-            } else {
-                instructionBox.classList.add('hidden');
-                wishMsg.classList.remove('hidden');
-                blowAllBtn.classList.add('hidden');
-                relightAllBtn.classList.remove('hidden');
-
-                if (justExtinguished) {
-                    playCelebrationChime();
-                    fireConfettiBurst();
-                    setTimeout(fireConfettiBurst, 400);
-                    setTimeout(fireConfettiBurst, 800);
-                }
-            }
-        }
-
-        /**
-         * ===================================================================
-         * 3. ANIMASI KONFETI PINK, ROSE-GOLD & PUTIH (HTML5 CANVAS)
-         * ===================================================================
-         */
-        const canvas = document.getElementById('confetti-canvas');
-        const ctx = canvas.getContext('2d');
-        let confettiParticles = [];
-        let confettiAnimationId = null;
-
-        const CONFETTI_COLORS = [
-            '#ff4d94', // Hot Pink
-            '#f472b6', // Rose Pink
-            '#ff85b3', // Soft Pink
-            '#fbcfe8', // Pastel Pink
-            '#f43f5e', // Magenta Rose
-            '#fda4af', // Rose Gold Blush
-            '#ffffff'  // Pure Pearl White
-        ];
-
-        function resizeConfettiCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeConfettiCanvas);
-
-        class ConfettiParticle {
-            constructor(x, y) {
-                this.x = x;
-                this.y = y;
-                this.size = Math.random() * 8 + 5;
-                this.color = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
-                this.speedX = (Math.random() - 0.5) * 16;
-                this.speedY = Math.random() * -16 - 4;
-                this.gravity = 0.32;
-                this.drag = 0.98;
-                this.rotation = Math.random() * 360;
-                this.rotationSpeed = (Math.random() - 0.5) * 10;
-                this.shape = Math.random() > 0.35 ? 'rect' : 'circle';
-                this.opacity = 1;
-            }
-
-            update() {
-                this.speedX *= this.drag;
-                this.speedY += this.gravity;
-                this.x += this.speedX;
-                this.y += this.speedY;
-                this.rotation += this.rotationSpeed;
-
-                if (this.y > canvas.height - 40) {
-                    this.opacity -= 0.025;
-                }
-            }
-
-            draw() {
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, this.opacity);
-                ctx.translate(this.x, this.y);
-                ctx.rotate((this.rotation * Math.PI) / 180);
-                ctx.fillStyle = this.color;
-
-                if (this.shape === 'rect') {
-                    ctx.fillRect(-this.size / 2, -this.size / 4, this.size, this.size / 2);
-                } else {
-                    ctx.beginPath();
-                    ctx.arc(0, 0, this.size / 2.5, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                ctx.restore();
-            }
-        }
-
-        function fireConfettiBurst() {
-            const centerX = canvas.width / 2;
-            const centerY = canvas.height * 0.45;
-
-            for (let i = 0; i < 110; i++) {
-                confettiParticles.push(new ConfettiParticle(centerX, centerY));
-            }
-
-            if (!confettiAnimationId) {
-                animateConfetti();
-            }
-        }
-
-        function animateConfetti() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            confettiParticles.forEach((p, index) => {
-                p.update();
-                p.draw();
-                if (p.opacity <= 0 || p.y > canvas.height + 50) {
-                    confettiParticles.splice(index, 1);
-                }
-            });
-
-            if (confettiParticles.length > 0) {
-                confettiAnimationId = requestAnimationFrame(animateConfetti);
-            } else {
-                confettiAnimationId = null;
-            }
-        }
-
-        /**
-         * ===================================================================
-         * 4. BALON DARK-PINK & ROSE MELAYANG DI LATAR BELAKANG
-         * ===================================================================
-         */
-        let balloonInterval = null;
-
-        function startBalloonSpawner() {
-            if (balloonInterval) return;
-            for (let i = 0; i < 4; i++) {
-                setTimeout(createBalloon, i * 600);
-            }
-            balloonInterval = setInterval(createBalloon, 2800);
-        }
-
-        function createBalloon() {
-            const container = document.getElementById('balloons-container');
-            const balloon = document.createElement('div');
-            balloon.className = 'balloon';
-
-            const colors = [
-                'radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(244, 114, 182, 0.75))',
-                'radial-gradient(circle at 30% 30%, rgba(255, 228, 239, 0.9), rgba(236, 72, 153, 0.72))',
-                'radial-gradient(circle at 30% 30%, rgba(254, 205, 211, 0.9), rgba(244, 63, 94, 0.68))',
-                'radial-gradient(circle at 30% 30%, rgba(250, 232, 255, 0.9), rgba(217, 70, 239, 0.62))'
-            ];
-
-            const size = Math.random() * 28 + 38;
-            balloon.style.width = `${size}px`;
-            balloon.style.height = `${size * 1.2}px`;
-            balloon.style.left = `${Math.random() * 92}vw`;
-            balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
-            balloon.style.border = '1px solid rgba(255, 255, 255, 0.7)';
-
-            const duration = Math.random() * 7 + 11;
-            balloon.style.animationDuration = `${duration}s`;
-
-            container.appendChild(balloon);
-            setTimeout(() => balloon.remove(), duration * 1000);
-        }
-
-        /**
-         * ===================================================================
-         * 5. WEB AUDIO API & PEMUTAR LAGU KUSTOM (SYNTH + UPLOAD/URL MP3)
-         * ===================================================================
-         */
-        let audioCtx = null;
-        let isMusicPlaying = false;
-        let melodyTimeout = null;
-        let noteIndex = 0;
-
-        // Frekuensi Nada Musik (Hz)
-        const N = {
-            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, A4: 440.00, Bb4: 466.16, B4: 493.88,
-            C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, A5: 880.00, B5: 987.77,
-            REST: 0
+        const NOTE_FREQS = {
+            REST: 0,
+            C4: 261.63, 'C#4': 277.18, D4: 293.66, 'D#4': 311.13, E4: 329.63,
+            F4: 349.23, 'F#4': 369.99, G4: 392.00, 'G#4': 415.30, A4: 440.00, 'A#4': 466.16, B4: 493.88,
+            C5: 523.25, 'C#5': 554.37, D5: 587.33, 'D#5': 622.25, E5: 659.25,
+            F5: 698.46, 'F#5': 739.99, G5: 783.99, 'G#5': 830.61, A5: 880.00, 'A#5': 932.33, B5: 987.77
         };
 
-        // Perpustakaan 4 Melodi Bawaan
+        /**
+         * KOLEKSI 4 MELODI BAWAAN (WEB AUDIO API)
+         */
         const MELODY_LIBRARY = {
             happyBirthday: {
                 title: "Happy Birthday (Klasik)",
                 notes: [
-                    [N.C4, 0.38], [N.C4, 0.22], [N.D4, 0.6], [N.C4, 0.6], [N.F4, 0.6], [N.E4, 1.1],
-                    [N.C4, 0.38], [N.C4, 0.22], [N.D4, 0.6], [N.C4, 0.6], [N.G4, 0.6], [N.F4, 1.1],
-                    [N.C4, 0.38], [N.C4, 0.22], [N.C5, 0.6], [N.A4, 0.6], [N.F4, 0.6], [N.E4, 0.6], [N.D4, 1.1],
-                    [N.Bb4, 0.38], [N.Bb4, 0.22], [N.A4, 0.6], [N.F4, 0.6], [N.G4, 0.6], [N.F4, 1.35]
+                    ['C4', 0.35], ['C4', 0.25], ['D4', 0.6], ['C4', 0.6], ['F4', 0.6], ['E4', 1.1],
+                    ['C4', 0.35], ['C4', 0.25], ['D4', 0.6], ['C4', 0.6], ['G4', 0.6], ['F4', 1.1],
+                    ['C4', 0.35], ['C4', 0.25], ['C5', 0.6], ['A4', 0.6], ['F4', 0.55], ['E4', 0.55], ['D4', 1.0],
+                    ['A#4', 0.35], ['A#4', 0.25], ['A4', 0.6], ['F4', 0.6], ['G4', 0.6], ['F4', 1.3],
+                    ['REST', 0.5]
                 ]
             },
             selamatUltah: {
-                title: "Selamat Ulang Tahun (Ceria)",
+                title: "Selamat Ulang Tahun",
                 notes: [
-                    [N.G4, 0.35], [N.E4, 0.35], [N.G4, 0.35], [N.C5, 0.7], [N.B4, 0.35], [N.A4, 0.35], [N.G4, 0.95],
-                    [N.F4, 0.35], [N.D4, 0.35], [N.F4, 0.35], [N.B4, 0.7], [N.A4, 0.35], [N.G4, 0.35], [N.E4, 0.95],
-                    [N.G4, 0.35], [N.E4, 0.35], [N.G4, 0.35], [N.C5, 0.7], [N.D5, 0.35], [N.E5, 0.35], [N.A4, 0.95],
-                    [N.B4, 0.45], [N.C5, 0.45], [N.D5, 0.45], [N.C5, 1.25]
+                    ['G4', 0.35], ['E4', 0.35], ['G4', 0.35], ['C5', 0.7], ['B4', 0.45], ['A4', 0.45], ['G4', 0.8],
+                    ['A4', 0.35], ['F4', 0.35], ['A4', 0.35], ['D5', 0.7], ['C5', 0.45], ['B4', 0.45], ['A4', 0.8],
+                    ['G4', 0.35], ['G4', 0.35], ['E5', 0.6], ['D5', 0.4], ['C5', 0.4], ['A4', 0.6], ['F4', 0.5],
+                    ['G4', 0.45], ['E5', 0.45], ['D5', 0.45], ['B4', 0.45], ['C5', 1.2],
+                    ['REST', 0.5]
                 ]
             },
             twinkleStarlight: {
-                title: "Twinkle Starlight (Romantis)",
+                title: "Twinkle Starlight",
                 notes: [
-                    [N.C4, 0.5], [N.C4, 0.5], [N.G4, 0.5], [N.G4, 0.5], [N.A4, 0.5], [N.A4, 0.5], [N.G4, 1.0],
-                    [N.F4, 0.5], [N.F4, 0.5], [N.E4, 0.5], [N.E4, 0.5], [N.D4, 0.5], [N.D4, 0.5], [N.C4, 1.0],
-                    [N.G4, 0.5], [N.G4, 0.5], [N.F4, 0.5], [N.F4, 0.5], [N.E4, 0.5], [N.E4, 0.5], [N.D4, 1.0],
-                    [N.G4, 0.5], [N.G4, 0.5], [N.F4, 0.5], [N.F4, 0.5], [N.E4, 0.5], [N.E4, 0.5], [N.D4, 1.0]
+                    ['C4', 0.5], ['C4', 0.5], ['G4', 0.5], ['G4', 0.5], ['A4', 0.5], ['A4', 0.5], ['G4', 1.0],
+                    ['F4', 0.5], ['F4', 0.5], ['E4', 0.5], ['E4', 0.5], ['D4', 0.5], ['D4', 0.5], ['C4', 1.0],
+                    ['G4', 0.5], ['G4', 0.5], ['F4', 0.5], ['F4', 0.5], ['E4', 0.5], ['E4', 0.5], ['D4', 1.0],
+                    ['G4', 0.5], ['G4', 0.5], ['F4', 0.5], ['F4', 0.5], ['E4', 0.5], ['E4', 0.5], ['D4', 1.0],
+                    ['REST', 0.5]
                 ]
             },
             canonInD: {
-                title: "Canon in D (Elegan)",
+                title: "Canon in D",
                 notes: [
-                    [N.Fs5, 0.75], [N.E5, 0.75], [N.D5, 0.75], [N.B4, 0.75],
-                    [N.A4, 0.75], [N.G4, 0.75], [N.A4, 0.75], [N.B4, 0.75],
-                    [N.D5, 0.38], [N.Fs5, 0.38], [N.A5, 0.38], [N.G5, 0.38], [N.Fs5, 0.38], [N.D5, 0.38], [N.Fs5, 0.38], [N.E5, 0.38],
-                    [N.D5, 0.38], [N.B4, 0.38], [N.D5, 0.38], [N.A5, 0.38], [N.G5, 0.38], [N.B5, 0.38], [N.A5, 0.75]
+                    ['F#5', 0.75], ['E5', 0.75], ['D5', 0.75], ['C#5', 0.75],
+                    ['B4', 0.75], ['A4', 0.75], ['B4', 0.75], ['C#5', 0.75],
+                    ['D5', 0.4], ['F#5', 0.4], ['A5', 0.4], ['G5', 0.4], ['F#5', 0.4], ['D5', 0.4], ['F#5', 0.4], ['E5', 0.4],
+                    ['D5', 0.4], ['B4', 0.4], ['D5', 0.4], ['A5', 0.4], ['G5', 0.4], ['B5', 0.4], ['A5', 0.4], ['G5', 0.4],
+                    ['F#5', 1.1], ['REST', 0.5]
                 ]
             }
         };
 
-        function initAudioContext() {
-            if (!audioCtx) {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                audioCtx = new AudioContextClass();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
-
         /**
-         * Memainkan satu nada synthesizer sesuai gaya instrumen yang dipilih
+         * ENCODING & DECODING PARAMETER URL RINGKAS (UTF-8 SAFE)
          */
-        function playSynthNote(freq, duration) {
-            if (!audioCtx || !isMusicPlaying || freq === 0) return;
-
-            const now = audioCtx.currentTime;
-            const style = currentConfig.instrument;
-
-            if (style === 'musicBox') {
-                // Kotak Musik Kristal (Sine + Harmonic Overtones)
-                const osc = audioCtx.createOscillator();
-                const overtone = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, now);
-
-                overtone.type = 'triangle';
-                overtone.frequency.setValueAtTime(freq * 2, now);
-
-                const overtoneGain = audioCtx.createGain();
-                overtoneGain.gain.setValueAtTime(0.03, now);
-                overtoneGain.gain.exponentialRampToValueAtTime(0.0005, now + duration * 0.7);
-
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.0008, now + duration * 1.15);
-
-                osc.connect(gain);
-                overtone.connect(overtoneGain);
-                overtoneGain.connect(gain);
-                gain.connect(audioCtx.destination);
-
-                osc.start(now);
-                overtone.start(now);
-                osc.stop(now + duration * 1.2);
-                overtone.stop(now + duration * 1.2);
-
-            } else if (style === 'softPiano') {
-                // Piano Lembut Hangat (Triangle + Sine Sub)
-                const osc1 = audioCtx.createOscillator();
-                const osc2 = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-
-                osc1.type = 'triangle';
-                osc1.frequency.setValueAtTime(freq, now);
-
-                osc2.type = 'sine';
-                osc2.frequency.setValueAtTime(freq * 0.5, now);
-
-                const subGain = audioCtx.createGain();
-                subGain.gain.setValueAtTime(0.06, now);
-
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.16, now + 0.03);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + duration * 1.3);
-
-                osc1.connect(gain);
-                osc2.connect(subGain);
-                subGain.connect(gain);
-                gain.connect(audioCtx.destination);
-
-                osc1.start(now);
-                osc2.start(now);
-                osc1.stop(now + duration * 1.35);
-                osc2.stop(now + duration * 1.35);
-
-            } else {
-                // Dreamy Synth Pad (Detuned Sine/Triangle dengan Attack Lembut)
-                const osc1 = audioCtx.createOscillator();
-                const osc2 = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-
-                osc1.type = 'sine';
-                osc1.frequency.setValueAtTime(freq, now);
-
-                osc2.type = 'sine';
-                osc2.frequency.setValueAtTime(freq * 1.004, now);
-
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.09, now + 0.12);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + duration * 1.45);
-
-                osc1.connect(gain);
-                osc2.connect(gain);
-                gain.connect(audioCtx.destination);
-
-                osc1.start(now);
-                osc2.start(now);
-                osc1.stop(now + duration * 1.5);
-                osc2.stop(now + duration * 1.5);
-            }
-        }
-
-        function scheduleNextNote() {
-            if (!isMusicPlaying || currentConfig.songSource !== 'synth') return;
-
-            const activeMelody = MELODY_LIBRARY[currentConfig.melody] || MELODY_LIBRARY.happyBirthday;
-            const [freq, baseDur] = activeMelody.notes[noteIndex];
-            const adjustedDur = baseDur / (currentConfig.tempo || 1.0);
-
-            playSynthNote(freq, adjustedDur);
-
-            noteIndex = (noteIndex + 1) % activeMelody.notes.length;
-            const pauseBetweenLoops = noteIndex === 0 ? 1100 : adjustedDur * 1000;
-
-            melodyTimeout = setTimeout(scheduleNextNote, pauseBetweenLoops);
-        }
-
-        /**
-         * Memulai pemutaran musik aktif (Synthesizer atau Custom Audio File/URL)
-         */
-        function startBirthdayMusic(restartFromBeginning = false) {
-            stopAllAudioSources();
-
-            const customPlayer = document.getElementById('custom-audio-player');
-            const customSrc = uploadedObjectUrl || currentConfig.customAudioUrl;
-
-            if (currentConfig.songSource === 'custom' && customSrc) {
-                customPlayer.src = customSrc;
-                if (restartFromBeginning) customPlayer.currentTime = 0;
-                
-                customPlayer.play().then(() => {
-                    isMusicPlaying = true;
-                    updateAudioUI(true);
-                }).catch(() => {
-                    // Fallback ke melodi bawaan jika URL audio gagal dimuat/diblokir browser
-                    isMusicPlaying = true;
-                    initAudioContext();
-                    if (restartFromBeginning) noteIndex = 0;
-                    updateAudioUI(true, "Fallback: Melodi Bawaan");
-                    scheduleNextNote();
-                });
-            } else {
-                initAudioContext();
-                isMusicPlaying = true;
-                if (restartFromBeginning) noteIndex = 0;
-                updateAudioUI(true);
-                scheduleNextNote();
-            }
-        }
-
-        function stopAllAudioSources() {
-            isMusicPlaying = false;
-            clearTimeout(melodyTimeout);
-            const customPlayer = document.getElementById('custom-audio-player');
-            if (customPlayer) {
-                customPlayer.pause();
-            }
-        }
-
-        function stopBirthdayMusic() {
-            stopAllAudioSources();
-            updateAudioUI(false);
-        }
-
-        function toggleMusic() {
-            if (isMusicPlaying) {
-                stopBirthdayMusic();
-            } else {
-                startBirthdayMusic(false);
-            }
-        }
-
-        function updateActiveSongBanner(overrideTitle = null) {
-            const titleEl = document.getElementById('active-song-title');
-            if (!titleEl) return;
-
-            if (overrideTitle) {
-                titleEl.textContent = overrideTitle;
-                return;
-            }
-
-            if (currentConfig.songSource === 'custom' && (uploadedObjectUrl || currentConfig.customAudioUrl)) {
-                titleEl.textContent = currentConfig.customSongTitle || "Lagu Kustom";
-            } else {
-                const mel = MELODY_LIBRARY[currentConfig.melody] || MELODY_LIBRARY.happyBirthday;
-                titleEl.textContent = mel.title;
-            }
-        }
-
-        function updateAudioUI(playing, overrideTitle = null) {
-            const eq = document.getElementById('eq-visualizer');
-            const subLabel = document.getElementById('audio-status-sub');
-            const previewBtnText = document.getElementById('preview-btn-text');
-            const previewBtnIcon = document.getElementById('preview-btn-icon');
-
-            updateActiveSongBanner(overrideTitle);
-
-            if (playing) {
-                eq.classList.add('eq-playing');
-                subLabel.textContent = "Sedang diputar • Jeda";
-                if (previewBtnText) previewBtnText.textContent = "Hentikan Pratinjau";
-                if (previewBtnIcon) previewBtnIcon.textContent = "⏹";
-            } else {
-                eq.classList.remove('eq-playing');
-                subLabel.textContent = "Dijeda • Ketuk untuk putar";
-                if (previewBtnText) previewBtnText.textContent = "Pratinjau Lagu";
-                if (previewBtnIcon) previewBtnIcon.textContent = "▶";
-            }
-        }
-
-        /**
-         * Efek Suara Tiupan Angin Lembut Saat Lilin Diklik
-         */
-        function playBlowSound() {
+        function encodeBase64Utf8(str) {
             try {
-                initAudioContext();
-                const bufferSize = audioCtx.sampleRate * 0.32;
-                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-                const data = buffer.getChannelData(0);
-
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.1));
+                const bytes = new TextEncoder().encode(str);
+                let binary = '';
+                for (let i = 0; i < bytes.length; i++) {
+                    binary += String.fromCharCode(bytes[i]);
                 }
-
-                const noise = audioCtx.createBufferSource();
-                noise.buffer = buffer;
-
-                const filter = audioCtx.createBiquadFilter();
-                filter.type = 'bandpass';
-                filter.frequency.setValueAtTime(420, audioCtx.currentTime);
-                filter.Q.setValueAtTime(1.1, audioCtx.currentTime);
-
-                const gain = audioCtx.createGain();
-                gain.gain.setValueAtTime(0.32, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
-
-                noise.connect(filter);
-                filter.connect(gain);
-                gain.connect(audioCtx.destination);
-
-                noise.start();
+                return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
             } catch (e) {
-                // Abaikan jika browser memblokir audio
+                return btoa(unescape(encodeURIComponent(str)));
             }
         }
 
-        /**
-         * Efek Lonceng Perayaan Saat Semua Lilin Padam
-         */
-        function playCelebrationChime() {
+        function decodeBase64Utf8(base64Url) {
             try {
-                initAudioContext();
-                const chimeNotes = [523.25, 659.25, 783.99, 1046.50];
-                chimeNotes.forEach((freq, idx) => {
-                    const now = audioCtx.currentTime + idx * 0.12;
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, now);
-
-                    gain.gain.setValueAtTime(0.001, now);
-                    gain.gain.linearRampToValueAtTime(0.15, now + 0.02);
-                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.8);
-
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-
-                    osc.start(now);
-                    osc.stop(now + 0.85);
-                });
+                let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                while (base64.length % 4) base64 += '=';
+                const binary = atob(base64);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) {
+                    bytes[i] = binary.charCodeAt(i);
+                }
+                return new TextDecoder().decode(bytes);
             } catch (e) {
-                // Abaikan jika audio belum aktif
+                return decodeURIComponent(escape(atob(base64Url)));
             }
         }
 
         /**
-         * ===================================================================
-         * 6. MODAL KUSTOMISASI UCAPAN & LAGU + BERBAGI LINK
-         * ===================================================================
+         * MEMUAT KONFIGURASI DARI PARAMETER URL SAAT HALAMAN DIBUKA
          */
-        let draftSongConfig = {};
+        function loadConfigFromURL() {
+            const params = new URLSearchParams(window.location.search);
 
-        function openCustomizeModal(defaultTab = 'greeting') {
+            // 1. Parameter terkompresi (?u=...)
+            if (params.has('u')) {
+                try {
+                    const decoded = decodeBase64Utf8(params.get('u'));
+                    const data = JSON.parse(decoded);
+                    if (data.t) currentConfig.recipient = data.t;
+                    if (data.b) currentConfig.badge = data.b;
+                    if (data.m) currentConfig.message = data.m;
+                    if (data.g) currentConfig.closing = data.g;
+                    if (data.f) currentConfig.sender = data.f;
+                    if (Array.isArray(data.w)) {
+                        for (let i = 0; i < 4; i++) {
+                            if (data.w[i]) currentConfig.wishes[i] = data.w[i];
+                        }
+                    }
+                    if (data.p) currentConfig.photoUrl = data.p;
+                    if (data.c) currentConfig.photoCaption = data.c;
+                    if (data.fr) currentConfig.frameStyle = data.fr;
+                    if (data.ss) currentConfig.songSource = data.ss;
+                    if (data.ml) currentConfig.melody = data.ml;
+                    if (data.in) currentConfig.instrument = data.in;
+                    if (data.tp) currentConfig.tempo = parseFloat(data.tp) || 1.0;
+                    if (data.au) currentConfig.customAudioUrl = data.au;
+                    if (data.st) currentConfig.customSongTitle = data.st;
+                } catch (err) {
+                    console.warn("Gagal membaca parameter tautan ringkas:", err);
+                }
+            }
+
+            // 2. Dukungan kompatibilitas parameter penuh (?to=...&msg=...)
+            if (params.has('to')) currentConfig.recipient = params.get('to');
+            if (params.has('badge')) currentConfig.badge = params.get('badge');
+            if (params.has('msg')) currentConfig.message = params.get('msg');
+            if (params.has('closing')) currentConfig.closing = params.get('closing');
+            if (params.has('from')) currentConfig.sender = params.get('from');
+            if (params.has('photo')) currentConfig.photoUrl = params.get('photo');
+            if (params.has('caption')) currentConfig.photoCaption = params.get('caption');
+            if (params.has('frame')) currentConfig.frameStyle = params.get('frame');
+            for (let i = 0; i < 4; i++) {
+                if (params.has(`w${i + 1}`)) currentConfig.wishes[i] = params.get(`w${i + 1}`);
+            }
+            if (params.has('songSource')) currentConfig.songSource = params.get('songSource');
+            if (params.has('melody')) currentConfig.melody = params.get('melody');
+            if (params.has('inst')) currentConfig.instrument = params.get('inst');
+            if (params.has('tempo')) currentConfig.tempo = parseFloat(params.get('tempo')) || 1.0;
+            if (params.has('songUrl')) currentConfig.customAudioUrl = params.get('songUrl');
+            if (params.has('songTitle')) currentConfig.customSongTitle = params.get('songTitle');
+
             draftFrameStyle = currentConfig.frameStyle;
             draftSongConfig = {
                 songSource: currentConfig.songSource,
@@ -1998,272 +1327,1081 @@
                 customAudioUrl: currentConfig.customAudioUrl,
                 customSongTitle: currentConfig.customSongTitle
             };
-            syncPhotoModalUI();
-            syncSongModalUI();
-            switchCustomizeTab(defaultTab);
+        }
 
+        /**
+         * MEMPERBARUI SELURUH TEKS & FRAME PADA DOM
+         */
+        function updateDOMTexts() {
+            const envRecipient = document.getElementById('preview-recipient-envelope');
+            const dispBadge = document.getElementById('display-badge');
+            const dispRecipient = document.getElementById('display-recipient');
+            const dispMessage = document.getElementById('display-message');
+            const dispClosing = document.getElementById('display-closing');
+            const dispSender = document.getElementById('display-sender');
+            const dispPhoto = document.getElementById('display-photo');
+            const dispCaption = document.getElementById('display-photo-caption');
+
+            if (envRecipient) envRecipient.textContent = currentConfig.recipient;
+            if (dispBadge) dispBadge.textContent = currentConfig.badge;
+            if (dispRecipient) dispRecipient.textContent = currentConfig.recipient;
+            if (dispMessage) dispMessage.textContent = currentConfig.message;
+            if (dispClosing) dispClosing.textContent = currentConfig.closing;
+            if (dispSender) dispSender.textContent = currentConfig.sender;
+            if (dispPhoto && currentConfig.photoUrl) dispPhoto.src = currentConfig.photoUrl;
+            if (dispCaption) dispCaption.textContent = currentConfig.photoCaption;
+
+            for (let i = 0; i < 4; i++) {
+                const wishEl = document.getElementById(`display-wish-${i + 1}`);
+                if (wishEl) wishEl.textContent = currentConfig.wishes[i];
+            }
+
+            applyFrameStyleToDOM(currentConfig.frameStyle);
+            updateMusicPlayerUI();
+        }
+
+        /**
+         * MENERAPKAN GAYA BINGKAI FOTO ('polaroid' | 'circle' | 'rosegold')
+         */
+        function applyFrameStyleToDOM(style) {
+            const container = document.getElementById('photo-frame-container');
+            const aspectWrapper = document.getElementById('photo-aspect-wrapper');
+            if (!container || !aspectWrapper) return;
+
+            container.classList.remove('photo-frame-polaroid', 'photo-frame-circle', 'photo-frame-rosegold');
+            aspectWrapper.classList.remove('rounded-2xl', 'rounded-full');
+
+            if (style === 'circle') {
+                container.classList.add('photo-frame-circle');
+                aspectWrapper.classList.add('rounded-full');
+            } else if (style === 'rosegold') {
+                container.classList.add('photo-frame-rosegold');
+                aspectWrapper.classList.add('rounded-2xl');
+            } else {
+                container.classList.add('photo-frame-polaroid');
+                aspectWrapper.classList.add('rounded-2xl');
+            }
+        }
+
+        /**
+         * =================================================================
+         * ENGINE AUDIO: WEB AUDIO API SYNTHESIZER & PEMUTAR MP3 KUSTOM
+         * =================================================================
+         */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let synthTimer = null;
+        let synthNoteIndex = 0;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function getActiveSongTitle() {
+            if (currentConfig.songSource === 'custom' && currentConfig.customAudioUrl) {
+                return currentConfig.customSongTitle || "Lagu Spesial Untukmu";
+            }
+            const preset = MELODY_LIBRARY[currentConfig.melody] || MELODY_LIBRARY.happyBirthday;
+            return preset.title;
+        }
+
+        function updateMusicPlayerUI() {
+            const titleEl = document.getElementById('active-song-title');
+            const subEl = document.getElementById('audio-status-sub');
+            const eqEl = document.getElementById('eq-visualizer');
+            const previewIcon = document.getElementById('preview-btn-icon');
+            const previewText = document.getElementById('preview-btn-text');
+
+            if (titleEl) titleEl.textContent = getActiveSongTitle();
+            if (subEl) {
+                subEl.textContent = isMusicPlaying ? "Sedang diputar • Ketuk jeda" : "Dijeda • Ketuk untuk putar";
+            }
+            if (eqEl) {
+                if (isMusicPlaying) {
+                    eqEl.classList.add('eq-playing');
+                } else {
+                    eqEl.classList.remove('eq-playing');
+                }
+            }
+            if (previewIcon && previewText) {
+                previewIcon.textContent = isMusicPlaying ? "⏸" : "▶";
+                previewText.textContent = isMusicPlaying ? "Jeda Pratinjau" : "Pratinjau Lagu";
+            }
+        }
+
+        function playSynthNote(freq, durationSec, instrument) {
+            if (!freq || freq <= 0) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
+
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            if (instrument === 'softPiano') {
+                osc.type = 'triangle';
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.16, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 1.15);
+            } else if (instrument === 'dreamySynth') {
+                osc.type = 'sine';
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.14, now + 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 1.35);
+            } else {
+                // Default: Music Box
+                osc.type = 'sine';
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.18, now + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec * 1.1);
+            }
+
+            osc.frequency.setValueAtTime(freq, now);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(now);
+            osc.stop(now + durationSec * 1.4);
+        }
+
+        function scheduleNextSynthNote() {
+            if (!isMusicPlaying || currentConfig.songSource !== 'synth') return;
+
+            const preset = MELODY_LIBRARY[currentConfig.melody] || MELODY_LIBRARY.happyBirthday;
+            const notes = preset.notes;
+            if (!notes || notes.length === 0) return;
+
+            const [noteName, baseDuration] = notes[synthNoteIndex % notes.length];
+            const tempo = Math.max(0.5, Math.min(2.0, currentConfig.tempo || 1.0));
+            const durationSec = baseDuration / tempo;
+
+            const freq = NOTE_FREQS[noteName] || 0;
+            playSynthNote(freq, durationSec, currentConfig.instrument);
+
+            synthNoteIndex = (synthNoteIndex + 1) % notes.length;
+            synthTimer = setTimeout(scheduleNextSynthNote, durationSec * 1000);
+        }
+
+        function startMusic(resetPosition = false) {
+            stopMusic(false);
+            isMusicPlaying = true;
+
+            const customAudioEl = document.getElementById('custom-audio-player');
+            if (currentConfig.songSource === 'custom' && currentConfig.customAudioUrl && customAudioEl) {
+                if (customAudioEl.src !== currentConfig.customAudioUrl) {
+                    customAudioEl.src = currentConfig.customAudioUrl;
+                }
+                if (resetPosition) customAudioEl.currentTime = 0;
+                customAudioEl.play().catch(() => {
+                    // Fallback ke melodi bawaan jika URL audio gagal diputar
+                    currentConfig.songSource = 'synth';
+                    synthNoteIndex = 0;
+                    scheduleNextSynthNote();
+                    updateMusicPlayerUI();
+                });
+            } else {
+                getAudioContext();
+                if (resetPosition) synthNoteIndex = 0;
+                scheduleNextSynthNote();
+            }
+
+            updateMusicPlayerUI();
+        }
+
+        function stopMusic(updateUI = true) {
+            isMusicPlaying = false;
+            if (synthTimer) {
+                clearTimeout(synthTimer);
+                synthTimer = null;
+            }
+            const customAudioEl = document.getElementById('custom-audio-player');
+            if (customAudioEl && !customAudioEl.paused) {
+                customAudioEl.pause();
+            }
+            if (updateUI) updateMusicPlayerUI();
+        }
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                stopMusic(true);
+            } else {
+                startMusic(false);
+            }
+        }
+
+        /**
+         * EFEK SUARA INTERAKSI LILIN (TIUPAN ANGIN, PERCIKAN & LONCENG SELEBRASI)
+         */
+        function playBlowSound() {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const bufferSize = ctx.sampleRate * 0.25;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.08));
+            }
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 600;
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.18, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            noise.start();
+        }
+
+        function playSparkSound() {
+            playSynthNote(NOTE_FREQS.G5, 0.18, 'musicBox');
+        }
+
+        function playCelebrationChime() {
+            const chord = [NOTE_FREQS.C5, NOTE_FREQS.E5, NOTE_FREQS.G5, NOTE_FREQS.C5 * 2];
+            chord.forEach((freq, idx) => {
+                setTimeout(() => playSynthNote(freq, 0.55, 'musicBox'), idx * 90);
+            });
+        }
+
+        /**
+         * =================================================================
+         * INTERAKSI 5 LILIN KUE ULANG TAHUN
+         * =================================================================
+         */
+        function triggerSmokePuff(index) {
+            const smokeEl = document.getElementById(`smoke-${index}`);
+            if (!smokeEl) return;
+            smokeEl.classList.remove('puffing');
+            void smokeEl.offsetWidth; // Force reflow agar animasi dapat diulang
+            smokeEl.classList.add('puffing');
+        }
+
+        function updateCandleStatusUI() {
+            const litCount = candleStates.filter(Boolean).length;
+            const counterEl = document.getElementById('lit-counter-text');
+            const instructionEl = document.getElementById('candle-instruction');
+            const wishMsgEl = document.getElementById('wish-message');
+            const blowAllBtn = document.getElementById('blow-all-btn');
+            const relightAllBtn = document.getElementById('relight-all-btn');
+            const ambientGlow = document.getElementById('cake-ambient-glow');
+
+            if (ambientGlow) {
+                ambientGlow.style.opacity = (litCount / 5).toFixed(2);
+            }
+
+            if (litCount === 0) {
+                if (instructionEl) instructionEl.classList.add('hidden');
+                if (wishMsgEl) wishMsgEl.classList.remove('hidden');
+                if (blowAllBtn) blowAllBtn.classList.add('hidden');
+                if (relightAllBtn) relightAllBtn.classList.remove('hidden');
+            } else {
+                if (instructionEl) instructionEl.classList.remove('hidden');
+                if (wishMsgEl) wishMsgEl.classList.add('hidden');
+                if (blowAllBtn) blowAllBtn.classList.remove('hidden');
+                if (relightAllBtn) relightAllBtn.classList.add('hidden');
+                if (counterEl) {
+                    counterEl.textContent = `${litCount} lilin masih menyala — klik setiap lilin untuk meniupnya`;
+                }
+            }
+        }
+
+        function toggleSingleCandle(index, event) {
+            if (event) event.stopPropagation();
+            const unit = document.querySelector(`.candle-unit[data-candle="${index}"]`);
+            if (!unit) return;
+
+            const wasLit = candleStates[index];
+            candleStates[index] = !wasLit;
+
+            if (wasLit) {
+                unit.classList.add('extinguished');
+                triggerSmokePuff(index);
+                playBlowSound();
+            } else {
+                unit.classList.remove('extinguished');
+                playSparkSound();
+            }
+
+            updateCandleStatusUI();
+
+            // Jika seluruh lilin baru saja padam, jalankan selebrasi!
+            if (wasLit && candleStates.every(state => !state)) {
+                playCelebrationChime();
+                fireConfettiBurst();
+            }
+        }
+
+        function blowAllCandles() {
+            let anyLit = false;
+            candleStates.forEach((isLit, idx) => {
+                if (isLit) {
+                    anyLit = true;
+                    candleStates[idx] = false;
+                    const unit = document.querySelector(`.candle-unit[data-candle="${idx}"]`);
+                    if (unit) unit.classList.add('extinguished');
+                    setTimeout(() => triggerSmokePuff(idx), idx * 70);
+                }
+            });
+
+            if (anyLit) {
+                playBlowSound();
+                setTimeout(() => {
+                    playCelebrationChime();
+                    fireConfettiBurst();
+                }, 260);
+            }
+            updateCandleStatusUI();
+        }
+
+        function relightAllCandles() {
+            candleStates = [true, true, true, true, true];
+            document.querySelectorAll('.candle-unit').forEach(unit => {
+                unit.classList.remove('extinguished');
+            });
+            playSparkSound();
+            updateCandleStatusUI();
+        }
+
+        /**
+         * =================================================================
+         * ANIMASI BUNGA MEKAR MEMENUHI LAYAR SAAT AMPLOP DIBUKA
+         * =================================================================
+         */
+        let hasOpenedEnvelope = false;
+
+        function openSurprise() {
+            if (hasOpenedEnvelope) return;
+            hasOpenedEnvelope = true;
+
+            const envelopeBox = document.getElementById('envelope-box');
+            if (envelopeBox) {
+                envelopeBox.classList.add('envelope-open');
+            }
+
+            // Mulai musik latar pada interaksi pertama
+            startMusic(true);
+
+            // Jalankan animasi bunga mekar setelah flap amplop terbuka sebentar
+            setTimeout(() => {
+                playFlowerBloomAnimation(() => {
+                    const introScreen = document.getElementById('intro-screen');
+                    const mainContent = document.getElementById('main-content');
+                    const audioWrapper = document.getElementById('audio-control-wrapper');
+
+                    if (introScreen) introScreen.classList.add('hidden');
+                    if (mainContent) {
+                        mainContent.classList.remove('hidden');
+                        requestAnimationFrame(() => mainContent.classList.remove('opacity-0'));
+                    }
+                    if (audioWrapper) {
+                        audioWrapper.classList.remove('hidden');
+                        requestAnimationFrame(() => audioWrapper.classList.remove('opacity-0'));
+                    }
+
+                    fireConfettiBurst();
+                });
+            }, 420);
+        }
+
+        function playFlowerBloomAnimation(onFullCoverage) {
+            const canvas = document.getElementById('flower-bloom-canvas');
+            if (!canvas) {
+                if (onFullCoverage) onFullCoverage();
+                return;
+            }
+
+            const ctx = canvas.getContext('2d');
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            canvas.style.width = `${width}px`;
+            canvas.style.height = `${height}px`;
+            ctx.scale(dpr, dpr);
+            canvas.classList.remove('hidden');
+
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const maxDist = Math.hypot(centerX, centerY);
+
+            const palettes = [
+                { outer: '#f472b6', inner: '#fbcfe8', center: '#fef08a' },
+                { outer: '#fb7185', inner: '#ffe4e6', center: '#fde047' },
+                { outer: '#ec4899', inner: '#f9a8d4', center: '#ffffff' },
+                { outer: '#f9a8d4', inner: '#fff1f2', center: '#facc15' },
+                { outer: '#e879f9', inner: '#fae8ff', center: '#fef08a' }
+            ];
+
+            // Buat 68 bunga berlapis yang menyebar dari tengah hingga menutup layar
+            const flowers = [];
+            const totalFlowers = 68;
+            for (let i = 0; i < totalFlowers; i++) {
+                const ratio = i / totalFlowers;
+                const angle = i * 2.3999632; // Golden angle distribution
+                const dist = Math.sqrt(ratio) * (maxDist * 1.08);
+                const x = centerX + Math.cos(angle) * dist + (Math.random() - 0.5) * 35;
+                const y = centerY + Math.sin(angle) * dist + (Math.random() - 0.5) * 35;
+                const maxRadius = Math.max(width, height) * (0.14 + Math.random() * 0.11);
+
+                flowers.push({
+                    x,
+                    y,
+                    maxRadius,
+                    petals: 5 + (i % 3),
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.015,
+                    delay: ratio * 520,
+                    palette: palettes[i % palettes.length],
+                    driftY: -20 - Math.random() * 45
+                });
+            }
+
+            const startTime = performance.now();
+            let triggeredSwitch = false;
+
+            function drawSingleFlower(f, scale, alpha) {
+                if (scale <= 0.01 || alpha <= 0.01) return;
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.translate(f.x, f.y);
+                ctx.rotate(f.rotation);
+                ctx.scale(scale, scale);
+
+                // Kelopak luar
+                const r = f.maxRadius;
+                for (let p = 0; p < f.petals; p++) {
+                    ctx.save();
+                    ctx.rotate((p * Math.PI * 2) / f.petals);
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-r * 0.48, -r * 0.45, -r * 0.35, -r, 0, -r);
+                    ctx.bezierCurveTo(r * 0.35, -r, r * 0.48, -r * 0.45, 0, 0);
+                    ctx.fillStyle = f.palette.outer;
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Kelopak dalam
+                const innerR = r * 0.62;
+                for (let p = 0; p < f.petals; p++) {
+                    ctx.save();
+                    ctx.rotate(((p + 0.5) * Math.PI * 2) / f.petals);
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-innerR * 0.45, -innerR * 0.45, -innerR * 0.3, -innerR, 0, -innerR);
+                    ctx.bezierCurveTo(innerR * 0.3, -innerR, innerR * 0.45, -innerR * 0.45, 0, 0);
+                    ctx.fillStyle = f.palette.inner;
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Putik bunga di tengah
+                ctx.beginPath();
+                ctx.arc(0, 0, r * 0.16, 0, Math.PI * 2);
+                ctx.fillStyle = f.palette.center;
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function renderBloomFrame(now) {
+                const elapsed = now - startTime;
+                ctx.clearRect(0, 0, width, height);
+
+                // Latar lembut saat puncak mekarnya bunga
+                if (elapsed > 450 && elapsed < 1550) {
+                    const veilAlpha = elapsed < 950
+                        ? ((elapsed - 450) / 500) * 0.65
+                        : (1 - (elapsed - 950) / 600) * 0.65;
+                    ctx.fillStyle = `rgba(255, 228, 236, ${Math.max(0, veilAlpha)})`;
+                    ctx.fillRect(0, 0, width, height);
+                }
+
+                flowers.forEach(f => {
+                    const localT = elapsed - f.delay;
+                    if (localT <= 0) return;
+
+                    let scale = 1;
+                    let alpha = 1;
+                    let offsetY = 0;
+
+                    if (localT < 500) {
+                        // Fase mekar dengan efek spring
+                        const t = localT / 500;
+                        scale = 1 - Math.pow(1 - t, 3);
+                        alpha = Math.min(1, t * 1.8);
+                    } else if (elapsed > 1150) {
+                        // Fase melayang lembut & memudar menyingkap ucapan
+                        const fadeT = Math.min(1, (elapsed - 1150) / 850);
+                        scale = 1 + fadeT * 0.12;
+                        alpha = 1 - fadeT;
+                        offsetY = f.driftY * fadeT;
+                    }
+
+                    f.rotation += f.rotSpeed;
+                    drawSingleFlower({ ...f, y: f.y + offsetY }, scale, Math.max(0, alpha));
+                });
+
+                // Pindahkan tampilan dari amplop ke halaman ucapan saat bunga menutup layar
+                if (elapsed >= 1050 && !triggeredSwitch) {
+                    triggeredSwitch = true;
+                    if (onFullCoverage) onFullCoverage();
+                }
+
+                if (elapsed < 2050) {
+                    requestAnimationFrame(renderBloomFrame);
+                } else {
+                    canvas.classList.add('hidden');
+                    ctx.clearRect(0, 0, width, height);
+                }
+            }
+
+            requestAnimationFrame(renderBloomFrame);
+        }
+
+        /**
+         * =================================================================
+         * PARTIKEL KILAU LATAR, BALON MELAYANG & KONFETI CANVAS
+         * =================================================================
+         */
+        function initSparkles() {
+            const container = document.getElementById('stars-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            for (let i = 0; i < 36; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'star-particle';
+                const size = 3 + Math.random() * 6;
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                dot.style.left = `${Math.random() * 100}vw`;
+                dot.style.top = `${Math.random() * 100}vh`;
+                dot.style.background = i % 2 === 0 ? '#ffffff' : '#f472b6';
+                dot.style.animationDuration = `${2.5 + Math.random() * 3}s`;
+                dot.style.animationDelay = `${Math.random() * 3}s`;
+                container.appendChild(dot);
+            }
+        }
+
+        function spawnBalloon() {
+            const container = document.getElementById('balloons-container');
+            if (!container) return;
+
+            const colors = [
+                'radial-gradient(circle at 30% 30%, #ffffff, #f9a8d4)',
+                'radial-gradient(circle at 30% 30%, #ffe4e6, #fb7185)',
+                'radial-gradient(circle at 30% 30%, #fae8ff, #e879f9)',
+                'radial-gradient(circle at 30% 30%, #fff1f2, #f472b6)'
+            ];
+
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            const size = 36 + Math.random() * 26;
+            balloon.style.width = `${size}px`;
+            balloon.style.height = `${size * 1.2}px`;
+            balloon.style.left = `${5 + Math.random() * 90}vw`;
+            balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.boxShadow = '0 8px 20px rgba(236, 72, 153, 0.2)';
+
+            const duration = 11 + Math.random() * 7;
+            balloon.style.animationDuration = `${duration}s`;
+            container.appendChild(balloon);
+
+            setTimeout(() => {
+                if (balloon.parentNode) balloon.parentNode.removeChild(balloon);
+            }, duration * 1000);
+        }
+
+        // Konfeti HTML5 Canvas
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function fireConfettiBurst() {
+            const canvas = document.getElementById('confetti-canvas');
+            if (!canvas) return;
+
+            const colors = ['#ec4899', '#f472b6', '#fb7185', '#facc15', '#ffffff', '#e879f9'];
+            const count = 95;
+
+            for (let i = 0; i < count; i++) {
+                const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
+                const speed = 7 + Math.random() * 11;
+                confettiParticles.push({
+                    x: window.innerWidth * (0.25 + Math.random() * 0.5),
+                    y: window.innerHeight * 0.45,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2,
+                    size: 6 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 12,
+                    alpha: 1
+                });
+            }
+
+            if (!confettiAnimId) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            confettiParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.28; // Gravitasi
+                p.vx *= 0.99;
+                p.rotation += p.rotSpeed;
+                if (p.y > canvas.height * 0.8) {
+                    p.alpha -= 0.025;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                ctx.restore();
+            });
+
+            confettiParticles = confettiParticles.filter(p => p.alpha > 0 && p.y < canvas.height + 30);
+
+            if (confettiParticles.length > 0) {
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                confettiAnimId = null;
+            }
+        }
+
+        /**
+         * =================================================================
+         * MODAL KUSTOMISASI: UCAPAN, FRAME FOTO, LAGU & PEMENDEK LINK
+         * =================================================================
+         */
+        function syncModalInputsFromConfig() {
+            // Tab 1: Ucapan
+            document.getElementById('input-recipient').value = currentConfig.recipient;
+            document.getElementById('input-badge').value = currentConfig.badge;
+            document.getElementById('input-message').value = currentConfig.message;
+            document.getElementById('input-closing').value = currentConfig.closing;
+            document.getElementById('input-sender').value = currentConfig.sender;
+            for (let i = 0; i < 4; i++) {
+                const wishInput = document.getElementById(`input-wish-${i + 1}`);
+                if (wishInput) wishInput.value = currentConfig.wishes[i] || '';
+            }
+
+            // Tab 2: Frame Foto
+            draftFrameStyle = currentConfig.frameStyle || 'polaroid';
+            selectFrameStyle(draftFrameStyle);
+            const photoUrlInput = document.getElementById('input-photo-url');
+            if (photoUrlInput) {
+                photoUrlInput.value = currentConfig.photoUrl.startsWith('data:') ? '' : currentConfig.photoUrl;
+            }
+            const photoCaptionInput = document.getElementById('input-photo-caption');
+            if (photoCaptionInput) {
+                photoCaptionInput.value = currentConfig.photoCaption;
+            }
+
+            // Tab 3: Lagu
+            draftSongConfig = {
+                songSource: currentConfig.songSource,
+                melody: currentConfig.melody,
+                instrument: currentConfig.instrument,
+                tempo: currentConfig.tempo,
+                customAudioUrl: currentConfig.customAudioUrl,
+                customSongTitle: currentConfig.customSongTitle
+            };
+            selectSongSource(draftSongConfig.songSource);
+            selectMelodyPreset(draftSongConfig.melody);
+            selectInstrumentStyle(draftSongConfig.instrument);
+            const tempoSlider = document.getElementById('input-tempo');
+            if (tempoSlider) {
+                tempoSlider.value = draftSongConfig.tempo;
+                updateTempoDisplay(draftSongConfig.tempo);
+            }
+            const audioUrlInput = document.getElementById('input-audio-url');
+            if (audioUrlInput) {
+                audioUrlInput.value = draftSongConfig.customAudioUrl.startsWith('blob:') ? '' : draftSongConfig.customAudioUrl;
+            }
+            const customSongTitleInput = document.getElementById('input-custom-song-title');
+            if (customSongTitleInput) {
+                customSongTitleInput.value = draftSongConfig.customSongTitle;
+            }
+        }
+
+        function openCustomizeModal(defaultTab = 'greeting') {
+            syncModalInputsFromConfig();
+            switchCustomizeTab(defaultTab);
             const modal = document.getElementById('customize-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
         }
 
         function closeCustomizeModal() {
             const modal = document.getElementById('customize-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.getElementById('modal-toast').classList.add('hidden');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
         }
 
         function switchCustomizeTab(tabName) {
-            const tabs = {
-                greeting: {
-                    btn: document.getElementById('tab-btn-greeting'),
-                    panel: document.getElementById('tab-panel-greeting')
-                },
-                photo: {
-                    btn: document.getElementById('tab-btn-photo'),
-                    panel: document.getElementById('tab-panel-photo')
-                },
-                song: {
-                    btn: document.getElementById('tab-btn-song'),
-                    panel: document.getElementById('tab-panel-song')
-                }
-            };
+            const tabs = ['greeting', 'photo', 'song'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const panel = document.getElementById(`tab-panel-${t}`);
+                if (!btn || !panel) return;
 
-            Object.keys(tabs).forEach(key => {
-                if (key === tabName) {
-                    tabs[key].btn.className = "py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-sm";
-                    tabs[key].panel.classList.remove('hidden');
+                if (t === tabName) {
+                    btn.className = "py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-sm";
+                    panel.classList.remove('hidden');
                 } else {
-                    tabs[key].btn.className = "py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-rose-800 hover:bg-white/60";
-                    tabs[key].panel.classList.add('hidden');
+                    btn.className = "py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-rose-800 hover:bg-white/60";
+                    panel.classList.add('hidden');
                 }
             });
         }
 
-        function syncSongModalUI() {
-            const src = draftSongConfig.songSource || currentConfig.songSource;
-            const mel = draftSongConfig.melody || currentConfig.melody;
-            const inst = draftSongConfig.instrument || currentConfig.instrument;
-            const tempo = draftSongConfig.tempo || currentConfig.tempo;
+        // Kontrol Frame Foto
+        function selectFrameStyle(style) {
+            draftFrameStyle = style;
+            document.querySelectorAll('.frame-style-card').forEach(btn => {
+                if (btn.dataset.frame === style) {
+                    btn.className = "frame-style-card py-2.5 px-2 rounded-xl border border-pink-500 bg-pink-100 text-center text-xs font-bold text-rose-950 transition-all";
+                } else {
+                    btn.className = "frame-style-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/90 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all";
+                }
+            });
+            applyFrameStyleToDOM(style);
+        }
 
-            // Update tombol sumber lagu
+        function handlePhotoFileUpload(event, applyImmediately = false) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const nameLabel = document.getElementById('uploaded-photo-name');
+            if (nameLabel) nameLabel.textContent = `Terpilih: ${file.name}`;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                const dispPhoto = document.getElementById('display-photo');
+                if (dispPhoto) dispPhoto.src = dataUrl;
+                currentConfig.photoUrl = dataUrl;
+                if (applyImmediately) {
+                    fireConfettiBurst();
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Kontrol Lagu
+        function selectSongSource(source) {
+            draftSongConfig.songSource = source;
             const synthBtn = document.getElementById('source-synth-btn');
             const customBtn = document.getElementById('source-custom-btn');
             const synthPanel = document.getElementById('synth-settings-panel');
             const customPanel = document.getElementById('custom-audio-panel');
 
-            if (src === 'custom') {
-                customBtn.className = "p-3 rounded-2xl border text-left transition-all bg-pink-100 border-pink-500 text-rose-950";
-                synthBtn.className = "p-3 rounded-2xl border text-left transition-all bg-white/80 border-pink-200 text-rose-800 hover:border-pink-400";
-                customPanel.classList.remove('hidden');
-                synthPanel.classList.add('hidden');
+            if (source === 'custom') {
+                if (customBtn) customBtn.className = "p-3 rounded-2xl border text-left transition-all bg-pink-100 border-pink-500 text-rose-950";
+                if (synthBtn) synthBtn.className = "p-3 rounded-2xl border text-left transition-all bg-white/90 border-pink-200 text-rose-800 hover:border-pink-400";
+                if (synthPanel) synthPanel.classList.add('hidden');
+                if (customPanel) customPanel.classList.remove('hidden');
             } else {
-                synthBtn.className = "p-3 rounded-2xl border text-left transition-all bg-pink-100 border-pink-500 text-rose-950";
-                customBtn.className = "p-3 rounded-2xl border text-left transition-all bg-white/80 border-pink-200 text-rose-800 hover:border-pink-400";
-                synthPanel.classList.remove('hidden');
-                customPanel.classList.add('hidden');
+                if (synthBtn) synthBtn.className = "p-3 rounded-2xl border text-left transition-all bg-pink-100 border-pink-500 text-rose-950";
+                if (customBtn) customBtn.className = "p-3 rounded-2xl border text-left transition-all bg-white/90 border-pink-200 text-rose-800 hover:border-pink-400";
+                if (synthPanel) synthPanel.classList.remove('hidden');
+                if (customPanel) customPanel.classList.add('hidden');
             }
-
-            // Update kartu pilihan melodi
-            document.querySelectorAll('.melody-card').forEach(btn => {
-                if (btn.dataset.melody === mel) {
-                    btn.className = "melody-card p-3 rounded-xl border border-pink-500 bg-pink-100 text-left transition-all";
-                } else {
-                    btn.className = "melody-card p-3 rounded-xl border border-pink-200 bg-white/80 text-left transition-all hover:border-pink-400";
-                }
-            });
-
-            // Update pilihan gaya instrumen
-            document.querySelectorAll('.inst-card').forEach(btn => {
-                if (btn.dataset.inst === inst) {
-                    btn.className = "inst-card py-2.5 px-2 rounded-xl border border-pink-500 bg-pink-100 text-center text-xs font-bold text-rose-950 transition-all";
-                } else {
-                    btn.className = "inst-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/80 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all";
-                }
-            });
-
-            // Update slider tempo & input audio kustom
-            document.getElementById('input-tempo').value = tempo;
-            updateTempoDisplay(tempo);
-            document.getElementById('input-audio-url').value = draftSongConfig.customAudioUrl ?? currentConfig.customAudioUrl;
-            document.getElementById('input-custom-song-title').value = draftSongConfig.customSongTitle ?? currentConfig.customSongTitle;
-        }
-
-        function selectSongSource(src) {
-            draftSongConfig.songSource = src;
-            syncSongModalUI();
         }
 
         function selectMelodyPreset(melodyKey) {
             draftSongConfig.melody = melodyKey;
-            syncSongModalUI();
+            document.querySelectorAll('.melody-card').forEach(btn => {
+                if (btn.dataset.melody === melodyKey) {
+                    btn.className = "melody-card p-3 rounded-xl border border-pink-500 bg-pink-100 text-left transition-all";
+                } else {
+                    btn.className = "melody-card p-3 rounded-xl border border-pink-200 bg-white/90 text-left transition-all hover:border-pink-400";
+                }
+            });
         }
 
         function selectInstrumentStyle(instKey) {
             draftSongConfig.instrument = instKey;
-            syncSongModalUI();
+            document.querySelectorAll('.inst-card').forEach(btn => {
+                if (btn.dataset.inst === instKey) {
+                    btn.className = "inst-card py-2.5 px-2 rounded-xl border border-pink-500 bg-pink-100 text-center text-xs font-bold text-rose-950 transition-all";
+                } else {
+                    btn.className = "inst-card py-2.5 px-2 rounded-xl border border-pink-200 bg-white/90 text-center text-xs font-semibold text-rose-800 hover:border-pink-400 transition-all";
+                }
+            });
         }
 
         function updateTempoDisplay(val) {
-            const num = parseFloat(val);
-            draftSongConfig.tempo = num;
-            let desc = "Normal";
-            if (num < 0.9) desc = "Lambat";
-            else if (num > 1.1) desc = "Cepat";
-            document.getElementById('tempo-value-label').textContent = `${num.toFixed(2)}x (${desc})`;
+            const numericVal = parseFloat(val) || 1.0;
+            draftSongConfig.tempo = numericVal;
+            const label = document.getElementById('tempo-value-label');
+            if (label) {
+                let desc = "Normal";
+                if (numericVal < 0.95) desc = "Lambat";
+                else if (numericVal > 1.05) desc = "Cepat";
+                label.textContent = `${numericVal.toFixed(2)}x (${desc})`;
+            }
         }
 
         function handleAudioFileUpload(event) {
-            const file = event.target.files[0];
+            const file = event.target.files && event.target.files[0];
             if (!file) return;
 
-            if (uploadedObjectUrl) {
-                URL.revokeObjectURL(uploadedObjectUrl);
+            const nameLabel = document.getElementById('uploaded-file-name');
+            if (nameLabel) nameLabel.textContent = `Terpilih: ${file.name}`;
+
+            const objectUrl = URL.createObjectURL(file);
+            draftSongConfig.customAudioUrl = objectUrl;
+
+            const titleInput = document.getElementById('input-custom-song-title');
+            if (titleInput && !titleInput.value.trim()) {
+                const cleanName = file.name.replace(/\.[^/.]+$/, "");
+                titleInput.value = cleanName;
+                draftSongConfig.customSongTitle = cleanName;
             }
-            uploadedObjectUrl = URL.createObjectURL(file);
-
-            const cleanName = file.name.replace(/\.[^/.]+$/, "");
-            document.getElementById('uploaded-file-name').textContent = `✅ Terpilih: ${file.name}`;
-            document.getElementById('input-custom-song-title').value = cleanName;
-            draftSongConfig.customSongTitle = cleanName;
-            draftSongConfig.songSource = 'custom';
-            syncSongModalUI();
         }
 
-        function handleAudioUrlInput(urlVal) {
-            draftSongConfig.customAudioUrl = urlVal.trim();
+        function handleAudioUrlInput(val) {
+            draftSongConfig.customAudioUrl = val.trim();
         }
 
-        /**
-         * Pratinjau lagu langsung dari modal sebelum menyimpan
-         */
         function previewCustomizedSong() {
-            if (isMusicPlaying) {
-                stopBirthdayMusic();
-                return;
+            const customTitleInput = document.getElementById('input-custom-song-title');
+            if (customTitleInput && customTitleInput.value.trim()) {
+                draftSongConfig.customSongTitle = customTitleInput.value.trim();
             }
 
-            // Terapkan sementara pengaturan draft ke currentConfig untuk dicoba
             currentConfig.songSource = draftSongConfig.songSource;
             currentConfig.melody = draftSongConfig.melody;
             currentConfig.instrument = draftSongConfig.instrument;
             currentConfig.tempo = draftSongConfig.tempo;
-            currentConfig.customAudioUrl = document.getElementById('input-audio-url').value.trim();
-            currentConfig.customSongTitle = document.getElementById('input-custom-song-title').value.trim() || "Lagu Spesial Ulang Tahun";
+            currentConfig.customAudioUrl = draftSongConfig.customAudioUrl;
+            currentConfig.customSongTitle = draftSongConfig.customSongTitle;
 
-            startBirthdayMusic(true);
+            toggleMusic();
         }
 
+        /**
+         * MENERAPKAN SELURUH PERUBAHAN DARI MODAL KE HALAMAN
+         */
         function applyCustomization() {
-            // Simpan teks ucapan & 4 harapan
-            const newRecipient = document.getElementById('input-recipient').value.trim();
-            const newBadge = document.getElementById('input-badge').value.trim();
-            const newMessage = document.getElementById('input-message').value.trim();
-            const newSender = document.getElementById('input-sender').value.trim();
+            currentConfig.recipient = document.getElementById('input-recipient').value.trim() || DEFAULT_CONFIG.recipient;
+            currentConfig.badge = document.getElementById('input-badge').value.trim() || DEFAULT_CONFIG.badge;
+            currentConfig.message = document.getElementById('input-message').value.trim() || DEFAULT_CONFIG.message;
+            currentConfig.closing = document.getElementById('input-closing').value.trim() || DEFAULT_CONFIG.closing;
+            currentConfig.sender = document.getElementById('input-sender').value.trim() || DEFAULT_CONFIG.sender;
 
-            if (newRecipient) currentConfig.recipient = newRecipient;
-            if (newBadge) currentConfig.badge = newBadge;
-            if (newMessage) currentConfig.message = newMessage;
-            if (newSender) currentConfig.sender = newSender;
-
-            const w1 = document.getElementById('input-wish-1').value.trim();
-            const w2 = document.getElementById('input-wish-2').value.trim();
-            const w3 = document.getElementById('input-wish-3').value.trim();
-            const w4 = document.getElementById('input-wish-4').value.trim();
-            if (w1) currentConfig.wishes[0] = w1;
-            if (w2) currentConfig.wishes[1] = w2;
-            if (w3) currentConfig.wishes[2] = w3;
-            if (w4) currentConfig.wishes[3] = w4;
-
-            // Simpan pengaturan frame foto
-            const newPhotoUrl = document.getElementById('input-photo-url').value.trim();
-            const newPhotoCaption = document.getElementById('input-photo-caption').value.trim();
-            if (newPhotoUrl) {
-                currentConfig.photoUrl = newPhotoUrl;
-                if (uploadedPhotoObjectUrl) {
-                    URL.revokeObjectURL(uploadedPhotoObjectUrl);
-                    uploadedPhotoObjectUrl = "";
-                }
+            for (let i = 0; i < 4; i++) {
+                const wishVal = document.getElementById(`input-wish-${i + 1}`).value.trim();
+                currentConfig.wishes[i] = wishVal || DEFAULT_CONFIG.wishes[i];
             }
-            if (newPhotoCaption) currentConfig.photoCaption = newPhotoCaption;
-            currentConfig.frameStyle = draftFrameStyle || currentConfig.frameStyle;
 
-            // Simpan pengaturan lagu
-            currentConfig.songSource = draftSongConfig.songSource || currentConfig.songSource;
-            currentConfig.melody = draftSongConfig.melody || currentConfig.melody;
-            currentConfig.instrument = draftSongConfig.instrument || currentConfig.instrument;
-            currentConfig.tempo = draftSongConfig.tempo || currentConfig.tempo;
-            currentConfig.customAudioUrl = document.getElementById('input-audio-url').value.trim();
-            currentConfig.customSongTitle = document.getElementById('input-custom-song-title').value.trim() || "Lagu Spesial Ulang Tahun";
+            // Simpan foto & bingkai
+            const photoUrlVal = document.getElementById('input-photo-url').value.trim();
+            if (photoUrlVal) {
+                currentConfig.photoUrl = photoUrlVal;
+            }
+            currentConfig.photoCaption = document.getElementById('input-photo-caption').value.trim() || DEFAULT_CONFIG.photoCaption;
+            currentConfig.frameStyle = draftFrameStyle;
+
+            // Simpan konfigurasi lagu
+            const customTitleInput = document.getElementById('input-custom-song-title');
+            if (customTitleInput && customTitleInput.value.trim()) {
+                draftSongConfig.customSongTitle = customTitleInput.value.trim();
+            }
+            currentConfig.songSource = draftSongConfig.songSource;
+            currentConfig.melody = draftSongConfig.melody;
+            currentConfig.instrument = draftSongConfig.instrument;
+            currentConfig.tempo = draftSongConfig.tempo;
+            currentConfig.customAudioUrl = draftSongConfig.customAudioUrl;
+            currentConfig.customSongTitle = draftSongConfig.customSongTitle;
 
             updateDOMTexts();
-            applyFrameStyleToDOM(currentConfig.frameStyle);
-            updateActiveSongBanner();
-
-            // Jika musik sedang berjalan atau sudah masuk halaman utama, putar lagu terbaru
-            if (isOpened) {
-                startBirthdayMusic(true);
+            if (isMusicPlaying) {
+                startMusic(true);
             }
-
-            showModalToast("Ucapan, frame foto & lagu berhasil diterapkan! ✨");
-            setTimeout(() => {
-                closeCustomizeModal();
-                fireConfettiBurst();
-            }, 700);
+            closeCustomizeModal();
+            fireConfettiBurst();
         }
 
-        function copyShareableLink() {
-            applyCustomization();
+        /**
+         * MEMBANGUN TAUTAN TERKOMPRESI (?u=...) & PEMENDEK URL OTOMATIS
+         */
+        function buildCompactShareUrl() {
+            const diff = {};
+            const recipientVal = document.getElementById('input-recipient').value.trim() || currentConfig.recipient;
+            const badgeVal = document.getElementById('input-badge').value.trim() || currentConfig.badge;
+            const messageVal = document.getElementById('input-message').value.trim() || currentConfig.message;
+            const closingVal = document.getElementById('input-closing').value.trim() || currentConfig.closing;
+            const senderVal = document.getElementById('input-sender').value.trim() || currentConfig.sender;
 
-            const url = new URL(window.location.href.split('?')[0]);
-            url.searchParams.set('to', currentConfig.recipient);
-            url.searchParams.set('badge', currentConfig.badge);
-            url.searchParams.set('msg', currentConfig.message);
-            url.searchParams.set('from', currentConfig.sender);
-            url.searchParams.set('w1', currentConfig.wishes[0]);
-            url.searchParams.set('w2', currentConfig.wishes[1]);
-            url.searchParams.set('w3', currentConfig.wishes[2]);
-            url.searchParams.set('w4', currentConfig.wishes[3]);
+            if (recipientVal !== DEFAULT_CONFIG.recipient) diff.t = recipientVal;
+            if (badgeVal !== DEFAULT_CONFIG.badge) diff.b = badgeVal;
+            if (messageVal !== DEFAULT_CONFIG.message) diff.m = messageVal;
+            if (closingVal !== DEFAULT_CONFIG.closing) diff.g = closingVal;
+            if (senderVal !== DEFAULT_CONFIG.sender) diff.f = senderVal;
 
-            // Simpan konfigurasi frame foto ke tautan
-            url.searchParams.set('frame', currentConfig.frameStyle);
-            url.searchParams.set('caption', currentConfig.photoCaption);
-            if (currentConfig.photoUrl && !currentConfig.photoUrl.startsWith('https://placehold.co')) {
-                url.searchParams.set('photo', currentConfig.photoUrl);
+            const wishesVal = [
+                document.getElementById('input-wish-1').value.trim() || currentConfig.wishes[0],
+                document.getElementById('input-wish-2').value.trim() || currentConfig.wishes[1],
+                document.getElementById('input-wish-3').value.trim() || currentConfig.wishes[2],
+                document.getElementById('input-wish-4').value.trim() || currentConfig.wishes[3]
+            ];
+            if (wishesVal.some((w, idx) => w !== DEFAULT_CONFIG.wishes[idx])) {
+                diff.w = wishesVal;
             }
 
-            // Simpan konfigurasi lagu ke tautan
-            url.searchParams.set('src', currentConfig.songSource);
-            if (currentConfig.songSource === 'custom' && currentConfig.customAudioUrl) {
-                url.searchParams.set('audioUrl', currentConfig.customAudioUrl);
-                url.searchParams.set('songTitle', currentConfig.customSongTitle);
-            } else {
-                url.searchParams.set('melody', currentConfig.melody);
-                url.searchParams.set('inst', currentConfig.instrument);
-                url.searchParams.set('tempo', currentConfig.tempo.toFixed(2));
+            const photoUrlVal = document.getElementById('input-photo-url').value.trim();
+            if (photoUrlVal && !photoUrlVal.startsWith('data:') && photoUrlVal !== DEFAULT_CONFIG.photoUrl) {
+                diff.p = photoUrlVal;
+            } else if (!currentConfig.photoUrl.startsWith('data:') && currentConfig.photoUrl !== DEFAULT_CONFIG.photoUrl) {
+                diff.p = currentConfig.photoUrl;
             }
 
-            const shareUrl = url.toString();
+            const captionVal = document.getElementById('input-photo-caption').value.trim() || currentConfig.photoCaption;
+            if (captionVal !== DEFAULT_CONFIG.photoCaption) diff.c = captionVal;
+            if (draftFrameStyle !== DEFAULT_CONFIG.frameStyle) diff.fr = draftFrameStyle;
 
+            if (draftSongConfig.songSource !== DEFAULT_CONFIG.songSource) diff.ss = draftSongConfig.songSource;
+            if (draftSongConfig.melody !== DEFAULT_CONFIG.melody) diff.ml = draftSongConfig.melody;
+            if (draftSongConfig.instrument !== DEFAULT_CONFIG.instrument) diff.in = draftSongConfig.instrument;
+            if (draftSongConfig.tempo !== DEFAULT_CONFIG.tempo) diff.tp = draftSongConfig.tempo;
+            if (draftSongConfig.customAudioUrl && draftSongConfig.customAudioUrl.startsWith('http')) {
+                diff.au = draftSongConfig.customAudioUrl;
+            }
+            if (draftSongConfig.customSongTitle !== DEFAULT_CONFIG.customSongTitle) {
+                diff.st = draftSongConfig.customSongTitle;
+            }
+
+            const baseUrl = window.location.href.split('?')[0].split('#')[0];
+            if (Object.keys(diff).length === 0) return baseUrl;
+
+            const encoded = encodeBase64Utf8(JSON.stringify(diff));
+            return `${baseUrl}?u=${encoded}`;
+        }
+
+        async function shortenUrlIfOnline(longUrl) {
+            // Hanya mempersingkat lewat layanan eksternal jika URL dapat diakses publik (http/https)
+            if (!/^https?:\/\//i.test(longUrl) || /localhost|127\.0\.0\.1/i.test(longUrl)) {
+                return longUrl;
+            }
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 3800);
+                const apiUrl = `https://is.gd/create.php?format=json&url=${encodeURIComponent(longUrl)}`;
+                const res = await fetch(apiUrl, { signal: controller.signal });
+                clearTimeout(timeoutId);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.shorturl) return data.shorturl;
+                }
+            } catch (e) {
+                // Jika offline / dibatasi CORS, kembalikan URL terkompresi (?u=...)
+            }
+            return longUrl;
+        }
+
+        function copyTextFallback(text) {
             const tempInput = document.createElement('textarea');
-            tempInput.value = shareUrl;
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
             document.body.appendChild(tempInput);
             tempInput.select();
             try {
                 document.execCommand('copy');
-                showModalToast("Link ucapan, foto & lagu berhasil disalin! 🔗");
             } catch (err) {
-                showModalToast("Gagal menyalin otomatis. Silakan salin URL dari browser.");
+                console.warn('Gagal menyalin otomatis:', err);
             }
             document.body.removeChild(tempInput);
         }
 
         function showModalToast(text) {
             const toast = document.getElementById('modal-toast');
+            if (!toast) return;
             toast.textContent = text;
             toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3200);
         }
+
+        async function copyShareableLink() {
+            const btn = document.getElementById('copy-short-link-btn');
+            const label = document.getElementById('copy-short-link-label');
+            const resultBox = document.getElementById('short-link-result-box');
+            const outputInput = document.getElementById('short-link-output');
+
+            if (btn) btn.disabled = true;
+            if (label) label.textContent = "Mempersingkat...";
+
+            const compactUrl = buildCompactShareUrl();
+            const finalUrl = await shortenUrlIfOnline(compactUrl);
+
+            if (outputInput) outputInput.value = finalUrl;
+            if (resultBox) resultBox.classList.remove('hidden');
+
+            copyTextFallback(finalUrl);
+            showModalToast("✨ Tautan singkat berhasil dibuat & disalin ke clipboard!");
+
+            if (btn) btn.disabled = false;
+            if (label) label.textContent = "Salin Tautan Singkat";
+        }
+
+        function copyShortLinkInput() {
+            const outputInput = document.getElementById('short-link-output');
+            if (!outputInput || !outputInput.value) return;
+            outputInput.select();
+            copyTextFallback(outputInput.value);
+            showModalToast("✨ Tautan singkat berhasil disalin ulang!");
+        }
+
+        /**
+         * INISIALISASI HALAMAN SAAT DOM SELESAI DIMUAT
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            loadConfigFromURL();
+            updateDOMTexts();
+            updateCandleStatusUI();
+            initSparkles();
+
+            // Jalankan balon pastel pink secara berkala
+            setTimeout(spawnBalloon, 800);
+            setInterval(spawnBalloon, 3200);
+        });
     </script>
 </body>
 </html>
